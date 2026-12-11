@@ -1,26 +1,308 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-primary: #0d2a14;
+  --brand-primary-hover: #173e20;
+  --brand-secondary: #b6f04a;
+  --brand-footer: #0d2a14;
+  --brand-footer-heading: #b6f04a;
+  --brand-footer-link: #b6f04a;
+  --brand-accent: #2f5d37;
+  --brand-cta-deep: #071b0d;
+  --brand-background: #f7f4ea;
+  --brand-surface: #fffdf7;
+  --brand-text: #0d2a14;
+  --brand-text-muted: #526154;
+  --brand-border: #d9decf;
+  --radius-card: 20px;
+  --radius-button: 14px;
+  --container-width: 1200px;
+  --shadow-card: 0 12px 36px rgba(13, 42, 20, 0.07);
+  --shadow-card-hover: 0 24px 52px rgba(13, 42, 20, 0.16);
+  --shadow-button: 0 12px 28px rgba(13, 42, 20, 0.24);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 520ms;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-secondary: var(--brand-secondary);
+  --color-footer: var(--brand-footer);
+  --color-footer-heading: var(--brand-footer-heading);
+  --color-footer-link: var(--brand-footer-link);
+  --color-accent: var(--brand-accent);
+  --color-cta-deep: var(--brand-cta-deep);
+  --color-background: var(--brand-background);
+  --color-surface: var(--brand-surface);
+  --color-text: var(--brand-text);
+  --color-text-muted: var(--brand-text-muted);
+  --color-border: var(--brand-border);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(182, 240, 74, 0.08), transparent 24rem),
+    var(--brand-background);
+  color: var(--brand-text);
+  font-family: var(--font-body), "Open Sans", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--brand-secondary);
+  color: var(--brand-primary);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), Montserrat, Helvetica, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+label,
+summary {
+  transition:
+    color var(--duration-base) var(--ease-out-soft),
+    opacity var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+a {
+  transition:
+    color var(--duration-base) var(--ease-out-soft),
+    opacity var(--duration-base) var(--ease-out-soft),
+    border-color var(--duration-base) var(--ease-out-soft),
+    background-color var(--duration-base) var(--ease-out-soft),
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+.hero-wash {
+  background:
+    radial-gradient(ellipse 72% 58% at 6% -12%, rgba(182, 240, 74, 0.16), transparent 54%),
+    radial-gradient(ellipse 48% 42% at 94% 6%, rgba(13, 42, 20, 0.08), transparent 50%),
+    var(--brand-background);
+}
+
+.hero-heading {
+  animation: heading-reveal 1800ms var(--ease-out-expo) both;
+  transform-origin: left center;
+}
+
+@keyframes heading-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  .process-heading {
+    animation: process-heading-reveal 1200ms var(--ease-out-expo) both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 38%;
+    transform-origin: center bottom;
+  }
+
+  .process-card {
+    animation: process-card-reveal 900ms var(--ease-out-expo) both;
+    animation-timeline: view();
+    animation-range: entry 12% cover 38%;
+  }
+
+  .process-card:nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  .process-card:nth-child(3) {
+    animation-delay: 240ms;
+  }
+
+  @keyframes process-heading-reveal {
+    from {
+      clip-path: inset(0 0 100% 0);
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+    }
+
+    to {
+      clip-path: inset(0);
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes process-card-reveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 34px, 0) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 14%, var(--brand-background));
+  background: color-mix(in srgb, var(--brand-surface) 88%, var(--brand-secondary));
+  padding: 0.45rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--brand-primary);
+  box-shadow: 0 6px 20px rgba(13, 42, 20, 0.08);
+}
+
+.field-input,
+.field-textarea,
+.field-select {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--brand-border);
+  background: color-mix(in srgb, var(--brand-background) 65%, white);
+  color: var(--brand-text);
+  font-size: 0.9375rem;
+  outline: none;
+  transition:
+    border-color var(--duration-base) var(--ease-out-soft),
+    background-color var(--duration-base) var(--ease-out-soft),
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.field-input,
+.field-select {
+  height: 3rem;
+  padding-inline: 0.9rem;
+}
+
+.field-textarea {
+  min-height: 7.5rem;
+  padding: 0.85rem 0.9rem;
+  resize: vertical;
+}
+
+.field-input:hover,
+.field-textarea:hover,
+.field-select:hover {
+  border-color: color-mix(in srgb, var(--brand-primary) 35%, var(--brand-border));
+}
+
+.field-input:focus,
+.field-textarea:focus,
+.field-select:focus {
+  border-color: var(--brand-primary);
+  background: var(--brand-surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-primary) 14%, transparent);
+}
+
+.premium-panel {
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 10%, var(--brand-background));
+  background: color-mix(in srgb, var(--brand-surface) 96%, var(--brand-background));
+  box-shadow: var(--shadow-card);
+}
+
+.premium-panel,
+[class*="rounded-[var(--radius-card)]"],
+[class*="rounded-[28px]"],
+[class*="rounded-[22px]"] {
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    border-color var(--duration-base) var(--ease-out-soft);
+}
+
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--brand-secondary);
+  outline-offset: 3px;
+}
+
+/* Scroll reveal without JS — avoids hydration mismatches from DOM class injection. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section,
+    main > article {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+
+    main > section.process-section {
+      animation: none;
+      background-color: var(--brand-background);
+    }
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
