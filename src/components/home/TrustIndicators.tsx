@@ -1,28 +1,96 @@
-import { Lock, Shield, Stethoscope, UserRound, Video } from "lucide-react";
+"use client";
+
+import type { LucideIcon } from "lucide-react";
+import { Award, FileText, Pause, Play, ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Container } from "@/components/layout/Container";
 
-const items = [
-  { icon: Stethoscope, label: "Licensed California Professionals" },
-  { icon: Lock, label: "Secure Patient Evaluations" },
-  { icon: UserRound, label: "Private Consultations" },
-  { icon: Video, label: "Convenient Online Process" },
-  { icon: Shield, label: "Patient Support" },
+const items: { icon: LucideIcon; label: string }[] = [
+  { icon: FileText, label: "Hassle-Free Application Process" },
+  { icon: ShieldCheck, label: "HIPAA-Compliant Evaluation" },
+  { icon: Award, label: "100% Money back Guarantee" },
 ];
 
-export function TrustIndicators() {
+function TrustSeparator() {
   return (
-    <section aria-label="Trust indicators" className="bg-cta-deep py-8">
+    <li className="trust-marquee-sep shrink-0" aria-hidden="true">
+      <span className="inline-block h-2.5 w-2.5 rotate-45 bg-primary/70" />
+    </li>
+  );
+}
+
+function TrustItem({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
+  return (
+    <li className="flex shrink-0 items-center gap-4.5">
+      <span
+        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface shadow-[0_1px_4px_rgba(31,73,56,0.06)]"
+        aria-hidden="true"
+      >
+        <Icon className="h-5.5 w-5.5 text-primary" strokeWidth={2} />
+      </span>
+      <span className="whitespace-nowrap text-[0.8125rem] font-semibold leading-none text-primary sm:text-sm">
+        {label}
+      </span>
+    </li>
+  );
+}
+
+export function TrustIndicators() {
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      setPlaying(false);
+    }
+    function onChange() {
+      if (mq.matches) setPlaying(false);
+    }
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const loopItems = [...items, ...items];
+
+  return (
+    <section
+      aria-label="Trust and compliance highlights"
+      className="trust-bar border-y border-border/60 bg-[color-mix(in_srgb,var(--color-sage)_42%,var(--color-bg))] py-3 sm:py-3.5"
+    >
       <Container>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {items.map(({ icon: Icon, label }) => (
-            <li key={label} className="flex items-center gap-3 text-white">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
-                <Icon className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="text-sm font-medium leading-5">{label}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-3">
+          <div className="trust-marquee min-w-0 flex-1 overflow-hidden" aria-live="off">
+            <ul
+              className={`trust-marquee-track ${playing ? "is-playing" : "is-paused"}`}
+              role="list"
+            >
+              {loopItems.flatMap((item, index) => {
+                const key = `${item.label}-${index}`;
+                if (index === 0) {
+                  return [<TrustItem key={key} {...item} />];
+                }
+                return [
+                  <TrustSeparator key={`sep-${key}`} />,
+                  <TrustItem key={key} {...item} />,
+                ];
+              })}
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            className="trust-marquee-toggle inline-flex shrink-0 items-center justify-center text-primary transition hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            onClick={() => setPlaying((value) => !value)}
+            aria-pressed={playing}
+            aria-label={playing ? "Pause trust highlights marquee" : "Play trust highlights marquee"}
+          >
+            {playing ? (
+              <Pause className="h-5.5 w-5.5" strokeWidth={2} aria-hidden="true" />
+            ) : (
+              <Play className="h-5.5 w-5.5 translate-x-px" strokeWidth={2} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </Container>
     </section>
   );

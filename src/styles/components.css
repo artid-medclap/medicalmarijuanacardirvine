@@ -1,0 +1,117 @@
+/**
+ * Core UI components — design system specs
+ */
+
+/* Primary button: 48–52px, 8px radius, forest fill */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: 12px 20px;
+  border-radius: var(--radius-button);
+  font-family: var(--font-family-body);
+  font-size: var(--text-button-size);
+  font-weight: var(--text-button-weight);
+  line-height: 1.25;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-out-soft),
+    border-color var(--duration-base) var(--ease-out-soft),
+    color var(--duration-base) var(--ease-out-soft),
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.ds-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ds-btn:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ds-btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: var(--shadow-button);
+}
+
+.ds-btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.ds-btn--primary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--color-focus-ring);
+}
+
+.ds-btn--secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-border);
+}
+
+.ds-btn--secondary:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-surface-soft);
+}
+
+/* Cards */
+.ds-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  box-shadow: none;
+}
+
+@media (width <= 767px) {
+  .ds-card {
+    padding: var(--space-4);
+  }
+}
+
+.ds-card--interactive {
+  transition:
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    border-color var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+.ds-card--interactive:hover {
+  box-shadow: var(--shadow-card);
+  border-color: color-mix(in srgb, var(--color-primary) 18%, var(--color-border));
+}
+
+/* Badge — meaningful status only */
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 9999px;
+  font-size: var(--text-body-sm-size);
+  font-weight: 500;
+  background: var(--color-sage);
+  color: var(--color-primary);
+}
+
+/* Sage / soft callout surface */
+.ds-callout {
+  background: var(--color-sage);
+  border-radius: var(--radius-control);
+  padding: var(--space-4) var(--space-5);
+}
+
+.ds-callout--soft {
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+}

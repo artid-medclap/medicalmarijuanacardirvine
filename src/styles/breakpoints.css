@@ -1,0 +1,85 @@
+/**
+ * Layout breakpoints, grid, and container gutters
+ * Mobile 0–767 · Tablet 768–1023 · Desktop 1024+
+ */
+@custom-media --ds-mobile (width <= 767px);
+@custom-media --ds-tablet (width >= 768px) and (width <= 1023px);
+@custom-media --ds-desktop (width >= 1024px);
+@custom-media --ds-not-mobile (width >= 768px);
+
+:root {
+  --bp-mobile-max: 767px;
+  --bp-tablet-min: 768px;
+  --bp-tablet-max: 1023px;
+  --bp-desktop-min: 1024px;
+
+  --grid-columns-mobile: 4;
+  --grid-columns-tablet: 8;
+  --grid-columns-desktop: 12;
+
+  --gutter-mobile: 16px;
+  --gutter-tablet: 24px;
+  --gutter-desktop: 32px;
+
+  --page-gutter: var(--gutter-mobile);
+  --grid-columns: var(--grid-columns-mobile);
+  --reading-max: 45rem;
+  --prose-max: 40rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: var(--gutter-tablet);
+    --grid-columns: var(--grid-columns-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-gutter: var(--gutter-desktop);
+    --grid-columns: var(--grid-columns-desktop);
+  }
+}
+
+/* Section container — max 1200px, responsive vertical rhythm */
+.ds-section {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: max(var(--page-gutter), 1rem);
+  padding-block: var(--space-7);
+}
+
+@media (min-width: 1024px) {
+  .ds-section {
+    padding-block: var(--space-9);
+  }
+}
+
+.ds-section--compact {
+  padding-block: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .ds-section--compact {
+    padding-block: var(--space-8);
+  }
+}
+
+.ds-section--hero {
+  padding-block: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .ds-section--hero {
+    padding-block: var(--space-10);
+  }
+}
+
+.ds-prose {
+  max-width: var(--prose-max);
+}
+
+.ds-reading {
+  max-width: var(--reading-max);
+}

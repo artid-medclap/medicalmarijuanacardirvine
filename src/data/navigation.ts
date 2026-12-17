@@ -13,34 +13,30 @@ export const homeAnchors = {
   conditions: "/#conditions",
   pricing: "/#pricing",
   faq: "/#faq",
+  benefits: "/#benefits",
 } as const;
 
 export const headerNav: NavItem[] = [
-  { label: "Home", href: homeAnchors.top },
-  // { label: "About Us", href: "/about" },
-  { label: "How It Works", href: homeAnchors.process },
-  {label:"Why Choose Us", href: homeAnchors.whyUs},
-  { label: "Our Doctors", href: "/doctors" },
+  { label: "Benefits", href: homeAnchors.benefits },
   { label: "Pricing", href: homeAnchors.pricing },
-  { label: "FAQ", href: "/faq" },
+  { label: "FAQ", href: homeAnchors.faq },
   { label: "Contact Us", href: "/contact" },
-  // { label: "Authors", href: "/authors" },
 ];
 
 /** Primary header/mobile menu. Kept as an alias for existing imports. */
 export const navigation: NavItem[] = headerNav;
 
 export const footerNav: NavItem[] = [
-  { label: "About Us", href: "/about" },
-  { label: "How It Works", href: homeAnchors.process },
-  // { label: "Why Choose Us", href: homeAnchors.whyUs },
-  // { label: "Our Doctors", href: "/doctors" },
-  { label: "Authors", href: "/authors" },
-  { label: "Qualifying Conditions", href: homeAnchors.conditions },
-  { label: "Pricing", href: homeAnchors.pricing },
-  // { label: "FAQ", href: "/faq" },
-  { label: "Contact Us", href: "/contact" },
-  // { label: "Legal Policy", href: "/policy" },
+  { label: "Process", href: homeAnchors.process },
+  { label: "Benefits", href: homeAnchors.benefits },
+  { label: "FAQ", href: homeAnchors.faq },
+  { label: "Price", href: homeAnchors.pricing },
+];
+
+export const footerLegalLinks: NavItem[] = [
+  { label: "Terms of Use", href: "/policy/terms-of-use" },
+  { label: "Privacy Policy", href: "/policy/privacy-policy" },
+  { label: "Refund Policy", href: "/policy/refund-policy" },
 ];
 
 export const authorNav: NavItem[] = [

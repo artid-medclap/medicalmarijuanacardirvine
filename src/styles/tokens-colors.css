@@ -1,0 +1,80 @@
+/**
+ * Medical Marijuana Card Irvine — color & surface tokens
+ * Source: Figma Make redesign + design-system handoff.
+ * Validate contrast pairs in the live UI (WCAG 2.2 AA).
+ */
+:root {
+  /* Core palette (Figma Make) */
+  --color-primary: #1f4938;
+  --color-primary-dark: #17382d;
+  --color-deep: #17382d;
+  --color-accent: #8baf78;
+  --color-accent-ink: #304f2b;
+  --color-accent-line: #c8d9be;
+  --color-accent-soft: #e8f0e2;
+  --color-bg: #f7f6f1;
+  --color-paper: #f7f6f1;
+  --color-surface: #ffffff;
+  --color-white: #ffffff;
+  --color-surface-soft: #f1f5f0;
+  --color-soft: #f1f5f0;
+  --color-sage: #dde8df;
+  --color-form-field-bg: #f1f5f0;
+  --color-why-icon-bg: #e8f3ee;
+  --color-pricing-hero: #1a4331;
+  --color-journey-banner: #88ab7d;
+  --color-border: #d9e1da;
+  --color-line: #d9e1da;
+  --color-text: #202b26;
+  --color-ink: #202b26;
+  --color-text-secondary: #52615a;
+  --color-muted: #52615a;
+  --color-text-muted: #68766f;
+  --color-input: #778980;
+  --color-heading: var(--color-ink);
+
+  --radius-card: 16px;
+  --radius-control: 8px;
+  --radius-pill: 9999px;
+  --container-max: 1200px;
+
+  --color-primary-hover: #17382d;
+  --color-focus-ring: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  --color-error: #a52a32;
+  --color-error-surface: #fef3f2;
+  --color-success: #1f4938;
+  --color-success-surface: #f1f5f0;
+  --color-disabled-bg: #e8ece9;
+  --color-disabled-text: #68766f;
+
+  /* Legacy aliases — existing components reference --brand-* */
+  --brand-primary: var(--color-primary);
+  --brand-primary-dark: var(--color-primary-dark);
+  --brand-primary-hover: var(--color-primary-hover);
+  --brand-header-bg:var(--color-bg);
+  --brand-secondary: var(--color-accent);
+  --brand-footer: #1b3b2b;
+  --color-footer-accent: #a3c68c;
+  --brand-footer-heading: #ffffff;
+  --brand-footer-link: var(--color-accent);
+  --brand-accent: var(--color-accent);
+  --brand-cta-deep: var(--color-primary-dark);
+  --brand-background: var(--color-bg);
+  --brand-surface: var(--color-surface);
+  --brand-text: var(--color-text);
+  --brand-text-muted: var(--color-text-muted);
+  --brand-border: var(--color-border);
+
+  --container-width: var(--container-max);
+  --radius-button: var(--radius-pill);
+
+  --shadow-card: 0 12px 36px rgba(31, 73, 56, 0.07);
+  --shadow-card-hover: 0 24px 52px rgba(31, 73, 56, 0.12);
+  --shadow-button: 0 8px 20px rgba(31, 73, 56, 0.2);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 520ms;
+}

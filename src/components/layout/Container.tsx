@@ -8,7 +8,9 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-[var(--container-width)] px-4 sm:px-6 lg:px-8 min-w-0 ${className}`}>
+    <div
+      className={`mx-auto w-full min-w-0 max-w-[var(--container-max)] px-[max(var(--page-gutter),1rem)] ${className}`}
+    >
       {children}
     </div>
   );

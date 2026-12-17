@@ -3,7 +3,8 @@
 import { ReactLenis } from "lenis/react";
 import type { ReactNode } from "react";
 
-const HEADER_OFFSET = 88;
+/** Matches `--site-header-height` (+ safe area) for in-page anchor scroll. */
+const HEADER_OFFSET = 76;
 
 /** Default Lenis easing — smooth deceleration (ease-out exponential). */
 function premiumEase(t: number) {

@@ -77,16 +77,10 @@ export function ContactForm() {
 
   if (status === "complete") {
     return (
-      <div
-        className="rounded-[22px] border border-primary/15 bg-white p-8 text-center shadow-[var(--shadow-card)]"
-        role="status"
-      >
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Message sent</p>
-        <p className="mt-3 text-base leading-7 text-text-muted">{message}</p>
-        <a
-          href={`tel:${SITE.phone}`}
-          className="mt-6 inline-flex text-sm font-semibold text-primary underline-offset-2 hover:underline"
-        >
+      <div className="page-aside-card p-8 text-center" role="status">
+        <p className="page-section-eyebrow">Message sent</p>
+        <p className="page-prose mt-3">{message}</p>
+        <a href={`tel:${SITE.phone}`} className="page-text-link mt-6 underline-offset-2">
           Call {SITE.phoneDisplay}
         </a>
       </div>
@@ -97,13 +91,13 @@ export function ContactForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="rounded-[22px] border border-primary/10 bg-surface p-6 shadow-[0_24px_60px_rgba(13,42,20,0.12)] ring-1 ring-primary/5 sm:p-8"
+      className="page-aside-card p-6 sm:p-8"
       aria-labelledby="contact-form-heading"
     >
-      <h2 id="contact-form-heading" className="text-xl font-semibold text-text sm:text-2xl">
+      <h2 id="contact-form-heading" className="page-h2">
         Send us a message
       </h2>
-      <p className="mt-2 text-sm text-text-muted">
+      <p className="page-prose mt-2 text-[length:var(--text-body-sm-size)]">
         We typically respond within one business day during support hours.
       </p>
 
@@ -136,7 +130,7 @@ export function ContactForm() {
           onChange={(value) => update("phone", value)}
         />
         <div className="sm:col-span-2">
-          <label htmlFor="contact-topic" className="mb-1.5 block text-sm font-medium text-text">
+          <label htmlFor="contact-topic" className="hero-form-field-label">
             Topic
           </label>
           <select
@@ -154,7 +148,7 @@ export function ContactForm() {
           </select>
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-text">
+          <label htmlFor="contact-message" className="hero-form-field-label">
             Message
           </label>
           <textarea
@@ -210,7 +204,7 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-text">
+      <label htmlFor={id} className="hero-form-field-label">
         {label}
       </label>
       <input

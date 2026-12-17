@@ -14,47 +14,32 @@ export async function PolicySlugContent({
   if (!page) notFound();
 
   return (
-    <article className="bg-surface pb-20 pt-12 sm:pb-28 sm:pt-16">
+    <article className="policy-article">
       <Container>
-        <header className="max-w-3xl border-b border-border pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-secondary">
-            {page.eyebrow}
-          </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-text sm:text-5xl">
-            {page.title}
-          </h1>
-          <p className="mt-5 text-base leading-7 text-text-muted sm:text-lg">
-            {page.summary}
-          </p>
-          <p className="mt-4 text-sm text-text-muted">Last updated: {page.updated}</p>
+        <header className="policy-article__header">
+          <p className="policy-article__eyebrow">{page.eyebrow}</p>
+          <h1 className="policy-article__title">{page.title}</h1>
+          <p className="policy-article__summary">{page.summary}</p>
+          <p className="policy-article__updated">Last updated: {page.updated}</p>
         </header>
 
-        <div className="mt-10 max-w-3xl space-y-10">
+        <div className="policy-article__content">
           {page.sections.map((section) => (
-            <section key={section.heading}>
-              <h2 className="text-xl font-semibold text-text sm:text-2xl">
-                {section.heading}
-              </h2>
-              <div className="mt-4 space-y-4">
+            <section key={section.heading} className="policy-article__section">
+              <h2 className="policy-article__section-title">{section.heading}</h2>
+              <div className="policy-article__paragraphs">
                 {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="leading-7 text-text-muted">
-                    {paragraph}
-                  </p>
+                  <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
             </section>
           ))}
         </div>
 
-        <p className="mt-12 max-w-3xl">
-          <Link
-            href={POLICY_HUB}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            All policies
-          </Link>
-        </p>
+        <Link href={POLICY_HUB} className="policy-article__back">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          All policies
+        </Link>
       </Container>
     </article>
   );

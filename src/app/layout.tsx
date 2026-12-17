@@ -1,29 +1,36 @@
-import type { Metadata } from "next";
-import { Montserrat, Open_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Manrope } from "next/font/google";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ApplicationDialog } from "@/components/home/ApplicationDialog";
 import { SITE } from "@/data/site";
 import "./globals.css";
 
-const montserrat = Montserrat({
+const manrope = Manrope({
   variable: "--font-heading",
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
-const openSans = Open_Sans({
+const inter = Inter({
   variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 const title = "Medical Marijuana Card Irvine, CA | Online Evaluation";
 const description =
   "Get a medical marijuana evaluation in Irvine, California. Connect with licensed healthcare professionals through a convenient online process.";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -60,9 +67,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${openSans.variable} h-full`}
+      className={`${manrope.variable} ${inter.variable} h-full overflow-x-clip`}
     >
-      <body id="top" className="flex min-h-full flex-col bg-surface font-sans text-text antialiased selection:bg-primary/15">
+      <body
+        id="top"
+        className="flex min-h-full w-full min-w-0 flex-col overflow-x-clip bg-surface font-sans text-text antialiased selection:bg-primary/15"
+      >
         <SmoothScroll>
           <JsonLd />
           <a
@@ -72,12 +82,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <Header />
-          <main id="main-content" className="relative z-0 flex-1">
+          <main id="main-content" className="relative z-0 flex-1 w-full min-w-0 overflow-x-clip">
             <Breadcrumbs />
             {children}
           </main>
           <Footer />
-          <ApplicationDialog />
         </SmoothScroll>
       </body>
     </html>

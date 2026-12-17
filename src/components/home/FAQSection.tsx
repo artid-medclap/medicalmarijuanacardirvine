@@ -1,67 +1,80 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, Mail, Minus, Plus } from "lucide-react";
 import { faqs } from "@/data/faqs";
 import { Container } from "@/components/layout/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const baseId = useId();
 
   return (
-    <section id="faq" className="bg-primary/10 py-16 sm:py-24">
+    <section id="faq" className="faq-section bg-[var(--color-bg)] py-12 sm:py-16 lg:py-20">
       <Container>
-        <SectionHeading eyebrow="Support" title="Frequently Asked" accent="Questions" />
-        <div className="mt-14 space-y-3">
-          {faqs.map((item, index) => {
-            const isOpen = openIndex === index;
-            const panelId = `${baseId}-panel-${index}`;
-            const buttonId = `${baseId}-button-${index}`;
-            return (  
-              <div
-                key={index}
-                className={`rounded-[var(--radius-card)] border bg-white shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-out-expo)] motion-reduce:transform-none ${
-                  isOpen
-                    ? "border-primary/25 shadow-[var(--shadow-card-hover)]"
-                    : "border-border hover:-translate-y-0.5 hover:border-primary/20"
-                }`}
-              >
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-text transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary sm:px-7"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex(isOpen ? null : index)}
-                  >
-                    {item.question}
-                    <span
-                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform duration-300 motion-reduce:transition-none ${isOpen ? "rotate-180 bg-primary text-white" : ""}`}
-                    >
-                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </button>
-                </h3>
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                  }`}
+        <div className="faq-layout">
+          <aside className="faq-sidebar min-w-0">
+            <p className="faq-eyebrow">◆ FAQ ◆</p>
+            <h2 className="faq-title text-[var(--color-heading)]">Frequently Asked Questions</h2>
+
+            <div className="faq-contact-card">
+              <div className="faq-contact-card__rings" aria-hidden="true" />
+              <span className="faq-contact-card__icon" aria-hidden="true">
+                <Mail className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.75} />
+              </span>
+              <p className="faq-contact-card__text">Still have questions?</p>
+              <Link href="/contact" className="faq-contact-card__button">
+                Contact Us
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+          </aside>
+
+          <div className="faq-accordion min-w-0">
+            {faqs.map((item, index) => {
+              const isOpen = openIndex === index;
+              const panelId = `${baseId}-panel-${index}`;
+              const buttonId = `${baseId}-button-${index}`;
+
+              return (
+                <article
+                  key={item.question}
+                  className={`faq-item${isOpen ? " faq-item--open" : ""}`}
                 >
-                  <div className="overflow-hidden">
-                    <p className="max-w-4xl px-6 pb-6 text-sm leading-6 text-text-muted sm:px-7">
-                      {item.answer}
-                    </p>
+                  <h3 className="faq-item__heading">
+                    <button
+                      id={buttonId}
+                      type="button"
+                      className="faq-item__trigger"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenIndex(isOpen ? null : index)}
+                    >
+                      <span className="faq-item__question">{item.question}</span>
+                      <span className="faq-item__toggle" aria-hidden="true">
+                        {isOpen ? (
+                          <Minus className="h-3.5 w-3.5" strokeWidth={2.25} />
+                        ) : (
+                          <Plus className="h-3.5 w-3.5" strokeWidth={2.25} />
+                        )}
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    className={`faq-item__panel${isOpen ? " faq-item__panel--open" : ""}`}
+                  >
+                    <div className="faq-item__panel-inner">
+                      <p className="faq-item__answer">{item.answer}</p>
+                    </div>
                   </div>
-                </div>
-              </div>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
         </div>
       </Container>
     </section>

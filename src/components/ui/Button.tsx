@@ -30,7 +30,7 @@ const variants: Record<Variant, string> = {
 
 function classes(variant: Variant, className?: string) {
   return [
-    "inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] px-5 py-3 text-sm font-semibold transition-[transform,box-shadow,background-color,border-color,color] duration-300 ease-[var(--ease-out-expo)] hover:duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100 motion-reduce:transform-none",
+    "inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] px-5 py-3 text-[length:var(--text-button-size)] font-semibold leading-5 font-[family-name:var(--font-family-body)] transition-[transform,box-shadow,background-color,border-color,color] duration-300 ease-[var(--ease-out-expo)] hover:duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100 motion-reduce:transform-none",
     variants[variant],
     className,
   ]

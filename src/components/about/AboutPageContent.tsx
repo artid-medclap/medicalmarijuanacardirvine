@@ -52,58 +52,48 @@ const values = [
 export function AboutPageContent() {
   return (
     <>
-      <section className="hero-wash relative overflow-hidden pb-16 pt-14 sm:pb-24 sm:pt-20">
-        <div
-          className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-primary/15 blur-3xl"
-          aria-hidden="true"
-        />
-        <Container className="relative">
-          <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary shadow-sm">
-                About us
-              </p>
-              <h1 className="mt-6 max-w-xl text-balance text-4xl font-semibold tracking-tight text-text sm:text-5xl sm:leading-[1.12] lg:text-6xl">
-                Irvine patients. Licensed clinicians.{" "}
-                <span className="text-primary">A clear evaluation.</span>
-              </h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-text-muted sm:text-lg sm:leading-8">
-                Medical Marijuana Card Irvine helps people in Irvine and across California connect
-                with licensed healthcare professionals for medical cannabis evaluations. We are not
-                a dispensary, pharmacy, or a guaranteed-approval mill.
-              </p>
-            </div>
-            <div className="relative">
-              <div
-                className="absolute -left-6 top-8 hidden h-[calc(100%-4rem)] w-24 rounded-3xl bg-primary/10 lg:block"
-                aria-hidden="true"
+      <section className="page-hero">
+        <div className="page-hero__wash" aria-hidden="true" />
+        <Container className="page-hero__inner page-hero__grid">
+          <div>
+            <p className="page-eyebrow">About us</p>
+            <h1 className="page-hero__title">
+              Irvine patients. Licensed clinicians.{" "}
+              <span className="page-hero__title-accent">A clear evaluation.</span>
+            </h1>
+            <p className="page-hero__lead hero-lead max-w-xl">
+              Medical Marijuana Card Irvine helps people in Irvine and across California connect
+              with licensed healthcare professionals for medical cannabis evaluations. We are not
+              a dispensary, pharmacy, or a guaranteed-approval mill.
+            </p>
+          </div>
+          <div className="page-media">
+            <div
+              className="pointer-events-none absolute -left-6 top-8 hidden h-[calc(100%-4rem)] w-24 rounded-3xl bg-[color-mix(in_srgb,var(--color-primary)_10%,transparent)] lg:block"
+              aria-hidden="true"
+            />
+            <div className="page-media__glow" aria-hidden="true" />
+            <div className="page-media__frame">
+              <Image
+                src="/images/aacb9bb2-fbaa-4208-b8c1-21d67fd343b0.png"
+                alt="Team members collaborating at a laptop in a bright office"
+                width={1200}
+                height={800}
+                priority
+                className="h-auto w-full object-cover"
               />
-              <div className="relative overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-[0_24px_60px_rgba(13,42,20,0.14)]">
-                <Image
-                  src="/images/aacb9bb2-fbaa-4208-b8c1-21d67fd343b0.png"
-                  alt="Team members collaborating at a laptop in a bright office"
-                  width={1200}
-                  height={800}
-                  priority
-                  className="h-auto w-full object-cover"
-                />
-              </div>
             </div>
           </div>
         </Container>
       </section>
 
-      <section className="bg-surface py-16 sm:py-24">
+      <section className="page-section">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">
-                Who we are
-              </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-text sm:text-4xl">
-                A network, not a storefront
-              </h2>
-              <p className="mt-4 text-base leading-7 text-text-muted">
+              <p className="page-section-eyebrow">Who we are</p>
+              <h2 className="page-h2 mt-3">A network, not a storefront</h2>
+              <p className="page-prose mt-4">
                 We operate as a network of doctors and nurse practitioners. After a qualifying
                 evaluation, patients may use a physician recommendation at licensed California
                 retailers according to state law. Federal law still classifies cannabis as illegal.
@@ -113,12 +103,12 @@ export function AboutPageContent() {
               {pillars.map((item) => (
                 <li
                   key={item.number}
-                  className="grid gap-4 rounded-[22px] border border-border bg-white p-6 shadow-sm sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-6 sm:p-7"
+                  className="grid gap-4 rounded-[1.375rem] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-6 sm:p-7"
                 >
-                  <span className="text-2xl font-semibold text-primary">{item.number}</span>
+                  <span className="page-h2 text-[var(--color-primary)]">{item.number}</span>
                   <div>
-                    <h3 className="text-lg font-semibold text-text">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-7 text-text-muted">{item.body}</p>
+                    <h3 className="page-h3">{item.title}</h3>
+                    <p className="page-prose mt-2 text-[length:var(--text-body-sm-size)]">{item.body}</p>
                   </div>
                 </li>
               ))}
@@ -127,7 +117,7 @@ export function AboutPageContent() {
         </Container>
       </section>
 
-      <section className="border-y border-border bg-background py-16 sm:py-24">
+      <section className="page-section page-section--band">
         <Container>
           <SectionHeading
             eyebrow="How we work"
@@ -137,38 +127,31 @@ export function AboutPageContent() {
           />
           <ul className="mt-12 grid gap-5 sm:grid-cols-2">
             {values.map(({ icon: Icon, title, body }) => (
-              <li
-                key={title}
-                className="rounded-[22px] border border-border bg-white p-6 shadow-sm"
-              >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <li key={title} className="page-aside-card shadow-sm">
+                <span className="page-trust__icon">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 text-lg font-semibold text-text">{title}</h3>
-                <p className="mt-2 text-sm leading-7 text-text-muted">{body}</p>
+                <h3 className="page-h3 mt-4">{title}</h3>
+                <p className="page-prose mt-2 text-[length:var(--text-body-sm-size)]">{body}</p>
               </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      <section className="bg-surface py-16 sm:py-24">
+      <section className="page-section">
         <Container>
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">
-                People behind the work
-              </p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-text sm:text-4xl">
-                Clinicians and authors
-              </h2>
+              <p className="page-section-eyebrow">People behind the work</p>
+              <h2 className="page-h2 mt-2">Clinicians and authors</h2>
             </div>
             <div className="flex flex-wrap gap-4">
-              <Link href="/doctors" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+              <Link href="/doctors" className="page-text-link">
                 Our doctors
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link href="/authors" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+              <Link href="/authors" className="page-text-link">
                 Our authors
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -177,12 +160,8 @@ export function AboutPageContent() {
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {doctors.map((person) => (
-              <Link
-                key={person.slug}
-                href={`/doctors/${person.slug}`}
-                className="group overflow-hidden rounded-[22px] border border-border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-[var(--shadow-card)]"
-              >
-                <div className="relative h-56 bg-background">
+              <Link key={person.slug} href={`/doctors/${person.slug}`} className="page-person-card group">
+                <div className="relative h-56 bg-[var(--color-bg)]">
                   <Image
                     src={person.image}
                     alt={person.imageAlt}
@@ -192,22 +171,16 @@ export function AboutPageContent() {
                   />
                 </div>
                 <div className="p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-secondary">
-                    Physician
-                  </p>
-                  <h3 className="mt-1 font-semibold text-text">
+                  <p className="page-section-eyebrow text-[0.6875rem]">Physician</p>
+                  <h3 className="mt-1 font-semibold text-[var(--color-deep)]">
                     {person.name}, {person.credentials}
                   </h3>
                 </div>
               </Link>
             ))}
             {authors.map((person) => (
-              <Link
-                key={person.slug}
-                href={`/authors/${person.slug}`}
-                className="group overflow-hidden rounded-[22px] border border-border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-[var(--shadow-card)]"
-              >
-                <div className="relative h-56 bg-background">
+              <Link key={person.slug} href={`/authors/${person.slug}`} className="page-person-card group">
+                <div className="relative h-56 bg-[var(--color-bg)]">
                   <Image
                     src={person.image}
                     alt={person.imageAlt}
@@ -217,10 +190,8 @@ export function AboutPageContent() {
                   />
                 </div>
                 <div className="p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-secondary">
-                    Author
-                  </p>
-                  <h3 className="mt-1 font-semibold text-text">
+                  <p className="page-section-eyebrow text-[0.6875rem]">Author</p>
+                  <h3 className="mt-1 font-semibold text-[var(--color-deep)]">
                     {person.name}, {person.credentials}
                   </h3>
                 </div>
@@ -230,34 +201,34 @@ export function AboutPageContent() {
         </Container>
       </section>
 
-      <section className="hero-wash py-16 sm:py-20">
-        <Container className="grid items-center gap-8 rounded-[28px] border border-border bg-white p-6 shadow-[var(--shadow-card)] sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-          <div>
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <Building2 className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h2 className="mt-4 text-2xl font-semibold text-text sm:text-3xl">Based in Irvine</h2>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-text-muted sm:text-base">
-              Support is available {SITE.hours}. Evaluations are typically completed online with a
-              California-licensed professional.
-            </p>
-            <p className="mt-4 text-sm font-semibold text-text">{formatAddress()}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Button href="/contact">Contact us</Button>
-              <Button href="/#apply" variant="secondary">
-                Start an evaluation
-              </Button>
+      <section className="page-body pt-0">
+        <Container>
+          <div className="page-card grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <div>
+              <span className="page-trust__icon">
+                <Building2 className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h2 className="page-h2 mt-4">Based in Irvine</h2>
+              <p className="page-prose mt-3 max-w-xl">
+                Support is available {SITE.hours}. Evaluations are typically completed online with a
+                California-licensed professional.
+              </p>
+              <p className="mt-4 text-sm font-semibold text-[var(--color-ink)]">{formatAddress()}</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <Button href="/contact">Contact us</Button>
+                <Button href="/#apply" variant="secondary">
+                  Start an evaluation
+                </Button>
+              </div>
             </div>
-          </div>
-          <div className="rounded-[22px] bg-background p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary">
-              Important
-            </p>
-            <p className="mt-3 text-sm leading-7 text-text-muted">
-              Content on this website is educational and is not a substitute for professional
-              medical advice. Cannabis remains illegal under federal law. Physician recommendations
-              apply under California law after an evaluation. Eligibility is never guaranteed.
-            </p>
+            <div className="rounded-[1.375rem] bg-[var(--color-bg)] p-6">
+              <p className="page-section-eyebrow">Important</p>
+              <p className="page-prose mt-3 text-[length:var(--text-body-sm-size)]">
+                Content on this website is educational and is not a substitute for professional
+                medical advice. Cannabis remains illegal under federal law. Physician recommendations
+                apply under California law after an evaluation. Eligibility is never guaranteed.
+              </p>
+            </div>
           </div>
         </Container>
       </section>

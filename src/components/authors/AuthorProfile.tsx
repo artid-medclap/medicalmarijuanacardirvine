@@ -11,17 +11,15 @@ export function AuthorProfile({ author }: { author: Author }) {
   const imageOnRight = author.slug === "carrie-gessler";
 
   return (
-    <>
-      <section className="hero-wash relative overflow-hidden pb-10 pt-8 sm:pb-14 sm:pt-12">
-        <Container>
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+    <div className="author-profile-page">
+      <section className="page-hero page-hero--compact">
+        <div className="page-hero__wash" aria-hidden="true" />
+        <Container className="page-hero__inner">
+          <div className="page-hero__grid page-hero__grid--profile-wide">
             <div className={imageOnRight ? "lg:order-2" : ""}>
-              <div className="relative mx-auto max-w-sm lg:max-w-none">
-                <div
-                  className="absolute -inset-3 rounded-full bg-gradient-to-br from-primary/20 via-secondary/10 to-transparent blur-md"
-                  aria-hidden="true"
-                />
-                <div className="relative overflow-hidden rounded-[32px] border border-white bg-white shadow-[0_24px_60px_rgba(13,42,20,0.16)]">
+              <div className="page-media max-w-sm lg:max-w-none">
+                <div className="page-media__glow rounded-full" aria-hidden="true" />
+                <div className="page-media__frame rounded-[2rem]">
                   <Image
                     src={author.image}
                     alt={author.imageAlt}
@@ -35,14 +33,13 @@ export function AuthorProfile({ author }: { author: Author }) {
             </div>
 
             <div className={imageOnRight ? "lg:order-1" : ""}>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">
-                {author.role}
-              </p>
-              <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight text-text sm:text-5xl">
-                {author.name}, <span className="text-primary">{author.credentials}</span>
+              <p className="page-section-eyebrow">{author.role}</p>
+              <h1 className="page-profile__title">
+                {author.name},{" "}
+                <span className="page-hero__title-accent">{author.credentials}</span>
               </h1>
-              <p className="mt-4 text-base leading-7 text-text-muted">{author.summary}</p>
-              <p className="mt-3 text-sm font-semibold text-text">{author.experience}</p>
+              <p className="page-prose mt-4">{author.summary}</p>
+              <p className="mt-3 text-sm font-semibold text-[var(--color-ink)]">{author.experience}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button href="/authors">All authors</Button>
                 {author.npiUrl ? (
@@ -61,25 +58,24 @@ export function AuthorProfile({ author }: { author: Author }) {
         </Container>
       </section>
 
-      <section className="bg-surface py-16 sm:py-24">
+      <section className="page-section author-profile-section author-profile-section--background">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-text sm:text-3xl">About {author.name.split(" ")[0]}</h2>
-            <p className="mt-4 text-base leading-7 text-text-muted">{author.bio}</p>
-            <blockquote className="mt-8 rounded-[var(--radius-card)] border border-primary/15 bg-background p-6 sm:p-8">
-              <Quote className="h-6 w-6 text-primary/50" aria-hidden="true" />
-              <p className="mt-3 text-lg font-medium leading-8 text-text">{author.quote}</p>
-              <footer className="mt-4 text-sm font-semibold text-primary">
+            <div className="author-profile-section__heading">
+              <h2 className="page-h2">About {author.name.split(" ")[0]}</h2>
+            </div>
+            <p className="page-prose mt-4">{author.bio}</p>
+            <blockquote className="page-quote">
+              <Quote className="h-6 w-6 text-[color-mix(in_srgb,var(--color-primary)_50%,transparent)]" aria-hidden="true" />
+              <p>{author.quote}</p>
+              <footer>
                 {author.name}, {author.credentials}
               </footer>
             </blockquote>
-            <h3 className="mt-12 text-xl font-semibold text-text">Topics they cover</h3>
-            <ul className="mt-5 flex flex-wrap gap-2.5">
+            <h3 className="page-h3 mt-12">Topics they cover</h3>
+            <ul className="author-topic-list mt-5">
               {author.topics.map((topic) => (
-                <li
-                  key={topic}
-                  className="rounded-full border border-primary/15 bg-white px-4 py-2 text-sm font-medium text-text shadow-sm"
-                >
+                <li key={topic} className="author-topic">
                   {topic}
                 </li>
               ))}
@@ -87,23 +83,23 @@ export function AuthorProfile({ author }: { author: Author }) {
           </div>
 
           <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-[22px] border border-border bg-white p-6 shadow-[var(--shadow-card)]">
-              <h2 className="text-lg font-semibold text-text">Education & credentials</h2>
+            <div className="page-aside-card">
+              <h2 className="page-h3">Education & credentials</h2>
               <ul className="mt-5 space-y-4">
                 {author.education.map((item) => (
-                  <li key={item.school} className="border-l-2 border-primary/30 pl-4">
-                    <p className="font-semibold text-text">{item.school}</p>
-                    <p className="mt-1 text-sm leading-6 text-text-muted">{item.detail}</p>
+                  <li key={item.school} className="border-l-2 border-[color-mix(in_srgb,var(--color-primary)_30%,transparent)] pl-4">
+                    <p className="font-semibold text-[var(--color-ink)]">{item.school}</p>
+                    <p className="page-prose mt-1 text-[length:var(--text-body-sm-size)]">{item.detail}</p>
                   </li>
                 ))}
                 {author.npi ? (
-                  <li className="border-l-2 border-primary/30 pl-4">
-                    <p className="font-semibold text-text">NPI</p>
+                  <li className="border-l-2 border-[color-mix(in_srgb,var(--color-primary)_30%,transparent)] pl-4">
+                    <p className="font-semibold text-[var(--color-ink)]">NPI</p>
                     <a
                       href={author.npiUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                      className="page-text-link mt-1"
                     >
                       {author.npi}
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -112,13 +108,15 @@ export function AuthorProfile({ author }: { author: Author }) {
                 ) : null}
               </ul>
             </div>
-            <div className="rounded-[22px] border border-border bg-white p-6">
-              <h2 className="text-lg font-semibold text-text">Areas of focus</h2>
-              <ul className="mt-4 space-y-2">
+            <div className="page-aside-card shadow-none">
+              <h2 className="page-h3">Areas of focus</h2>
+              <ul className="author-focus-list mt-4">
                 {author.focus.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm text-text">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    {item}
+                  <li key={item}>
+                    <span className="author-focus-list__icon">
+                      <Check className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -127,17 +125,19 @@ export function AuthorProfile({ author }: { author: Author }) {
         </Container>
       </section>
 
-      <section className="border-y border-border bg-background py-16 sm:py-20">
+      <section className="page-section page-section--band author-profile-section author-profile-section--soft">
         <Container>
-          <h2 className="text-2xl font-semibold text-text">Editorial standards</h2>
+          <div className="author-profile-section__heading">
+            <h2 className="page-h2">Editorial standards</h2>
+          </div>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {author.highlights.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 rounded-2xl border border-border bg-white px-4 py-3 text-sm text-text"
+                className="author-highlight-card"
               >
-                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white">
-                  <Check className="h-3 w-3" aria-hidden="true" />
+                <span className="author-highlight-card__icon">
+                  <Check className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
                 </span>
                 {item}
               </li>
@@ -146,19 +146,16 @@ export function AuthorProfile({ author }: { author: Author }) {
         </Container>
       </section>
 
-      <section className="bg-surface py-16 sm:py-24">
+      <section className="page-section author-profile-section author-profile-section--background">
         <Container>
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">
-                Also on the desk
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold text-text sm:text-3xl">Meet another author</h2>
+              <p className="page-section-eyebrow">Also on the desk</p>
+              <div className="author-profile-section__heading">
+                <h2 className="page-h2 mt-2">Meet another author</h2>
+              </div>
             </div>
-            <Link
-              href="/authors"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
-            >
+            <Link href="/authors" className="page-text-link">
               All authors
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -168,7 +165,7 @@ export function AuthorProfile({ author }: { author: Author }) {
               <Link
                 key={other.slug}
                 href={`/authors/${other.slug}`}
-                className="group grid overflow-hidden rounded-[22px] border border-border bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-[var(--shadow-card)] sm:grid-cols-[160px_minmax(0,1fr)]"
+                className="page-person-card page-person-card--row group"
               >
                 <div className="relative min-h-[180px]">
                   <Image
@@ -180,28 +177,28 @@ export function AuthorProfile({ author }: { author: Author }) {
                   />
                 </div>
                 <div className="p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary">
-                    {other.role}
-                  </p>
-                  <h3 className="mt-1 text-lg font-semibold text-text">
+                  <p className="page-section-eyebrow text-[0.6875rem]">{other.role}</p>
+                  <h3 className="page-h3 mt-1">
                     {other.name}, {other.credentials}
                   </h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-text-muted">{other.summary}</p>
+                  <p className="page-prose mt-2 line-clamp-3 text-[length:var(--text-body-sm-size)]">
+                    {other.summary}
+                  </p>
                 </div>
               </Link>
             ))}
-            <div className="flex flex-col justify-center rounded-[22px] bg-gradient-to-br from-primary via-accent to-cta-deep p-7 text-white">
-              <h3 className="text-xl font-semibold">Need a clinical evaluation?</h3>
-              <p className="mt-2 text-sm leading-6 text-white/85">
+            <div className="page-promo-panel">
+              <h3 className="page-h3 text-[var(--color-surface)]">Need a clinical evaluation?</h3>
+              <p>
                 Authors write education. Licensed physicians review eligibility on a private visit.
               </p>
-              <Button href="/#apply" className="mt-6 w-fit bg-white text-primary hover:bg-background">
+              <Button href="/#apply" className="mt-6 w-fit bg-[var(--color-surface)] text-[var(--color-primary)] hover:bg-[var(--color-bg)]">
                 Get your card
               </Button>
             </div>
           </div>
         </Container>
       </section>
-    </>
+    </div>
   );
 }

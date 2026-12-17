@@ -1,6 +1,35 @@
+/** Homepage qualifying conditions grid (3×4, column order), per design. */
+export const qualifyingConditionsGrid: string[] = [
+  "Cancer",
+  "PTSD",
+  "Migraines",
+  "Insomnia",
+  "Glaucoma",
+  "Chronic Pain",
+  "Anxiety",
+  "Crohn's",
+  "Epilepsy",
+  "Arthritis",
+  "Cachexia",
+  "Anorexia",
+];
+
+/** Legacy icon list — used if other pages need the full set later. */
 export type Condition = {
   name: string;
-  icon: "activity" | "heartPulse" | "eye" | "brain" | "zap" | "bone" | "head" | "waves" | "droplets" | "weight" | "shield" | "plus";
+  icon:
+    | "activity"
+    | "heartPulse"
+    | "eye"
+    | "brain"
+    | "zap"
+    | "bone"
+    | "head"
+    | "waves"
+    | "droplets"
+    | "weight"
+    | "shield"
+    | "plus";
 };
 
 export const conditions: Condition[] = [

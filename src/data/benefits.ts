@@ -1,44 +1,68 @@
-export type Benefit = {
+export type BenefitCard = {
+  id: string;
   title: string;
   description: string;
-  icon: "scale" | "stethoscope" | "user" | "video" | "lock" | "receipt";
+  image: string;
+  imageAlt: string;
+  size: "large" | "small";
 };
 
-export const benefits: Benefit[] = [
+export const benefitCards: BenefitCard[] = [
   {
-    title: "Medical Recommendation Under California Law",
+    id: "legal-protection",
+    title: "Legal Protection",
     description:
-      "A physician's recommendation may support lawful medical cannabis use in California after an individualized evaluation. It is not a county-issued identification card.",
-    icon: "scale",
+      "Stay protected under California's medical marijuana laws when using cannabis for approved medical purposes.",
+    image: "/images/benefit-legal.webp",
+    imageAlt: "Legal documentation for medical cannabis patient protections",
+    size: "large",
   },
   {
-    title: "Physician-Guided Evaluation",
+    id: "possession-limits",
+    title: "Higher Possession Limits",
     description:
-      "Licensed California healthcare professionals review your history and symptoms before determining whether a recommendation is appropriate.",
-    icon: "stethoscope",
+      "Medical patients may carry larger amounts than recreational limits allow under California law.",
+    image: "/images/benefit-storage.webp",
+    imageAlt: "Organized storage for medical cannabis products",
+    size: "small",
   },
   {
-    title: "Personalized Medical Guidance",
+    id: "stronger-products",
+    title: "Access to Stronger Products",
     description:
-      "Your evaluation focuses on your health needs. Eligibility and any recommendation are determined by the treating professional, not by a website checklist.",
-    icon: "user",
+      "Licensed dispensaries may offer formulations and potencies oriented toward medical patient needs.",
+    image: "/images/benefit-products.webp",
+    imageAlt: "Medical products discussed with a healthcare professional",
+    size: "small",
   },
   {
-    title: "Convenient Online Consultations",
+    id: "home-cultivation",
+    title: "Home Cultivation",
     description:
-      "Complete your application and meet with a licensed professional through a remote evaluation, without traveling to an in-person clinic.",
-    icon: "video",
+      "Grow up to 6 mature or 12 immature plants at home, where permitted under California medical cannabis rules.",
+    image: "/images/benefit-cultivation.webp",
+    imageAlt: "Home cultivation of medicinal plants",
+    size: "large",
   },
   {
-    title: "Patient Privacy",
+    id: "priority-access",
+    title: "Priority Access",
     description:
-      "Consultations are conducted privately. Personal and medical details are collected only to support your evaluation and related service communications.",
-    icon: "lock",
+      "Many dispensaries prioritize medical patients for consultations, pickup, and dedicated support lines.",
+    image: "/images/benefit-reception.webp",
+    imageAlt: "Patient greeted at a medical service reception desk",
+    size: "small",
   },
   {
-    title: "Potential Medical Patient Tax Benefits",
+    id: "lower-age",
+    title: "Lower age",
     description:
-      "California may exempt certain medicinal cannabis retail purchases from sales and use tax for patients who present a valid county-issued MMIC. A physician recommendation alone is not an MMIC.",
-    icon: "receipt",
+      "Patients 18 and older may qualify for a medical evaluation; minors require appropriate guardian consent and clinical review.",
+    image: "/images/benefit-consultation.webp",
+    imageAlt: "Doctor speaking with a patient during a consultation",
+    size: "small",
   },
 ];
+
+export const largeBenefitCards = benefitCards.filter((card) => card.size === "large");
+export const smallBenefitCards = benefitCards.filter((card) => card.size === "small");

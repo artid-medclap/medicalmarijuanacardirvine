@@ -80,56 +80,48 @@ const doctorFaqs = [
 export function DoctorsHubSections() {
   return (
     <>
-      <section className="border-y border-border bg-background py-16 sm:py-24">
+      <section className="page-section page-section--band doctors-hub-section doctors-hub-section--soft">
         <Container>
-          <SectionHeading
-            eyebrow="Why this team"
-            title="Why Our Doctors"
-            accent="Are the Right Choice"
-            description="Licensed physicians, verifiable credentials, and a clinical decision—not a guaranteed card."
-          />
+          <div className="doctors-hub-section__heading">
+            <SectionHeading
+              eyebrow="Why this team"
+              title="Why Our Doctors"
+              accent="Are the Right Choice"
+              description="Licensed physicians, verifiable credentials, and a clinical decision—not a guaranteed card."
+            />
+          </div>
           <ul className="mt-12 grid gap-5 md:grid-cols-2">
             {reasons.map(({ icon: Icon, title, body }) => (
-              <li
-                key={title}
-                className="group relative flex items-start gap-5 overflow-hidden rounded-[33px] border border-border bg-white p-6 pb-7 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-[var(--shadow-card)] sm:gap-6 sm:p-7 sm:pb-8"
-              >
-                <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:h-[4.75rem] sm:w-[4.75rem]">
-                  <Icon className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.75} aria-hidden="true" />
+              <li key={title} className="page-feature-card">
+                <span className="page-feature-card__icon">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1 pt-0.5">
-                  <h3 className="text-lg font-semibold leading-snug text-text">{title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-text-muted">{body}</p>
+                  <h3 className="page-h3">{title}</h3>
+                  <p className="page-prose mt-2 text-[length:var(--text-body-sm-size)]">{body}</p>
                 </div>
-                <span
-                  className="pointer-events-none absolute inset-x-6 bottom-0 h-[3px] origin-left scale-x-0 rounded-full bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100 sm:inset-x-7"
-                  aria-hidden="true"
-                />
               </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      <section className="bg-surface py-16 sm:py-24">
+      <section className="page-section doctors-hub-section doctors-hub-section--background">
         <Container>
-          <SectionHeading
-            eyebrow="The visit"
-            title="How Our Doctors"
-            accent="Evaluate Patients"
-            description="Four clinical steps. The last one is a medical judgment, not an automatic approval."
-          />
+          <div className="doctors-hub-section__heading">
+            <SectionHeading
+              eyebrow="The visit"
+              title="How Our Doctors"
+              accent="Evaluate Patients"
+              description="Four clinical steps. The last one is a medical judgment, not an automatic approval."
+            />
+          </div>
           <ol className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {evaluationSteps.map((step) => (
-              <li
-                key={step.number}
-                className="relative flex h-full flex-col rounded-[30px] border border-border bg-white p-6 pt-8 shadow-[var(--shadow-card)]"
-              >
-                <span className="absolute -top-3 left-25 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-primary px-6 py-2 text-sm font-bold text-white">
-                  {step.number}
-                </span>
-                <h3 className="text-lg font-semibold text-text capitalize">{step.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-6 text-text-muted">{step.body}</p>
+              <li key={step.number} className="page-step-card">
+                <span className="page-step-card__badge">{step.number}</span>
+                <h3 className="page-h3 capitalize">{step.title}</h3>
+                <p className="page-prose mt-3 flex-1 text-[length:var(--text-body-sm-size)]">{step.body}</p>
               </li>
             ))}
           </ol>
@@ -139,31 +131,27 @@ export function DoctorsHubSections() {
         </Container>
       </section>
 
-      <section className="bg-background py-16 sm:py-24">
+      <section className="page-section page-section--band doctors-hub-section doctors-hub-section--soft">
         <Container>
-          <SectionHeading
-            eyebrow="Doctor visits"
-            title="Frequently Asked"
-            accent="Questions"
-            description="Straight answers about licenses, choice of clinician, and what the evaluation can—and cannot—promise."
-          />
+          <div className="doctors-hub-section__heading">
+            <SectionHeading
+              eyebrow="Doctor visits"
+              title="Frequently Asked"
+              accent="Questions"
+              description="Straight answers about licenses, choice of clinician, and what the evaluation can—and cannot—promise."
+            />
+          </div>
           <div className="mx-auto mt-12 max-w-4xl space-y-3">
             {doctorFaqs.map((item, index) => (
-              <details
-                key={item.question}
-                open={index === 0}
-                className="group rounded-[var(--radius-card)] border border-border bg-white shadow-sm transition-all duration-300 open:border-primary/25 open:shadow-[var(--shadow-card)]"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-left text-sm font-semibold text-text transition-colors hover:text-primary sm:px-7 sm:text-base [&::-webkit-details-marker]:hidden">
+              <details key={item.question} open={index === 0} className="page-faq group">
+                <summary>
                   {item.question}
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform duration-300 group-open:rotate-180 group-open:bg-primary group-open:text-white">
+                  <span className="page-faq__chevron">
                     <ChevronDown className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </summary>
-                <div className="px-5 pb-6 sm:px-7">
-                  <p className="border-t border-border pt-4 text-sm leading-7 text-text-muted">
-                    {item.answer}
-                  </p>
+                <div className="page-faq__body">
+                  <p>{item.answer}</p>
                 </div>
               </details>
             ))}

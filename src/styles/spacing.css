@@ -1,0 +1,33 @@
+/**
+ * 8px spacing scale (4px half-step for micro adjustments)
+ */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 96px;
+  --space-11: 112px;
+}
+
+/* Margin utilities */
+.ds-gap-1 { gap: var(--space-1); }
+.ds-gap-2 { gap: var(--space-2); }
+.ds-gap-3 { gap: var(--space-3); }
+.ds-gap-4 { gap: var(--space-4); }
+.ds-gap-5 { gap: var(--space-5); }
+.ds-gap-6 { gap: var(--space-6); }
+
+.ds-p-4 { padding: var(--space-4); }
+.ds-p-5 { padding: var(--space-5); }
+.ds-p-6 { padding: var(--space-6); }
+
+.ds-stack-2 > * + * { margin-top: var(--space-2); }
+.ds-stack-4 > * + * { margin-top: var(--space-4); }
+.ds-stack-5 > * + * { margin-top: var(--space-5); }
+.ds-stack-6 > * + * { margin-top: var(--space-6); }

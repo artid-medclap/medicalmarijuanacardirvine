@@ -1,6 +1,9 @@
 "use client";
 
+import { ArrowRight, Mail, Phone, User } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
+import { pricingPlans } from "@/data/pricing";
 import { SITE } from "@/data/site";
 import { submitApplication } from "@/lib/submitApplication";
 import { Button } from "@/components/ui/Button";
@@ -14,7 +17,7 @@ type FormState = {
   marketingConsent: boolean;
 };
 
-type FieldErrors = Partial<Record<keyof FormState, string>>;
+type FieldErrors = Partial<Record<keyof FormState | "fullName", string>>;
 
 const initialState: FormState = {
   firstName: "",
@@ -25,13 +28,18 @@ const initialState: FormState = {
   marketingConsent: false,
 };
 
-function validate(values: FormState): FieldErrors {
+const lowestPlanPrice = Math.min(...pricingPlans.map((plan) => plan.price));
+
+function validate(values: FormState, hero: boolean): FieldErrors {
   const errors: FieldErrors = {};
   if (values.firstName.trim().length < 2) {
-    errors.firstName = "Enter your first name.";
+    errors.firstName = hero ? "Enter your first and last name." : "Enter your first name.";
   }
-  if (values.lastName.trim().length < 2) {
+  if (!hero && values.lastName.trim().length < 2) {
     errors.lastName = "Enter your last name.";
+  }
+  if (hero && values.lastName.trim().length < 2 && values.firstName.trim().length >= 2) {
+    errors.fullName = "Include your last name.";
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
     errors.email = "Enter a valid email address.";
@@ -46,7 +54,20 @@ function validate(values: FormState): FieldErrors {
   return errors;
 }
 
-export function ApplicationForm() {
+function splitFullName(fullName: string) {
+  const trimmed = fullName.trim();
+  const space = trimmed.indexOf(" ");
+  if (space === -1) {
+    return { firstName: trimmed, lastName: "" };
+  }
+  return {
+    firstName: trimmed.slice(0, space),
+    lastName: trimmed.slice(space + 1).trim(),
+  };
+}
+
+export function ApplicationForm({ variant = "default" }: { variant?: "default" | "hero" }) {
+  const isHero = variant === "hero";
   const [values, setValues] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "complete" | "error">("idle");
@@ -54,7 +75,7 @@ export function ApplicationForm() {
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const nextErrors = validate(values);
+    const nextErrors = validate(values, isHero);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
@@ -73,12 +94,23 @@ export function ApplicationForm() {
     setValues((current) => ({ ...current, [key]: value }));
   }
 
+  function onFullNameChange(fullName: string) {
+    const { firstName, lastName } = splitFullName(fullName);
+    setValues((current) => ({ ...current, firstName, lastName }));
+  }
+
+  const fullNameDisplay = [values.firstName, values.lastName].filter(Boolean).join(" ");
+
   if (status === "complete") {
     return (
-      <div className="rounded-[22px] border border-primary/10 bg-surface p-6 text-center shadow-[0_24px_60px_rgba(13,42,20,0.14)] sm:p-8">
-        <p className="text-sm font-semibold text-primary">
-          Request received
-        </p>
+      <div
+        className={
+          isHero
+            ? "hero-form-card text-center"
+            : "rounded-[22px] border border-primary/10 bg-surface p-6 text-center shadow-[0_24px_60px_rgba(13,42,20,0.14)] sm:p-8"
+        }
+      >
+        <p className="text-sm font-semibold text-[var(--color-heading)]">Request received</p>
         <p className="mt-3 text-base leading-7 text-text-muted">{message}</p>
         <a
           href={`tel:${SITE.phone}`}
@@ -90,102 +122,215 @@ export function ApplicationForm() {
     );
   }
 
+  const formClassName = isHero
+    ? "hero-form-card w-full"
+    : "premium-panel mx-auto w-full max-w-xl p-5 backdrop-blur-sm sm:p-8 xl:max-w-none";
+
   return (
     <form
       onSubmit={onSubmit}
       noValidate
-      className="premium-panel mx-auto w-full max-w-xl p-5 backdrop-blur-sm sm:p-8 xl:max-w-none"
+      className={formClassName}
       aria-labelledby="application-form-heading"
     >
-      <h2 id="application-form-heading" className="text-center text-xl font-semibold text-accent sm:text-2xl">
+      <h2
+        id="application-form-heading"
+        className={
+          isHero ? "hero-form-title text-left text-![#17382D]" : "text-center text-xl font-semibold text-accent sm:text-2xl"
+        }
+      >
         Get Approved Today
       </h2>
-      <p className="mt-2 text-center text-sm text-text-muted">
-        Plans start at $55. No hidden evaluation fees.
-      </p>
 
-      <div className="mt-6 grid gap-4 min-[480px]:grid-cols-2">
-        <Field
-          id="firstName"
-          label="First Name"
-          autoComplete="given-name"
-          value={values.firstName}
-          error={errors.firstName}
-          placeholder="Enter your first name"
-          onChange={(value) => update("firstName", value)}
-        />
-        <Field
-          id="lastName"
-          label="Last Name"
-          autoComplete="family-name"
-          value={values.lastName}
-          error={errors.lastName}
-          placeholder="Enter your last name"
-          onChange={(value) => update("lastName", value)}
-        />
-        <Field
-          id="email"
-          label="Email Address"
-          type="email"
-          autoComplete="email"
-          className="sm:col-span-2"
-          placeholder="Enter your email address"
-          value={values.email}
-          error={errors.email}
-          onChange={(value) => update("email", value)}
-        />
-        <Field
-          id="phone"
-          label="Phone Number"
-          type="tel"
-          autoComplete="tel"
-          className="sm:col-span-2"
-          placeholder="Enter your phone number"
-          value={values.phone}
-          error={errors.phone}
-          onChange={(value) => update("phone", value)}
-        />
+      {isHero ? (
+        <p className="hero-form-banner">
+          <strong>Plans starting at ${lowestPlanPrice} only</strong>
+          <span className="hero-form-banner-note">
+            {" "}
+            No hidden fees. Cancel anytime.
+          </span>
+        </p>
+      ) : (
+        <p className="mt-2 text-center text-sm text-text-muted">
+          Plans start at ${lowestPlanPrice}. No hidden evaluation fees.
+        </p>
+      )}
+
+      <div className={`mt-6 ${isHero ? "space-y-4" : "grid gap-4 min-[480px]:grid-cols-2"}`}>
+        {isHero ? (
+          <>
+            <HeroIconField
+              id="fullName"
+              label="Name (First & Last)"
+              required
+              icon={User}
+              type="text"
+              autoComplete="name"
+              value={fullNameDisplay}
+              error={errors.fullName ?? errors.firstName}
+              onChange={onFullNameChange}
+            />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <HeroIconField
+                id="email"
+                label="Email"
+                required
+                icon={Mail}
+                type="email"
+                autoComplete="email"
+                value={values.email}
+                error={errors.email}
+                onChange={(value) => update("email", value)}
+              />
+              <HeroIconField
+                id="phone"
+                label="Phone Number"
+                required
+                icon={Phone}
+                type="tel"
+                autoComplete="tel"
+                value={values.phone}
+                error={errors.phone}
+                onChange={(value) => update("phone", value)}
+              />
+            </div>
+          </>
+        ) : (
+          <>
+            <Field
+              id="firstName"
+              label="First Name"
+              autoComplete="given-name"
+              value={values.firstName}
+              error={errors.firstName}
+              // placeholder="Enter your first name"
+              onChange={(value) => update("firstName", value)}
+            />
+            <Field
+              id="lastName"
+              label="Last Name"
+              autoComplete="family-name"
+              value={values.lastName}
+              error={errors.lastName}
+              // placeholder="Enter your last name"
+              onChange={(value) => update("lastName", value)}
+            />
+            <HeroIconField
+              id="email"
+              label="Email Address"
+              icon={Mail}
+              type="email"
+              autoComplete="email"
+              className="sm:col-span-2"
+              hero={false}
+              // placeholder="Enter your email address"
+              value={values.email}
+              error={errors.email}
+              onChange={(value) => update("email", value)}
+            />
+            <HeroIconField
+              id="phone"
+              label="Phone Number"
+              icon={Phone}
+              type="tel"
+              autoComplete="tel"
+              className="sm:col-span-2"
+              hero={false}
+              // placeholder="Enter your phone number"
+              value={values.phone}
+              error={errors.phone}
+              onChange={(value) => update("phone", value)}
+            />
+          </>
+        )}
       </div>
 
-      <div className="mt-5 space-y-3">
-        <label className="flex items-start gap-3 text-sm leading-6 text-text">
-          <input
-            type="checkbox"
-            className="mt-1 h-4 w-4 rounded border-border text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            checked={values.acceptedTerms}
-            onChange={(event) => update("acceptedTerms", event.target.checked)}
-            aria-invalid={Boolean(errors.acceptedTerms)}
-            aria-describedby={errors.acceptedTerms ? "acceptedTerms-error" : undefined}
-            required
-          />
-          <span>
-            I accept the{" "}
-            <a href={SITE.legal.terms} className="font-semibold text-secondary hover:underline">
-              Terms and Conditions
-            </a>
-            .
-          </span>
-        </label>
-        {errors.acceptedTerms ? (
-          <p id="acceptedTerms-error" className="text-sm text-red-600">
-            {errors.acceptedTerms}
-          </p>
-        ) : null}
+      {isHero ? (
+        <div className="mt-5 space-y-3">
+          <div className="hero-form-consent">
+            <label>
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                checked={values.acceptedTerms}
+                onChange={(event) => update("acceptedTerms", event.target.checked)}
+                aria-invalid={Boolean(errors.acceptedTerms)}
+                aria-describedby={errors.acceptedTerms ? "acceptedTerms-error" : undefined}
+                required
+              />
+              <span>
+                I accept the{" "}
+                <a
+                  href={SITE.legal.terms}
+                  className="font-semibold text-[var(--color-heading)] underline underline-offset-2"
+                >
+                  Terms and Conditions
+                </a>
+                *
+              </span>
+            </label>
+          </div>
+          {errors.acceptedTerms ? (
+            <p id="acceptedTerms-error" className="text-sm text-red-600">
+              {errors.acceptedTerms}
+            </p>
+          ) : null}
 
-        <label className="flex items-start gap-3 text-sm leading-6 text-text-muted">
-          <input
-            type="checkbox"
-            className="mt-1 h-4 w-4 rounded border-border text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            checked={values.marketingConsent}
-            onChange={(event) => update("marketingConsent", event.target.checked)}
-            placeholder="I agree to receive educational emails, offers, and service updates. This is separate from required service terms."
-          />
-          <span>
-            Optional: I agree to receive educational emails, offers, and service updates.
-            This is separate from required service terms.
-          </span>
-        </label>
-      </div>
+          <div className="hero-form-consent hero-form-consent--muted">
+            <label>
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                checked={values.marketingConsent}
+                onChange={(event) => update("marketingConsent", event.target.checked)}
+              />
+              <span>
+                I agree to receive emails with educational content, exclusive offers,
+                partnership discounts, and marketing updates
+              </span>
+            </label>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-5 space-y-3">
+          <label className="flex items-start gap-3 text-sm leading-6 text-[var(--color-text)]">
+            <input
+              type="checkbox"
+              className="mt-1 h-4 w-4 shrink-0 rounded border-border text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              checked={values.acceptedTerms}
+              onChange={(event) => update("acceptedTerms", event.target.checked)}
+              aria-invalid={Boolean(errors.acceptedTerms)}
+              aria-describedby={errors.acceptedTerms ? "acceptedTerms-error" : undefined}
+              required
+            />
+            <span>
+              I accept the{" "}
+              <a href={SITE.legal.terms} className="font-semibold text-secondary hover:underline">
+                Terms and Conditions
+              </a>
+              .
+            </span>
+          </label>
+          {errors.acceptedTerms ? (
+            <p id="acceptedTerms-error" className="text-sm text-red-600">
+              {errors.acceptedTerms}
+            </p>
+          ) : null}
+
+          <label className="flex items-start gap-3 text-sm leading-6 text-[var(--color-text-muted)]">
+            <input
+              type="checkbox"
+              className="mt-1 h-4 w-4 shrink-0 rounded border-border text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              checked={values.marketingConsent}
+              onChange={(event) => update("marketingConsent", event.target.checked)}
+            />
+            <span>
+              Optional: I agree to receive educational emails, offers, and service updates. This
+              is separate from required service terms.
+            </span>
+          </label>
+        </div>
+      )}
 
       {status === "error" ? (
         <p className="mt-4 text-sm text-red-600" role="alert">
@@ -193,10 +338,106 @@ export function ApplicationForm() {
         </p>
       ) : null}
 
-      <Button type="submit" className="mt-6 w-full" disabled={status === "submitting"}>
-        {status === "submitting" ? "Submitting..." : "Get Your Card"}
-      </Button>
+      {isHero ? (
+        <div className="hero-form-footer mt-6">
+          <button
+            type="submit"
+            disabled={status === "submitting"}
+            className="hero-form-submit inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary uppercase text-white shadow-[var(--shadow-button)] transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {status === "submitting" ? "Submitting..." : "Get Your Card"}
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </button>
+          <p className="hero-form-footer-note">
+            Preview only. Details aren&apos;t saved or sent.
+          </p>
+        </div>
+      ) : (
+        <Button type="submit" className="mt-6 w-full" disabled={status === "submitting"}>
+          {status === "submitting" ? "Submitting..." : "Get Your Card"}
+        </Button>
+      )}
     </form>
+  );
+}
+
+function HeroIconField({
+  id,
+  label,
+  value,
+  onChange,
+  error,
+  type = "text",
+  autoComplete,
+  placeholder,
+  icon: Icon,
+  className = "",
+  hero = true,
+  required,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  error?: string;
+  type?: string;
+  autoComplete?: string;
+  placeholder?: string;
+  icon: LucideIcon;
+  className?: string;
+  hero?: boolean;
+  required?: boolean;
+}) {
+  if (!hero) {
+    return (
+      <Field
+        id={id}
+        label={label}
+        value={value}
+        onChange={onChange}
+        error={error}
+        type={type}
+        autoComplete={autoComplete}
+        placeholder={placeholder}
+        className={className}
+      />
+    );
+  }
+
+  const labelText = `${label}${required ? "*" : ""}`;
+
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="hero-form-field-label">
+        {labelText}
+      </label>
+      <div className="relative">
+        <span
+          className="pointer-events-none absolute left-4 top-1/2 z-[1] -translate-y-1/2 text-[var(--color-primary)]"
+          aria-hidden="true"
+        >
+          <Icon className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.75} />
+        </span>
+        <input
+          id={id}
+          name={id}
+          type={type}
+          autoComplete={autoComplete}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+          required={required}
+          placeholder={placeholder}
+          className="field-input hero-field-input !pl-7"
+        />
+      </div>
+      {error ? (
+        <p id={`${id}-error`} className="field-error">
+          {error}
+        </p>
+      ) : null}
+    </div>
   );
 }
 

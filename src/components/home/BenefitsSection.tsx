@@ -1,39 +1,94 @@
-import { FileText, Lock, Receipt, Stethoscope, UserRound, Video } from "lucide-react";
-import { benefits } from "@/data/benefits";
-import { Card } from "@/components/ui/Card";
-import { Container } from "@/components/layout/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+"use client";
 
-const icons = {
-  scale: FileText,
-  stethoscope: Stethoscope,
-  user: UserRound,
-  video: Video,
-  lock: Lock,
-  receipt: Receipt,
-};
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { benefitCards } from "@/data/benefits";
+import { Container } from "@/components/layout/Container";
+
+const DEFAULT_OPEN_ID = "home-cultivation";
+const BENEFIT_ROWS = [benefitCards.slice(0, 3), benefitCards.slice(3, 6)];
 
 export function BenefitsSection() {
+  const [openId, setOpenId] = useState<string | null>(DEFAULT_OPEN_ID);
+
+  function toggle(id: string) {
+    setOpenId((current) => (current === id ? null : id));
+  }
+
   return (
-    <section id="benefits" className="bg-background py-16 sm:py-20">
+    <section id="benefits" className="benefits-section bg-[var(--color-bg)] py-12 sm:py-16 lg:py-20">
       <Container>
-        <SectionHeading
-          title="Benefits of Getting a Medical Marijuana Card in Irvine"
-          description="A physician recommendation can support lawful medical cannabis use in California. Specific protections, tax treatment, and identification cards depend on your documentation and current state law."
-        />
-        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {benefits.map((benefit) => {
-            const Icon = icons[benefit.icon];
-            return (
-              <Card key={benefit.title} as="article" className="p-7">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-lg font-semibold text-text">{benefit.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-text-muted">{benefit.description}</p>
-              </Card>
-            );
-          })}
+        <header className="max-w-3xl">
+          <span className="mb-4 block h-1 w-10 rounded-full bg-[var(--color-accent)]" aria-hidden="true" />
+          <h2 className="text-balance">
+            Benefits of Getting Your Medical Marijuana Card in Irvine, CA
+          </h2>
+          <p className="hero-lead mt-4 max-w-2xl">
+            Unlock exclusive legal, medical, and lifestyle advantages with your official CA MMJ
+            card.
+          </p>
+        </header>
+
+        <div className="benefits-board mt-8 lg:mt-10">
+          {BENEFIT_ROWS.map((row, rowIndex) => (
+            <ul key={rowIndex} className="benefits-board__row">
+              {row.map((card) => {
+                const isOpen = openId === card.id;
+                const detailId = `benefit-detail-${card.id}`;
+                const triggerId = `benefit-trigger-${card.id}`;
+
+                return (
+                  <li key={card.id}>
+                    <article
+                      className={`benefit-tile${isOpen ? " is-open" : ""}`}
+                      onClick={() => toggle(card.id)}
+                    >
+                      <h3 className="benefit-tile__title">
+                        <button
+                          id={triggerId}
+                          type="button"
+                          className="benefit-tile__trigger"
+                          aria-expanded={isOpen}
+                          aria-controls={detailId}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            toggle(card.id);
+                          }}
+                        >
+                          <span className="benefit-tile__label">{card.title}</span>
+                        </button>
+                      </h3>
+
+                      <span className="benefit-tile__fab" aria-hidden="true">
+                        <ArrowRight className="benefit-tile__arrow h-4 w-4" strokeWidth={2} />
+                      </span>
+
+                      <div
+                        id={detailId}
+                        role="region"
+                        aria-labelledby={triggerId}
+                        aria-hidden={!isOpen}
+                        className="benefit-tile__detail"
+                      >
+                        <p className="benefit-tile__description">{card.description}</p>
+                      </div>
+
+                      <div className="benefit-tile__media">
+                        <Image
+                          src={card.image}
+                          alt={card.imageAlt}
+                          fill
+                          className="object-cover object-center"
+                          sizes="(max-width: 1024px) 90vw, 28vw"
+                        />
+                      </div>
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
         </div>
       </Container>
     </section>
