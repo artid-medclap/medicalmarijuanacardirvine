@@ -6,18 +6,19 @@ import { useState } from "react";
 import { benefitCards } from "@/data/benefits";
 import { Container } from "@/components/layout/Container";
 
+/** Only one benefit card open across the whole section (any row). */
 const DEFAULT_OPEN_ID = "home-cultivation";
 const BENEFIT_ROWS = [benefitCards.slice(0, 3), benefitCards.slice(3, 6)];
 
 export function BenefitsSection() {
-  const [openId, setOpenId] = useState<string | null >(DEFAULT_OPEN_ID);
+  const [openId, setOpenId] = useState<string | null>(DEFAULT_OPEN_ID);
 
   function toggle(id: string) {
     setOpenId((current) => (current === id ? null : id));
   }
 
   return (
-    <section id="benefits" className="benefits-section bg-[#F7F6F1] py-12 sm:py-16 lg:py-20">
+    <section id="benefits" className="benefits-section py-12 sm:py-16 lg:py-20">
       <Container>
         <header className="max-w-3xl">
           <span className="mb-4 block h-1 w-10 rounded-full bg-[var(--color-accent)]" aria-hidden="true" />
@@ -44,35 +45,37 @@ export function BenefitsSection() {
                       className={`benefit-tile${isOpen ? " is-open" : ""}`}
                       onClick={() => toggle(card.id)}
                     >
-                      <h3 className="benefit-tile__title">
-                        <button
-                          id={triggerId}
-                          type="button"
-                          className="benefit-tile__trigger"
-                          aria-expanded={isOpen}
-                          aria-controls={detailId}
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            toggle(card.id);
-                          }}
+                      <div className="benefit-tile__copy">
+                        <h3 className="benefit-tile__title">
+                          <button
+                            id={triggerId}
+                            type="button"
+                            className="benefit-tile__trigger"
+                            aria-expanded={isOpen}
+                            aria-controls={detailId}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              toggle(card.id);
+                            }}
+                          >
+                            <span className="benefit-tile__label">{card.title}</span>
+                          </button>
+                        </h3>
+
+                        <div
+                          id={detailId}
+                          role="region"
+                          aria-labelledby={triggerId}
+                          aria-hidden={!isOpen}
+                          className="benefit-tile__detail"
                         >
-                          <span className="benefit-tile__label">{card.title}</span>
-                        </button>
-                      </h3>
+                          <p className="benefit-tile__description">{card.description}</p>
+                        </div>
+                      </div>
 
                       <span className="benefit-tile__fab" aria-hidden="true">
                         <ArrowRight className="benefit-tile__arrow h-4 w-4" strokeWidth={2} />
                       </span>
-
-                      <div
-                        id={detailId}
-                        role="region"
-                        aria-labelledby={triggerId}
-                        aria-hidden={!isOpen}
-                        className="benefit-tile__detail"
-                      >
-                        <p className="benefit-tile__description">{card.description}</p>
-                      </div>
 
                       <div className="benefit-tile__media">
                         <Image

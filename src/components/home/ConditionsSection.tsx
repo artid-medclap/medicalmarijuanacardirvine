@@ -2,11 +2,12 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { qualifyingConditionsGrid } from "@/data/conditions";
+import { qualifyingConditionIconMap } from "@/components/home/conditionIcons";
 import { Container } from "@/components/layout/Container";
 
 export function ConditionsSection() {
   return (
-    <section id="conditions" className="conditions-section bg-[var(--color-bg)] py-12 sm:py-16 lg:py-20">
+    <section id="conditions" className="conditions-section py-12 sm:py-16 lg:py-20">
       <Container>
         <div className="conditions-layout">
           <div className="conditions-layout__content min-w-0">
@@ -21,11 +22,19 @@ export function ConditionsSection() {
             </p>
 
             <ul className="conditions-matrix" role="list">
-              {qualifyingConditionsGrid.map((name) => (
-                <li key={name} className="conditions-matrix__cell">
-                  {name}
-                </li>
-              ))}
+              {qualifyingConditionsGrid.map(({ name, icon }) => {
+                const Icon = qualifyingConditionIconMap[icon];
+                return (
+                  <li key={name}>
+                    <span className="conditions-matrix__cell">
+                      <span className="conditions-matrix__icon" aria-hidden="true">
+                        <Icon className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.75} />
+                      </span>
+                      {name}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
 
             <p className="conditions-footnote mt-4 text-sm leading-relaxed text-[var(--color-text-secondary)]">

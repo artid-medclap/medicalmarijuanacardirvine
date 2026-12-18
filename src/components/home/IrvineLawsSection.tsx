@@ -5,7 +5,7 @@ import { JourneyCtaBanner } from "@/components/home/JourneyCtaBanner";
 
 export function IrvineLawsSection() {
   return (
-    <section id="laws" className="irvine-laws-section bg-[var(--color-bg)] py-12 sm:py-16 lg:py-20">
+    <section id="laws" className="irvine-laws-section py-12 sm:py-16 lg:py-20">
       <Container>
         <div className="irvine-laws-layout">
           <div className="irvine-laws-layout__intro min-w-0">

@@ -6,7 +6,7 @@ import { MoneyBackGuaranteeBanner } from "@/components/home/MoneyBackGuaranteeBa
 
 export function AboutMmjIrvineSection() {
   return (
-    <section id="about-irvine" className="about-irvine-section bg-[var(--color-bg)] py-12 sm:py-16 lg:py-20">
+    <section id="about-irvine" className="about-irvine-section py-12 sm:py-16 lg:py-20">
       <Container>
         <div className="about-irvine-layout">
           <div className="about-irvine-layout__copy min-w-0">
@@ -26,25 +26,21 @@ export function AboutMmjIrvineSection() {
               recommendation is not the same as a county-issued medical marijuana identification
               card (MMIC).
             </p>
-            <Link href="#apply" className="about-irvine-ghost-cta mt-8">
-              Book Your Consultation
+            <Link href="/about" className="about-irvine-ghost-cta mt-8">
+              Learn More
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
 
           <figure className="about-irvine-map-figure">
             <Image
-              src="/images/irvine-about-map.png"
+              src="/images/medical-consultation.jpg"
               alt="Stylized map highlighting Irvine, California"
               width={566}
               height={377}
               className="about-irvine-map-image"
               sizes="(max-width: 1024px) 100vw, 45vw"
             />
-            <figcaption className="about-irvine-map-tag">
-              <span className="about-irvine-map-tag__city">Irvine</span>
-              <span className="about-irvine-map-tag__state">California</span>
-            </figcaption>
           </figure>
         </div>
 

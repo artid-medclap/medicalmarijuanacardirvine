@@ -20,7 +20,7 @@ export const headerNav: NavItem[] = [
   { label: "Benefits", href: homeAnchors.benefits },
   { label: "Pricing", href: homeAnchors.pricing },
   { label: "FAQ", href: homeAnchors.faq },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Contact Us", href: homeAnchors.whyUs },
 ];
 
 /** Primary header/mobile menu. Kept as an alias for existing imports. */

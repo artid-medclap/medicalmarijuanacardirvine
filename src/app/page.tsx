@@ -1,5 +1,4 @@
 import { HeroSection } from "@/components/home/HeroSection";
-import { TrustIndicators } from "@/components/home/TrustIndicators";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { BenefitsSection } from "@/components/home/BenefitsSection";
 import { ConditionsSection } from "@/components/home/ConditionsSection";
@@ -15,7 +14,6 @@ export default function HomePage() {
   return (
     <div className="home-page">
       <HeroSection />
-      <TrustIndicators />
       <ProcessSection />
       <BenefitsSection />
       <ConditionsSection />

@@ -67,8 +67,9 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="site-footer__legal min-w-0">
-            <ul className="site-footer__legal-links" role="list">
+          <div className="site-footer__column site-footer__legal min-w-0">
+            <h2 className="site-footer__heading">Legal</h2>
+            <ul className="site-footer__links" role="list">
               {footerLegalLinks.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="site-footer__link">

@@ -6,9 +6,9 @@ import { useEffect, useState } from "react";
 import { Container } from "@/components/layout/Container";
 
 const items: { icon: LucideIcon; label: string }[] = [
-  { icon: FileText, label: "Hassle-Free Application Process" },
   { icon: ShieldCheck, label: "HIPAA-Compliant Evaluation" },
   { icon: Award, label: "100% Money back Guarantee" },
+  { icon: FileText, label: "Hassle-Free Application Process" },
 ];
 
 function TrustSeparator() {
@@ -21,12 +21,12 @@ function TrustSeparator() {
 
 function TrustItem({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
   return (
-    <li className="flex shrink-0 items-center gap-4.5">
+    <li className="flex shrink-0 items-center gap-3 sm:gap-3.5">
       <span
         className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface shadow-[0_1px_4px_rgba(31,73,56,0.06)]"
         aria-hidden="true"
       >
-        <Icon className="h-5.5 w-5.5 text-primary" strokeWidth={2} />
+        <Icon className="h-[1.375rem] w-[1.375rem] text-primary" strokeWidth={2} />
       </span>
       <span className="whitespace-nowrap text-[0.8125rem] font-semibold leading-none text-primary sm:text-sm">
         {label}
@@ -35,8 +35,16 @@ function TrustItem({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
   );
 }
 
-export function TrustIndicators() {
+export function TrustIndicators({
+  variant = "default",
+  embedded = false,
+}: {
+  variant?: "default" | "hero";
+  /** When true, omit outer Container (parent already provides layout width). */
+  embedded?: boolean;
+}) {
   const [playing, setPlaying] = useState(true);
+  const isHero = variant === "hero";
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -52,12 +60,7 @@ export function TrustIndicators() {
 
   const loopItems = [...items, ...items];
 
-  return (
-    <section
-      aria-label="Trust and compliance highlights"
-      className="trust-bar border-y border-border/60 bg-[color-mix(in_srgb,var(--color-sage)_42%,var(--color-bg))] py-3 sm:py-3.5"
-    >
-      <Container>
+  const inner = (
         <div className="flex items-center gap-3">
           <div className="trust-marquee min-w-0 flex-1 overflow-hidden" aria-live="off">
             <ul
@@ -77,7 +80,7 @@ export function TrustIndicators() {
             </ul>
           </div>
 
-          <button
+          {/* <button
             type="button"
             className="trust-marquee-toggle inline-flex shrink-0 items-center justify-center text-primary transition hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             onClick={() => setPlaying((value) => !value)}
@@ -85,13 +88,24 @@ export function TrustIndicators() {
             aria-label={playing ? "Pause trust highlights marquee" : "Play trust highlights marquee"}
           >
             {playing ? (
-              <Pause className="h-5.5 w-5.5" strokeWidth={2} aria-hidden="true" />
+              <Pause className="h-[1.375rem] w-[1.375rem]" strokeWidth={2} aria-hidden="true" />
             ) : (
-              <Play className="h-5.5 w-5.5 translate-x-px" strokeWidth={2} aria-hidden="true" />
+              <Play className="h-[1.375rem] w-[1.375rem] translate-x-px" strokeWidth={2} aria-hidden="true" />
             )}
-          </button>
+          </button> */}
         </div>
-      </Container>
+  );
+
+  return (
+    <section
+      aria-label="Trust and compliance highlights"
+      className={
+        isHero
+          ? "hero-home__trust trust-bar"
+          : "trust-bar border-y border-border/60 bg-[color-mix(in_srgb,var(--color-sage)_42%,var(--color-bg))] py-3 sm:py-3.5"
+      }
+    >
+      {embedded ? inner : <Container>{inner}</Container>}
     </section>
   );
 }

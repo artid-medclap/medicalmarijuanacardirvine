@@ -11,7 +11,7 @@ export function FAQSection() {
   const baseId = useId();
 
   return (
-    <section id="faq" className="faq-section bg-[var(--color-bg)] py-12 sm:py-16 lg:py-20">
+    <section id="faq" className="faq-section py-12 sm:py-16 lg:py-20">
       <Container>
         <div className="faq-layout">
           <aside className="faq-sidebar min-w-0">
