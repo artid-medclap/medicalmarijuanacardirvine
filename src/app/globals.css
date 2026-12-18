@@ -2082,7 +2082,7 @@ a {
   position: relative;
   z-index: 1;
   margin: var(--space-4) 0 0;
-  font-family: var(--font-family-heading);
+  font-family: var(--font-family-body);
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.35;
@@ -2137,6 +2137,11 @@ a {
   box-shadow: 0 10px 28px rgba(31, 73, 56, 0.06);
 }
 
+.faq-item[open] {
+  border-color: color-mix(in srgb, var(--color-heading) 18%, var(--color-border));
+  box-shadow: 0 10px 28px rgba(31, 73, 56, 0.06);
+}
+
 .faq-item__heading {
   margin: 0;
 }
@@ -2160,17 +2165,11 @@ a {
 }
 
 .faq-item__question {
-  font-family: var(--font-family-heading);
-  font-size: 0.9375rem;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.45;
   color: var(--color-heading);
-}
-
-@media (min-width: 640px) {
-  .faq-item__question {
-    font-size: 1rem;
-  }
 }
 
 .faq-item__toggle {
@@ -2184,6 +2183,11 @@ a {
   border-radius: 9999px;
   background: var(--color-why-icon-bg);
   color: var(--color-heading);
+}
+
+.faq-item[open] .faq-item__toggle {
+  background: var(--color-heading);
+  color: var(--color-surface);
 }
 
 .faq-item__panel {
@@ -2204,8 +2208,8 @@ a {
 .faq-item__answer {
   margin: 0;
   padding: 0 var(--space-5) var(--space-5);
-  font-family: var(--font-family-body);
-  font-size: 0.9375rem;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--color-text-secondary);
 }
@@ -3242,8 +3246,8 @@ a.site-footer__contact-row:hover {
 
 .page-step-card__badge {
   position: absolute;
-  top: -0.75rem;
-  left: var(--space-5);
+  top: -1rem;
+  left:5.4rem;
   display: inline-flex;
   min-width: 2rem;
   align-items: center;
@@ -3255,6 +3259,12 @@ a.site-footer__contact-row:hover {
   font-size: var(--text-body-sm-size);
   font-weight: 700;
   color: var(--color-surface);
+}
+.page-step-card:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-border));
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+  background: var(--color-surface-soft);
 }
 
 .page-card {
@@ -3364,8 +3374,8 @@ a.site-footer__contact-row:hover {
   gap: var(--space-4);
   padding: var(--space-5) var(--space-5);
   text-align: left;
-  font-family: var(--font-family-body);
-  font-size: var(--text-body-sm-size);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--color-ink);
   transition: color var(--duration-base) var(--ease-out-soft);
@@ -3422,9 +3432,9 @@ a.site-footer__contact-row:hover {
 .page-faq__body p {
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
-  font-family: var(--font-family-body);
-  font-size: var(--text-body-sm-size);
-  line-height: calc(var(--text-body-sm-leading) / var(--text-body-sm-size));
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75rem;
   color: var(--color-muted);
 }
 
@@ -4275,6 +4285,38 @@ button,
 :where(a, button, input, textarea, select, summary):focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+}
+
+/* Homepage section rhythm and shared background palette. */
+.home-page {
+  background: var(--brand-header-bg);
+}
+
+.home-page > section {
+  background:
+    radial-gradient(
+      ellipse 58% 48% at 4% 0%,
+      color-mix(in srgb, var(--color-accent) 10%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 44% 40% at 96% 8%,
+      color-mix(in srgb, var(--color-primary) 5%, transparent),
+      transparent 52%
+    ),
+    var(--brand-header-bg);
+}
+
+.home-page > section + section {
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
+}
+
+.home-page > .trust-bar {
+  background: var(--brand-header-bg);
+}
+
+.home-page > .pricing-section {
+  background: var(--brand-header-bg);
 }
 
 /* Scroll reveal without JS — avoids hydration mismatches from DOM class injection. */

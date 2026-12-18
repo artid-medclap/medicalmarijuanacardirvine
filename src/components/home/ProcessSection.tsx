@@ -43,7 +43,7 @@ export function ProcessSection() {
 
   return (
     <section id="process" className="process-section bg-[var(--color-bg)] py-12 sm:py-16 lg:py-20">
-      <Container>
+      <Container className="max-w-6xl base-container  p-7 border-t border-[var(--color-border)] bg-white shadow-lg rounded-xl">
         <header className="mx-auto max-w-3xl text-center">
           <span
             className="mx-auto mb-4 block h-0.5 w-10 rounded-full bg-[var(--color-heading)]"

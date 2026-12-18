@@ -13,7 +13,7 @@ import {ContactSection} from "@/components/home/ContactSection";
 
 export default function HomePage() {
   return (
-    <>
+    <div className="home-page">
       <HeroSection />
       <TrustIndicators />
       <ProcessSection />
@@ -25,6 +25,6 @@ export default function HomePage() {
       <PricingSection />
       <IrvineLawsSection />
       <FAQSection/>
-    </>
+    </div>
   );
 }

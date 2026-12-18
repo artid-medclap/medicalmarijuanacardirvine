@@ -25,7 +25,7 @@ export function FAQPageContent() {
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-text-muted sm:text-lg sm:leading-8">
             Find helpful information about medical marijuana evaluations, recommendations, and
-            California's Medical Marijuana Identification Card program.
+            California&apos;s Medical Marijuana Identification Card program.
           </p>
         </Container>
       </section>
@@ -46,21 +46,21 @@ export function FAQPageContent() {
                 <p className="text-sm text-text-muted">{faqs.length} helpful answers</p>
               </div>
 
-              <div className="space-y-3">
+              <div className="faq-accordion">
                 {faqs.map((item, index) => (
                   <details
                     key={item.question}
                     open={index === 0}
-                    className="group rounded-[var(--radius-card)] border border-border bg-white shadow-sm transition-all duration-300 open:border-primary/25 open:shadow-[var(--shadow-card)]"
+                    className="faq-item group"
                   >
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-left text-sm font-semibold text-text transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary sm:px-7 sm:text-base [&::-webkit-details-marker]:hidden">
-                      {item.question}
-                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform duration-300 group-open:rotate-180 group-open:bg-primary group-open:text-white motion-reduce:transition-none">
-                        <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                    <summary className="faq-item__trigger [&::-webkit-details-marker]:hidden">
+                      <span className="faq-item__question">{item.question}</span>
+                      <span className="faq-item__toggle" aria-hidden="true">
+                        <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
                       </span>
                     </summary>
-                    <div className="px-5 pb-6 sm:px-7">
-                      <p className="max-w-4xl border-t border-border pt-4 text-sm leading-7 text-text-muted">
+                    <div className="faq-item__panel-inner">
+                      <p className="faq-item__answer">
                         {item.answer}
                       </p>
                     </div>
@@ -81,7 +81,7 @@ export function FAQPageContent() {
                 Need a hand?
               </p>
               <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
-                We're happy to help.
+                We&apos;re happy to help.
               </h2>
               <p className="mt-3 text-sm leading-7 text-white/80">
                 Our Irvine support team can help you understand the process and find your next step.

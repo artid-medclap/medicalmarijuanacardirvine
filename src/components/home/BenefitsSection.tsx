@@ -17,7 +17,7 @@ export function BenefitsSection() {
   }
 
   return (
-    <section id="benefits" className="benefits-section bg-[var(--color-bg)] py-12 sm:py-16 lg:py-20">
+    <section id="benefits" className="benefits-section bg-[#F7F6F1] py-12 sm:py-16 lg:py-20">
       <Container>
         <header className="max-w-3xl">
           <span className="mb-4 block h-1 w-10 rounded-full bg-[var(--color-accent)]" aria-hidden="true" />
