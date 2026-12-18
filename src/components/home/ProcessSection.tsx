@@ -51,7 +51,6 @@ export function ProcessSection() {
   const [paused, setPaused] = useState(false);
 
   const activate = useCallback((index: number) => setActiveStep(index), []);
-
   const previewStep = hoveredStep ?? activeStep;
   const active = steps[activeStep];
   const [todayMiniDate, setTodayMiniDate] = useState<ReturnType<

@@ -15,8 +15,8 @@ export function HeroSection() {
           <div className="hero-home__layout">
             <div className="hero-home__copy">
               <h1 className="hero-heading hero-home__title">
-                <span className="hero-home__title-span">Get Your Medical</span>
-                <span className="hero-home__title-span"> Marijuana Card</span>
+                <span className="hero-home__title-span">Get Your Medical</span>{" "}
+                <span className="hero-home__title-span">Marijuana Card in Irvine</span>
                
               </h1>
               <p className="hero-lead measure hero-home__lead max-w-md">
