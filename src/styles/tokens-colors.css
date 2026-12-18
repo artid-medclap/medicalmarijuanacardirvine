@@ -1,7 +1,5 @@
 /**
  * Medical Marijuana Card Irvine — color & surface tokens
- * Source: Figma Make redesign + design-system handoff.
- * Validate contrast pairs in the live UI (WCAG 2.2 AA).
  */
 :root {
   /* Core palette (Figma Make) */
@@ -51,7 +49,7 @@
   --brand-primary: var(--color-primary);
   --brand-primary-dark: var(--color-primary-dark);
   --brand-primary-hover: var(--color-primary-hover);
-  --brand-header-bg:var(--color-bg);
+  --brand-header-bg: var(--color-bg);
   --brand-secondary: var(--color-accent);
   --brand-footer: #1b3b2b;
   --color-footer-accent: #a3c68c;

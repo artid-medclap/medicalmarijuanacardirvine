@@ -10,7 +10,7 @@ const DEFAULT_OPEN_ID = "home-cultivation";
 const BENEFIT_ROWS = [benefitCards.slice(0, 3), benefitCards.slice(3, 6)];
 
 export function BenefitsSection() {
-  const [openId, setOpenId] = useState<string | null>(DEFAULT_OPEN_ID);
+  const [openId, setOpenId] = useState<string | null >(DEFAULT_OPEN_ID);
 
   function toggle(id: string) {
     setOpenId((current) => (current === id ? null : id));

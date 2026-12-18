@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useLenis } from "lenis/react";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { headerNav } from "@/data/navigation";
 import { SITE } from "@/data/site";
 import { Button } from "@/components/ui/Button";
@@ -14,25 +15,40 @@ export function Header() {
   const lenis = useLenis();
 
   useEffect(() => {
-    if (!lenis) return;
-    if (open) {
-      lenis.stop();
-    } else {
-      lenis.start();
+    if (!open) {
+      lenis?.start();
+      return;
     }
-  }, [open, lenis]);
 
-  useEffect(() => {
-    document.body.classList.toggle("site-header-menu-open", open);
-    return () => document.body.classList.remove("site-header-menu-open");
-  }, [open]);
+    const scrollPosition = window.scrollY;
+    lenis?.stop();
+    const restoreScroll = () => {
+      window.scrollTo(0, scrollPosition);
+    };
+    const frame = window.requestAnimationFrame(restoreScroll);
+    const delayedRestore = window.setTimeout(restoreScroll, 100);
+    const finalRestore = window.setTimeout(restoreScroll, 400);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(delayedRestore);
+      window.clearTimeout(finalRestore);
+    };
+  }, [open, lenis]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") setOpen(false);
     }
+    function onPopState() {
+      setOpen(false);
+    }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("popstate", onPopState);
+    };
   }, []);
 
   useEffect(() => {
@@ -44,6 +60,44 @@ export function Header() {
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
+
+  const mobileMenu =
+    open && typeof document !== "undefined" ? (
+      <>
+        <button
+          type="button"
+          className="site-header__overlay lg:hidden"
+          aria-label="Close menu"
+          onClick={() => setOpen(false)}
+        />
+        <div
+          id="mobile-navigation"
+          data-lenis-prevent
+          className="site-header__drawer lg:hidden"
+        >
+          <nav className="site-header__drawer-nav" aria-label="Mobile">
+            {headerNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="site-header__drawer-link"
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Button
+              href="/#apply"
+              className="mt-3 w-full gap-1.5 rounded-full"
+              onClick={() => setOpen(false)}
+            >
+              Book Your Appointment
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Button>
+          </nav>
+        </div>
+      </>
+    ) : null;
 
   return (
     <header className={`site-header${open ? " is-menu-open" : ""}`}>
@@ -92,39 +146,8 @@ export function Header() {
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
         </button>
       </div>
+      {mobileMenu ? createPortal(mobileMenu, document.body) : null}
 
-      {open ? (
-        <>
-          <button
-            type="button"
-            className="site-header__overlay lg:hidden"
-            aria-label="Close menu"
-            onClick={() => setOpen(false)}
-          />
-          <div id="mobile-navigation" data-lenis-prevent className="site-header__drawer lg:hidden">
-            <nav className="site-header__drawer-nav" aria-label="Mobile">
-              {headerNav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="site-header__drawer-link"
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <Button
-                href="/#apply"
-                className="mt-3 w-full gap-1.5 rounded-full"
-                onClick={() => setOpen(false)}
-              >
-                Book Your Appointment
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Button>
-            </nav>
-          </div>
-        </>
-      ) : null}
     </header>
   );
 }

@@ -8,7 +8,8 @@ import { AboutMmjIrvineSection } from "@/components/home/AboutMmjIrvineSection";
 import { WhyChooseUsSection } from "@/components/home/WhyChooseUsSection";
 import { PricingSection } from "@/components/home/PricingSection";
 import { IrvineLawsSection } from "@/components/home/IrvineLawsSection";
-import { FAQSection } from "@/components/home/FAQSection";
+import {FAQSection} from "@/components/home/FAQSection";
+import {ContactSection} from "@/components/home/ContactSection";
 
 export default function HomePage() {
   return (
@@ -23,7 +24,7 @@ export default function HomePage() {
       <WhyChooseUsSection />
       <PricingSection />
       <IrvineLawsSection />
-      <FAQSection />
+      <FAQSection/>
     </>
   );
 }
