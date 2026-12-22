@@ -1,4 +1,5 @@
 import { Container } from "@/components/layout/Container";
+import "./PolicySlugContent.css";
 
 export function PolicyPageSkeleton() {
   return (

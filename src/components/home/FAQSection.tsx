@@ -3,6 +3,7 @@ import { ArrowRight, Mail } from "lucide-react";
 import { faqs, type FaqItem } from "@/data/faqs";
 import { Container } from "@/components/layout/Container";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
+import "./FAQSection.css";
 
 export function FAQSection({
   items = faqs,

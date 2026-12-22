@@ -6,6 +6,7 @@ import { DoctorsHubSections } from "@/components/doctors/DoctorsHubSections";
 import { FAQSection } from "@/components/home/FAQSection";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
+import "./DoctorsHub.css";
 
 const trust = [
   { icon: BadgeCheck, label: "California-licensed MDs" },

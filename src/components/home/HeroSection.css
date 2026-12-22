@@ -1,0 +1,283 @@
+.hero-home {
+  background-color: var(--color-surface-soft);
+  background-image:
+    radial-gradient(124.2% 124.2% at 95% 80%, #dde8df 0%, rgba(221, 232, 223, 0) 62%),
+    radial-gradient(141.42% 141.42% at 0% 0%, #e8f0e2 0%, rgba(232, 240, 226, 0) 55%);
+}
+
+.hero-home__title.hero-heading {
+  max-width: 100%;
+  font-size: clamp(2rem, 5.25vw + 1rem, 3.25rem);
+  line-height: 1.12;
+  word-spacing: 0.08em;
+  color: var(--color-heading);
+  text-wrap: balance;
+}
+
+.hero-home__title > span {
+  display: block;
+}
+
+@media (min-width: 480px) {
+  .hero-home__title {
+    font-size: clamp(2.25rem, 4.8vw + 0.75rem, 3rem);
+    max-width: 22rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-home__title {
+    max-width: 34rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-home__title {
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero-cta:not(.hero-home__cta) {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.hero-home__container {
+  width: 100%;
+  max-width: 1264px;
+  padding-top: var(--space-6);
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .hero-home__container {
+    padding-top: var(--space-7);
+    padding-bottom: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-home__container {
+    padding-top: var(--space-7);
+    padding-bottom: 3.5rem;
+  }
+}
+
+.hero-home__layout {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+  gap: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .hero-home__layout {
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-home__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
+    grid-template-rows: auto;
+    column-gap: 3.5rem;
+    row-gap: 3.5rem;
+    align-items: stretch;
+  }
+}
+
+.hero-home__copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .hero-home__copy {
+    /* Align H1 with form card title (matches .hero-form-card padding at 640px+) */
+    padding-top: var(--space-5);
+    padding-right: var(--space-2);
+  }
+}
+
+.hero-home__title {
+  margin: 0;
+}
+
+.hero-home__lead {
+  margin: 0;
+  max-width: 26rem;
+}
+
+.hero-home__actions {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.hero-home__spots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 9.25rem));
+  gap: 0.75rem;
+  margin-top: 0;
+  width: fit-content;
+}
+
+@media (min-width: 640px) {
+  .hero-home__spots {
+    grid-template-columns: repeat(3, minmax(0, 9.25rem));
+  }
+}
+
+.hero-home__benefits-cta {
+  padding-inline: 1.15rem 1.25rem;
+}
+
+.hero-home__spot {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 0.9rem 0.9rem;
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, var(--color-border));
+  background: var(--color-accent-soft);
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(31, 73, 56, 0.06);
+}
+
+.hero-home__spot:hover,
+.hero-home__spot:focus-visible {
+  background: var(--color-surface);
+  border-color: color-mix(in srgb, var(--color-accent) 50%, var(--color-border));
+}
+
+.hero-home__spot:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.hero-home__spot-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.hero-home__spot-title {
+  display: block;
+  font-family: var(--font-family-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-heading);
+}
+
+.hero-home__spot-text {
+  display: block;
+  font-family: var(--font-family-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+}
+
+.hero-home__form {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .hero-home__form {
+    justify-self: end;
+    width: 100%;
+    max-width: 36rem;
+  }
+}
+
+.hero-home__grid {
+  z-index: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-border) 55%, transparent) 0,
+    color-mix(in srgb, var(--color-border) 55%, transparent) 1px,
+    transparent 1px,
+    transparent 72px
+  );
+  background-size: 72px 100%;
+  opacity: 0.55;
+}
+
+.home-page > section:not(.hero-home) {
+  background-image: none;
+}
+
+.home-page > section:not(.hero-home):nth-child(even) {
+  background-color: var(--color-bg);
+}
+
+.home-page > section:not(.hero-home):nth-child(odd) {
+  background-color: var(--color-accent-soft);
+}
+
+.home-page > section:not(.hero-home).process-section {
+  background-color: #f7f6f1;
+  background-image: radial-gradient(
+    131.24% 131.24% at 85% 100%,
+    #c8d9be 0%,
+    rgba(200, 217, 190, 0) 75%
+  );
+}
+
+.home-page > section:not(.hero-home).benefits-section {
+  background-color: #f7f6f1;
+  background-image: none;
+}
+
+.home-page > section:not(.hero-home).conditions-section {
+  background-color: #e8f0e2;
+  background-image: none;
+}
+
+.home-page > section:not(.hero-home).doctors-consult-section {
+  background-color: #f7f6f1;
+  background-image: none;
+}
+
+.home-page > section:not(.hero-home).about-irvine-section {
+  background-color: #e8f0e2;
+  background-image: none;
+}
+
+.home-page > section:not(.hero-home).why-choose-section {
+  background-color: #f7f6f1;
+  background-image: none;
+}
+
+.home-page > section:not(.hero-home).pricing-section {
+  background-color: #f1f5f0;
+  background-image: none;
+}
+
+.home-page > section:not(.hero-home).irvine-laws-section {
+  background-color: #e8f0e2;
+  background-image: none;
+}
+
+.home-page > section:not(.hero-home).faq-section {
+  background-color: #f7f6f1;
+  background-image: none;
+}

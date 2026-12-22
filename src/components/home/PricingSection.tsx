@@ -4,6 +4,7 @@ import Link from "next/link";
 import { pricingPlans } from "@/data/pricing";
 import type { PricingPlan } from "@/data/pricing";
 import { Container } from "@/components/layout/Container";
+import "./PricingSection.css";
 
 const planIcons: Record<PricingPlan["id"], LucideIcon> = {
   bronze: FileText,

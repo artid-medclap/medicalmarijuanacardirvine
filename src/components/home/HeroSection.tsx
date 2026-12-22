@@ -4,6 +4,7 @@ import { ApplicationForm } from "@/components/home/ApplicationForm";
 import { TrustIndicators } from "@/components/home/TrustIndicators";
 import { Container } from "@/components/layout/Container";
 import { pricingPlans } from "@/data/pricing";
+import "./HeroSection.css";
 
 export function HeroSection() {
   return (

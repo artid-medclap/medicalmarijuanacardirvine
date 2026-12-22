@@ -1,0 +1,225 @@
+.benefits-board {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.benefits-board__row {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .benefits-board {
+    gap: 1rem;
+  }
+
+  .benefits-board__row {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .benefits-board__row > li {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 0;
+    transition: flex-grow 500ms var(--ease-out-soft);
+  }
+
+  .benefits-board__row > li:has(.benefit-tile.is-open) {
+    flex-grow: 2.15;
+  }
+}
+
+.benefit-tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "copy fab"
+    "media media";
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  padding: 0.85rem;
+  border-radius: 1.25rem;
+  border: 1px solid transparent;
+  background: var(--color-accent-soft);
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    background-color 500ms var(--ease-out-soft),
+    border-color 500ms var(--ease-out-soft),
+    box-shadow 500ms var(--ease-out-soft);
+}
+
+@media (min-width: 640px) {
+  .benefit-tile {
+    padding: 1rem 1.1rem 1.1rem;
+  }
+}
+
+.benefit-tile.is-open {
+  align-items: center;
+  border-color: color-mix(in srgb, var(--color-border) 85%, var(--color-accent-line));
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(31, 73, 56, 0.06);
+}
+
+@media (min-width: 768px) {
+  .benefit-tile.is-open {
+    grid-template-columns: minmax(0, 1fr) auto minmax(12rem, 1.2fr);
+    grid-template-areas: "copy fab media";
+    column-gap: 0.75rem;
+    align-items: center;
+    justify-items: stretch;
+  }
+
+  .benefit-tile.is-open .benefit-tile__media {
+    margin-top: 0;
+    width: 100%;
+    max-width: 24rem;
+    min-height: 11.5rem;
+    justify-self: center;
+    align-self: center;
+  }
+}
+
+.benefit-tile__copy {
+  grid-area: copy;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-self: center;
+}
+
+.benefit-tile.is-open .benefit-tile__copy {
+  align-self: center;
+  gap: var(--space-3);
+}
+
+.benefit-tile__title {
+  margin: 0;
+  min-width: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+}
+
+.benefit-tile__trigger {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.benefit-tile__label {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-family-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-deep);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  .benefit-tile__label {
+    font-size: 1.125rem;
+  }
+}
+
+.benefit-tile__fab {
+  grid-area: fab;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  justify-self: end;
+  align-self: start;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-surface) 82%, var(--color-accent-soft));
+  color: var(--color-deep);
+  transition: background-color 300ms var(--ease-out-soft), color 300ms var(--ease-out-soft);
+}
+
+.benefit-tile.is-open .benefit-tile__fab {
+  align-self: center;
+  justify-self: center;
+  background: var(--color-accent);
+}
+
+.benefit-tile__trigger:hover .benefit-tile__fab {
+  background: var(--color-surface);
+}
+
+.benefit-tile.is-open .benefit-tile__trigger:hover .benefit-tile__fab {
+  background: var(--color-accent);
+}
+
+.benefit-tile__arrow {
+  transform: rotate(-45deg);
+  transition: transform 300ms var(--ease-out-soft);
+}
+
+.benefit-tile.is-open .benefit-tile__arrow {
+  transform: rotate(90deg);
+}
+
+.benefit-tile__detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 500ms var(--ease-out-soft),
+    opacity 500ms var(--ease-out-soft);
+}
+
+.benefit-tile.is-open .benefit-tile__detail {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.benefit-tile__description {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  padding-top: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--text-body-sm-size);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.benefit-tile__media {
+  grid-area: media;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.5rem;
+  aspect-ratio: 16 / 11;
+  min-height: 9.5rem;
+  border-radius: 1rem;
+  background: var(--color-accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .benefit-tile,
+  .benefits-board__row > li,
+  .benefit-tile__detail,
+  .benefit-tile__arrow,
+  .benefit-tile__fab {
+    transition: none;
+  }
+}

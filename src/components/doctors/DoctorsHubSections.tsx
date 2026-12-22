@@ -1,6 +1,8 @@
 import { FileSearch, HeartPulse, Scale, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
+import "../home/WhyChooseUsSection.css";
+import "./DoctorsHubSections.css";
 
 const reasons = [
   {

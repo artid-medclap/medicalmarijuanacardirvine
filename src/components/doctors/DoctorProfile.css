@@ -1,0 +1,315 @@
+.doctor-profile-photo {
+  width: 100%;
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .doctor-profile-page .page-hero__grid--profile {
+    grid-template-columns: minmax(26rem, 30rem) minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .doctor-profile-page .page-hero__grid--profile-flip {
+    grid-template-columns: minmax(0, 1fr) minmax(26rem, 30rem);
+  }
+
+  .doctor-profile-photo {
+    max-width: none;
+  }
+}
+
+.doctor-profile-photo__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  object-position: top;
+}
+
+.doctor-profile-photo__badges {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.doctor-profile-section__heading {
+  position: relative;
+  padding-top: 0.75rem;
+}
+
+.doctor-profile-section__heading::before {
+  content: none;
+}
+
+.doctor-profile-section__heading .page-h2 {
+  font-size: clamp(1.875rem, 3.5vw, var(--text-h2-size));
+  font-weight: var(--text-h2-weight);
+  line-height: calc(var(--text-h2-leading) / var(--text-h2-size));
+  letter-spacing: var(--text-h2-tracking);
+  color: var(--color-heading);
+}
+
+.doctor-profile-page .page-h3 {
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  line-height: 1.35;
+}
+
+.doctor-profile__step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: 0 4px 16px rgba(31, 73, 56, 0.04);
+  cursor: default;
+  transition:
+    border-color var(--duration-base) var(--ease-out-soft),
+    background-color var(--duration-base) var(--ease-out-soft),
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+@media (min-width: 640px) {
+  .doctor-profile__step {
+    gap: 1rem;
+  }
+}
+
+.doctor-profile__step:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
+  background: var(--color-card-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.doctor-profile__step-number {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  font-family: var(--font-family-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-surface);
+  transition:
+    background-color var(--duration-base) var(--ease-out-soft),
+    color var(--duration-base) var(--ease-out-soft);
+}
+
+.doctor-profile__step:hover .doctor-profile__step-number {
+  background: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .doctor-profile__step-number {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.doctor-conditions-panel {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.doctor-conditions-panel__header {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background:
+    radial-gradient(
+      ellipse 65% 100% at 100% 0,
+      color-mix(in srgb, var(--color-accent-soft) 65%, transparent),
+      transparent 70%
+    );
+}
+
+@media (min-width: 768px) {
+  .doctor-conditions-panel__header {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.75fr);
+    align-items: end;
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+}
+
+.doctor-conditions-panel__eyebrow {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-family-body);
+  font-size: var(--text-caption-size);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.doctor-conditions-panel__conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin: 0;
+  padding: var(--space-5);
+  list-style: none;
+}
+
+.doctor-condition {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.875rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, var(--color-border));
+  background: var(--color-surface-soft);
+  font-family: var(--font-family-body);
+  font-size: var(--text-body-sm-size);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-ink);
+  cursor: default;
+  transition:
+    border-color var(--duration-base) var(--ease-out-soft),
+    background-color var(--duration-base) var(--ease-out-soft),
+    color var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+.doctor-condition:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+  background: var(--color-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.doctor-condition--other {
+  border-style: dashed;
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+.doctor-conditions-panel__highlights {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 var(--space-5) var(--space-5);
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .doctor-conditions-panel__highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.doctor-condition-highlight {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-family: var(--font-family-body);
+  font-size: var(--text-body-sm-size);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-ink);
+  box-shadow: 0 8px 24px rgba(31, 73, 56, 0.04);
+  cursor: default;
+  transition:
+    border-color var(--duration-base) var(--ease-out-soft),
+    background-color var(--duration-base) var(--ease-out-soft),
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+.doctor-condition-highlight:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
+  background: var(--color-card-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+
+.doctor-condition-highlight__icon {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  transition:
+    background-color var(--duration-base) var(--ease-out-soft),
+    color var(--duration-base) var(--ease-out-soft);
+}
+
+.doctor-condition-highlight:hover .doctor-condition-highlight__icon {
+  background: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+.doctors-page,
+.doctor-profile-page,
+.authors-page,
+.author-profile-page,
+.contact-page,
+.about-page {
+  background: var(--color-bg);
+}
+
+.doctors-page > section:not(.page-hero),
+.doctor-profile-page > section:not(.page-hero),
+.authors-page > section:not(.page-hero),
+.author-profile-page > section:not(.page-hero),
+.contact-page > section:not(.page-hero),
+.about-page > section:not(.page-hero) {
+  background-image: none;
+}
+
+.doctors-page > section:not(.page-hero):nth-child(even),
+.doctor-profile-page > section:not(.page-hero):nth-child(even),
+.authors-page > section:not(.page-hero):nth-child(even),
+.author-profile-page > section:not(.page-hero):nth-child(even),
+.contact-page > section:not(.page-hero):nth-child(even),
+.about-page > section:not(.page-hero):nth-child(even) {
+  background-color: #f7f6f1;
+}
+
+.doctors-page > section:not(.page-hero):nth-child(odd),
+.doctor-profile-page > section:not(.page-hero):nth-child(odd),
+.authors-page > section:not(.page-hero):nth-child(odd),
+.author-profile-page > section:not(.page-hero):nth-child(odd),
+.contact-page > section:not(.page-hero):nth-child(odd),
+.about-page > section:not(.page-hero):nth-child(odd) {
+  background-color: #e8f0e2;
+}
+
+.doctors-page > section + section,
+.doctor-profile-page > section + section,
+.authors-page > section + section,
+.author-profile-page > section + section,
+.contact-page > section + section,
+.about-page > section + section {
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
+}

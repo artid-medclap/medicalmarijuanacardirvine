@@ -4,6 +4,7 @@ import Link from "next/link";
 import { qualifyingConditionsGrid } from "@/data/conditions";
 import { qualifyingConditionIconMap } from "@/components/home/conditionIcons";
 import { Container } from "@/components/layout/Container";
+import "./ConditionsSection.css";
 
 export function ConditionsSection() {
   return (

@@ -12,6 +12,7 @@ import {
 import { authors } from "@/data/authors";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
+import "./AuthorsHub.css";
 
 const standards = [
   { icon: BookOpen, label: "Evidence-based education" },

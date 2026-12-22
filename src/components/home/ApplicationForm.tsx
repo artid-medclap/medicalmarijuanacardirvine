@@ -7,6 +7,7 @@ import { pricingPlans } from "@/data/pricing";
 import { SITE } from "@/data/site";
 import { submitApplication } from "@/lib/submitApplication";
 import { Button } from "@/components/ui/Button";
+import "./ApplicationForm.css";
 
 type FormState = {
   firstName: string;

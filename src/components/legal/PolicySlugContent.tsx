@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { getLegalPage, POLICY_HUB } from "@/data/legal-pages";
+import "./PolicySlugContent.css";
 
 export async function PolicySlugContent({
   params,

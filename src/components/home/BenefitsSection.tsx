@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { benefitCards } from "@/data/benefits";
 import { Container } from "@/components/layout/Container";
+import "./BenefitsSection.css";
 
 /** Only one benefit card open across the whole section (any row). */
 const DEFAULT_OPEN_ID = "home-cultivation";

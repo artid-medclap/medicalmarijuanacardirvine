@@ -1,0 +1,76 @@
+.irvine-laws-layout {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .irvine-laws-layout {
+    grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .irvine-laws-layout__intro {
+    padding-top: 0.15rem;
+  }
+}
+
+.irvine-laws__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: var(--color-why-icon-bg);
+  color: var(--color-heading);
+}
+
+.irvine-laws__title {
+  margin-top: var(--space-4);
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.irvine-laws-block__title {
+  font-family: var(--font-family-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.irvine-laws-block__body {
+  margin-top: var(--space-3);
+  font-family: var(--font-family-body);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.irvine-laws-block--divider {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.irvine-laws-block__list {
+  margin: var(--space-4) 0 0;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+
+.irvine-laws-block__list > li {
+  font-family: var(--font-family-body);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.irvine-laws-block__list > li + li {
+  margin-top: var(--space-2);
+}

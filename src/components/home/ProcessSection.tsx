@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Container } from "@/components/layout/Container";
+import "./ProcessSection.css";
 
 const steps: {
   number: string;

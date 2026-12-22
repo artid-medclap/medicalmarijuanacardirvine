@@ -1,5 +1,6 @@
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import "./MoneyBackGuaranteeBanner.css";
 
 export function MoneyBackGuaranteeBanner({ className = "" }: { className?: string }) {
   return (

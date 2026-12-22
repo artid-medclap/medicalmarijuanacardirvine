@@ -6,6 +6,7 @@ import { getOtherDoctors } from "@/data/doctors";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
 import { FAQSection } from "@/components/home/FAQSection";
+import "./DoctorProfile.css";
 
 const visitSteps = [
   "Share your basic details and medical history through the online intake.",

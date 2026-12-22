@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { footerLegalLinks, footerNav } from "@/data/navigation";
 import { SITE, formatAddress } from "@/data/site";
 import { Container } from "@/components/layout/Container";
+import "./Footer.css";
 
 const copyrightDomain = new URL(SITE.url).hostname;
 

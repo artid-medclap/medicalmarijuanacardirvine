@@ -1,4 +1,5 @@
 import { Container } from "@/components/layout/Container";
+import "./AuthorProfile.css";
 
 export function AuthorProfileSkeleton() {
   return (

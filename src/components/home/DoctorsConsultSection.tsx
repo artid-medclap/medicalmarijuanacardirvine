@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import { ArrowRight, BadgeCheck, FileText, Lock, Stethoscope } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import "./DoctorsConsultSection.css";
 
 const highlights: { title: string; icon: LucideIcon }[] = [
   { title: "Board-Certified Professionals", icon: BadgeCheck },

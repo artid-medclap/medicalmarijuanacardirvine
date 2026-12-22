@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import "./JourneyCtaBanner.css";
 
 export function JourneyCtaBanner({ className = "" }: { className?: string }) {
   return (

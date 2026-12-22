@@ -1,0 +1,121 @@
+.doctors-hub-meet {
+  max-width: 40rem;
+  margin-bottom: var(--space-7);
+}
+
+.doctors-hub-meet .page-h2 {
+  margin-top: var(--space-2);
+}
+
+.doctors-hub-list {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doctors-hub-spotlight {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+  width: 100%;
+  padding: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 10%, var(--color-border));
+  background: #ffffff;
+  transition:
+    border-color var(--duration-base) var(--ease-out-soft),
+    background-color var(--duration-base) var(--ease-out-soft),
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+.doctors-hub-spotlight:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
+  background: var(--color-card-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+
+.doctors-hub-spotlight__photo {
+  position: relative;
+  width: min(13.5rem, 70%);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 1.2rem;
+  background: var(--color-bg);
+}
+
+.doctors-hub-spotlight__photo img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (min-width: 900px) {
+  .doctors-hub-spotlight {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .doctors-hub-spotlight--flip {
+    grid-template-columns: minmax(0, 1fr) 13.5rem;
+  }
+
+  .doctors-hub-spotlight--flip .doctors-hub-spotlight__photo {
+    order: 2;
+  }
+
+  .doctors-hub-spotlight__photo {
+    width: 13.5rem;
+    margin-inline: 0;
+  }
+}
+
+.doctors-hub-spotlight__body {
+  min-width: 0;
+}
+
+.doctors-hub-spotlight__name {
+  margin-top: var(--space-2);
+  font-family: var(--font-family-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-deep);
+}
+
+.doctors-hub-spotlight__specialty {
+  margin-top: var(--space-2);
+  font-family: var(--font-family-body);
+  font-size: var(--text-body-sm-size);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.doctors-hub-spotlight__summary {
+  margin-top: var(--space-3);
+  font-family: var(--font-family-body);
+  font-size: var(--text-body-sm-size);
+  line-height: calc(var(--text-body-sm-leading) / var(--text-body-sm-size));
+  color: var(--color-muted);
+}
+
+.doctors-hub-spotlight__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doctors-hub-spotlight__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: var(--space-4);
+}

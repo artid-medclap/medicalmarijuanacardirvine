@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { legalPages, policyHref } from "@/data/legal-pages";
+import "./LegalPolicyHub.css";
 
 const icons: Record<string, LucideIcon> = {
   "privacy-policy": EyeOff,

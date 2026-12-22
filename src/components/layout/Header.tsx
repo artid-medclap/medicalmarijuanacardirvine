@@ -9,6 +9,7 @@ import { createPortal } from "react-dom";
 import { headerNav } from "@/data/navigation";
 import { SITE } from "@/data/site";
 import { Button } from "@/components/ui/Button";
+import "./Header.css";
 
 export function Header() {
   const [open, setOpen] = useState(false);

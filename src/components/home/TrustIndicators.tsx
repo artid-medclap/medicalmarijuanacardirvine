@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 import { Award, FileText, Pause, Play, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/layout/Container";
+import "./TrustIndicators.css";
 
 const items: { icon: LucideIcon; label: string }[] = [
   { icon: ShieldCheck, label: "HIPAA-Compliant Evaluation" },

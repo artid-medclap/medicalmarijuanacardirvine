@@ -3,6 +3,7 @@ import { faqs } from "@/data/faqs";
 import { SITE } from "@/data/site";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
+import "./FAQAccordion.css";
 
 export function FAQPageContent() {
   return (

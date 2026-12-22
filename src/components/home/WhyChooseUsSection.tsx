@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import { BadgeCheck, Clock3, Lock, Video } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import "./WhyChooseUsSection.css";
 
 const features: { title: string; description: string; icon: LucideIcon }[] = [
   {

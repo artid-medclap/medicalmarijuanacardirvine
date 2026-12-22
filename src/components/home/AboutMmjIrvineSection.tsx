@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { MoneyBackGuaranteeBanner } from "@/components/home/MoneyBackGuaranteeBanner";
+import "./AboutMmjIrvineSection.css";
 
 export function AboutMmjIrvineSection() {
   return (

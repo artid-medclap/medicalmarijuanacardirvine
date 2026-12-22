@@ -15,6 +15,7 @@ import { doctors } from "@/data/doctors";
 import { SITE, formatAddress } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
+import "./AboutPageContent.css";
 
 const pillars = [
   {

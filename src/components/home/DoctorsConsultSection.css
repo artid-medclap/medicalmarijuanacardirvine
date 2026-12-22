@@ -1,0 +1,177 @@
+.doctors-consult-section {
+  background: transparent;
+}
+
+.doctors-consult-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-sage) 55%, var(--color-border));
+  background:
+    radial-gradient(
+      ellipse 90% 80% at 0% 0%,
+      color-mix(in srgb, var(--color-sage) 45%, var(--color-surface)),
+      transparent 58%
+    ),
+  color-mix(in srgb, var(--color-surface-soft) 80%, var(--color-surface));
+  box-shadow: 0 16px 48px rgba(31, 73, 56, 0.06);
+}
+
+.doctors-consult-panel__rings {
+  pointer-events: none;
+  position: absolute;
+  right: -3rem;
+  bottom: -3rem;
+  width: 14rem;
+  height: 14rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  opacity: 0.7;
+}
+
+.doctors-consult-panel__rings::before,
+.doctors-consult-panel__rings::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
+}
+
+.doctors-consult-panel__rings::before {
+  inset: 1.25rem;
+}
+
+.doctors-consult-panel__rings::after {
+  inset: 2.5rem;
+}
+
+.doctors-consult-panel__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-6) var(--space-5);
+}
+
+@media (min-width: 1024px) {
+  .doctors-consult-panel__grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: var(--space-10);
+    padding: var(--space-10) var(--space-10) var(--space-10) var(--space-11);
+  }
+}
+
+.doctors-consult-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.doctors-consult-features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .doctors-consult-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--space-4);
+  }
+}
+
+.doctors-consult-features > li {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.doctors-consult-feature {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 5.25rem;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-3);
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  background: var(--color-surface);
+  box-shadow: 0 6px 20px rgba(31, 73, 56, 0.06);
+  cursor: default;
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo),
+    border-color var(--duration-base) var(--ease-out-soft),
+    background-color var(--duration-base) var(--ease-out-soft);
+}
+
+@media (min-width: 640px) {
+  .doctors-consult-feature {
+    min-height: 5.75rem;
+  }
+}
+
+.doctors-consult-feature:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  background: var(--color-card-hover);
+  box-shadow: 0 14px 32px rgba(31, 73, 56, 0.11);
+}
+
+.doctors-consult-feature:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.doctors-consult-feature__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.65rem;
+  background: var(--color-form-field-bg);
+  color: var(--color-heading);
+  transition:
+    background-color var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+.doctors-consult-feature:hover .doctors-consult-feature__icon {
+  background: var(--color-primary-dark);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.doctors-consult-feature__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-heading);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doctors-consult-feature,
+  .doctors-consult-feature__icon {
+    transition: none;
+  }
+
+  .doctors-consult-feature:hover {
+    transform: none;
+  }
+
+  .doctors-consult-feature:hover .doctors-consult-feature__icon {
+    transform: none;
+  }
+}

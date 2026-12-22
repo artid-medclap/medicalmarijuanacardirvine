@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Clock3, Mail, MapPin, Phone } from "lucide-re
 import { SITE, formatAddress } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
+import "./ContactPageContent.css";
 
 const mapsQuery = encodeURIComponent(formatAddress());
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;

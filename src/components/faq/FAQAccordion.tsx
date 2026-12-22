@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import type { FaqItem } from "@/data/faqs";
+import "./FAQAccordion.css";
 
 export function FAQAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);

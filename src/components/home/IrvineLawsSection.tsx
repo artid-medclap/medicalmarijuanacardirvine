@@ -2,6 +2,7 @@ import { Scale } from "lucide-react";
 import { irvineLawTopics } from "@/data/irvine-laws";
 import { Container } from "@/components/layout/Container";
 import { JourneyCtaBanner } from "@/components/home/JourneyCtaBanner";
+import "./IrvineLawsSection.css";
 
 export function IrvineLawsSection() {
   return (

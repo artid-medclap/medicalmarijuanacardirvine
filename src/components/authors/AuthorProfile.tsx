@@ -5,6 +5,7 @@ import type { Author } from "@/data/authors";
 import { getOtherAuthors } from "@/data/authors";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
+import "./AuthorProfile.css";
 
 export function AuthorProfile({ author }: { author: Author }) {
   const others = getOtherAuthors(author.slug);
