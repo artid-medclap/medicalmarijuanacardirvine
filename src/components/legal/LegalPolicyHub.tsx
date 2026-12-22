@@ -9,43 +9,43 @@ import {
   ShieldCheck,
   TriangleAlert,
   Video,
+  type LucideIcon,
 } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { legalPages, policyHref } from "@/data/legal-pages";
 
-const icons = [
-  EyeOff,
-  ShieldCheck,
-  Video,
-  FileText,
-  RefreshCcw,
-  Accessibility,
-  PenLine,
-  TriangleAlert,
-];
+const icons: Record<string, LucideIcon> = {
+  "privacy-policy": EyeOff,
+  "hipaa-compliance": ShieldCheck,
+  "consent-for-telehealth": Video,
+  "terms-of-use": FileText,
+  "refund-policy": RefreshCcw,
+  "accessibility-statement": Accessibility,
+  "editorial-policy": PenLine,
+  disclaimer: TriangleAlert,
+};
 
 export function LegalPolicyHub() {
   return (
-    <>
-      <section className="policy-hero">
+    <div className="policy-page">
+      <section className="policy-shell">
         <div className="policy-hero__wash" aria-hidden="true" />
-        <Container className="policy-hero__inner">
-          <p className="policy-eyebrow">Legal, compliance & editorial</p>
+        <Container className="policy-shell__inner">
+          {/* <span className="conditions-accent-bar" aria-hidden="true" /> */}
+          <p className="policy-kicker">Legal, compliance &amp; editorial</p>
           <h1 className="policy-hero__title">
-            Policies you can <span className="policy-hero__title-accent">understand.</span>
+            Policies you can
+            <br />
+            <span className="policy-hero__title-accent">understand.</span>
           </h1>
           <p className="policy-hero__lead hero-lead">
-            Review our privacy, healthcare, telehealth, payment, accessibility, editorial, and
-            website policies in one place.
+            Privacy, healthcare, telehealth, payments, accessibility, editorial standards, and
+            website terms - written in the same language we use across the rest of this site.
           </p>
-        </Container>
-      </section>
 
-      <section className="policy-body">
-        <Container>
           <div className="policy-grid">
-            {legalPages.map((page, index) => {
-              const Icon = icons[index];
+            {legalPages.map((page) => {
+              const Icon = icons[page.slug] ?? FileText;
               return (
                 <Link key={page.slug} href={policyHref(page.slug)} className="policy-card">
                   <span className="policy-card__icon">
@@ -64,6 +64,6 @@ export function LegalPolicyHub() {
           </div>
         </Container>
       </section>
-    </>
+    </div>
   );
 }

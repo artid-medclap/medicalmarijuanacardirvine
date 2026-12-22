@@ -10,6 +10,8 @@
   --color-accent-ink: #304f2b;
   --color-accent-line: #c8d9be;
   --color-accent-soft: #e8f0e2;
+  /* Distinct from section sage (#e8f0e2), cream (#f7f6f1), and white cards */
+  --color-card-hover: #d4e4d8;
   --color-bg: #f7f6f1;
   --color-paper: #f7f6f1;
   --color-surface: #ffffff;

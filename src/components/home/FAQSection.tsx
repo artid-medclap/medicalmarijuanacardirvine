@@ -1,17 +1,18 @@
-"use client";
-
 import Link from "next/link";
-import { useId, useState } from "react";
-import { ArrowRight, Mail, Minus, Plus } from "lucide-react";
-import { faqs } from "@/data/faqs";
+import { ArrowRight, Mail } from "lucide-react";
+import { faqs, type FaqItem } from "@/data/faqs";
 import { Container } from "@/components/layout/Container";
+import { FAQAccordion } from "@/components/faq/FAQAccordion";
 
-export function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const baseId = useId();
-
+export function FAQSection({
+  items = faqs,
+  id = "faq",
+}: {
+  items?: FaqItem[];
+  id?: string;
+}) {
   return (
-    <section id="faq" className="faq-section py-12 sm:py-16 lg:py-20">
+    <section id={id} className="faq-section py-12 sm:py-16 lg:py-20">
       <Container>
         <div className="faq-layout">
           <aside className="faq-sidebar min-w-0">
@@ -31,50 +32,7 @@ export function FAQSection() {
             </div>
           </aside>
 
-          <div className="faq-accordion min-w-0">
-            {faqs.map((item, index) => {
-              const isOpen = openIndex === index;
-              const panelId = `${baseId}-panel-${index}`;
-              const buttonId = `${baseId}-button-${index}`;
-
-              return (
-                <article
-                  key={item.question}
-                  className={`faq-item${isOpen ? " faq-item--open" : ""}`}
-                >
-                  <h3 className="faq-item__heading">
-                    <button
-                      id={buttonId}
-                      type="button"
-                      className="faq-item__trigger"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => setOpenIndex(isOpen ? null : index)}
-                    >
-                      <span className="faq-item__question">{item.question}</span>
-                      <span className="faq-item__toggle" aria-hidden="true">
-                        {isOpen ? (
-                          <Minus className="h-3.5 w-3.5" strokeWidth={2.25} />
-                        ) : (
-                          <Plus className="h-3.5 w-3.5" strokeWidth={2.25} />
-                        )}
-                      </span>
-                    </button>
-                  </h3>
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className={`faq-item__panel${isOpen ? " faq-item__panel--open" : ""}`}
-                  >
-                    <div className="faq-item__panel-inner">
-                      <p className="faq-item__answer">{item.answer}</p>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <FAQAccordion items={items} />
         </div>
       </Container>
     </section>

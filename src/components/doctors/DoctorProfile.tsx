@@ -5,6 +5,7 @@ import type { Doctor } from "@/data/doctors";
 import { getOtherDoctors } from "@/data/doctors";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
+import { FAQSection } from "@/components/home/FAQSection";
 
 const visitSteps = [
   "Share your basic details and medical history through the online intake.",
@@ -21,21 +22,23 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
       <section className="page-hero page-hero--compact">
         <div className="page-hero__wash" aria-hidden="true" />
         <Container className="page-hero__inner">
-          <div className={`page-hero__grid page-hero__grid--profile ${imageOnRight ? "" : ""}`}>
+          <div
+            className={`page-hero__grid page-hero__grid--profile${imageOnRight ? " page-hero__grid--profile-flip" : ""}`}
+          >
             <div className={imageOnRight ? "lg:order-2" : ""}>
-              <div className="page-media max-w-md lg:max-w-none">
+              <div className="page-media doctor-profile-photo">
                 <div className="page-media__glow" aria-hidden="true" />
                 <div className="page-media__frame">
                   <Image
                     src={doctor.image}
                     alt={doctor.imageAlt}
-                    width={900}
-                    height={900}
+                    width={480}
+                    height={600}
                     priority
-                    className="aspect-[4/5] w-full object-cover object-top"
+                    className="doctor-profile-photo__image object-cover object-top"
                   />
                 </div>
-                <div className="absolute -bottom-4 left-6 right-6 flex flex-wrap gap-2 sm:left-8">
+                <div className="doctor-profile-photo__badges">
                   <span className="page-chip page-chip--primary">CA {doctor.licenseNumber}</span>
                   <span className="page-chip">NPI {doctor.npi}</span>
                 </div>
@@ -91,10 +94,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
             <h3 className="page-h3 mt-12">What a visit looks like</h3>
             <ol className="mt-5 space-y-4">
               {visitSteps.map((step, index) => (
-                <li
-                  key={step}
-                  className="flex items-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3.5 shadow-sm sm:gap-4"
-                >
+                <li key={step} className="doctor-profile__step">
                   <span className="doctor-profile__step-number">
                     {index + 1}
                   </span>
@@ -213,13 +213,13 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
                 href={`/doctors/${other.slug}`}
                 className="page-person-card page-person-card--row group"
               >
-                <div className="relative min-h-[180px]">
+                <div className="page-person-card__photo">
                   <Image
                     src={other.image}
                     alt={other.imageAlt}
                     fill
                     className="object-cover object-top"
-                    sizes="160px"
+                    sizes="140px"
                   />
                 </div>
                 <div className="p-5">
@@ -250,6 +250,8 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
           </div>
         </Container>
       </section>
+
+      <FAQSection id="doctor-faq" />
     </div>
   );
 }

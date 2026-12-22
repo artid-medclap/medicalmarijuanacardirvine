@@ -15,18 +15,20 @@ export function AuthorProfile({ author }: { author: Author }) {
       <section className="page-hero page-hero--compact">
         <div className="page-hero__wash" aria-hidden="true" />
         <Container className="page-hero__inner">
-          <div className="page-hero__grid page-hero__grid--profile-wide">
+          <div
+            className={`page-hero__grid page-hero__grid--profile${imageOnRight ? " page-hero__grid--profile-flip" : ""}`}
+          >
             <div className={imageOnRight ? "lg:order-2" : ""}>
-              <div className="page-media max-w-sm lg:max-w-none">
-                <div className="page-media__glow rounded-full" aria-hidden="true" />
-                <div className="page-media__frame rounded-[2rem]">
+              <div className="page-media author-profile-photo">
+                <div className="page-media__glow" aria-hidden="true" />
+                <div className="page-media__frame">
                   <Image
                     src={author.image}
                     alt={author.imageAlt}
-                    width={800}
-                    height={800}
+                    width={400}
+                    height={500}
                     priority
-                    className="aspect-[4/5] w-full object-cover object-[center_18%]"
+                    className="author-profile-photo__image object-cover object-[center_18%]"
                   />
                 </div>
               </div>
@@ -58,7 +60,7 @@ export function AuthorProfile({ author }: { author: Author }) {
         </Container>
       </section>
 
-      <section className="page-section author-profile-section author-profile-section--background">
+      <section className="page-section author-profile-section">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div>
             <div className="author-profile-section__heading">
@@ -125,7 +127,7 @@ export function AuthorProfile({ author }: { author: Author }) {
         </Container>
       </section>
 
-      <section className="page-section page-section--band author-profile-section author-profile-section--soft">
+      <section className="page-section page-section--band author-profile-section">
         <Container>
           <div className="author-profile-section__heading">
             <h2 className="page-h2">Editorial standards</h2>
@@ -146,7 +148,7 @@ export function AuthorProfile({ author }: { author: Author }) {
         </Container>
       </section>
 
-      <section className="page-section author-profile-section author-profile-section--background">
+      <section className="page-section author-profile-section">
         <Container>
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>

@@ -1,6 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, ClipboardCheck, PenLine, Shield } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  ClipboardCheck,
+  FileSearch,
+  PenLine,
+  Scale,
+  Shield,
+} from "lucide-react";
 import { authors } from "@/data/authors";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
@@ -12,9 +20,32 @@ const standards = [
   { icon: Shield, label: "Not a substitute for medical advice" },
 ];
 
+const whyAuthors = [
+  {
+    icon: Scale,
+    title: "Licensed clinical writers",
+    body: "Our guides are researched by pharmacists and nurse practitioners with real patient-care backgrounds—not generic marketing copy.",
+  },
+  {
+    icon: FileSearch,
+    title: "Sources you can check",
+    body: "Articles lean on California agencies, clinical references, and our published policies so you know where information comes from.",
+  },
+  {
+    icon: PenLine,
+    title: "Plain language first",
+    body: "We explain evaluations, eligibility, and state rules in words Irvine patients can use without wading through jargon.",
+  },
+  {
+    icon: Shield,
+    title: "Education, not diagnosis",
+    body: "Author content helps you prepare for a visit. Only a licensed physician decides whether a recommendation is appropriate.",
+  },
+];
+
 export function AuthorsHub() {
   return (
-    <>
+    <div className="authors-page">
       <section className="page-hero">
         <div className="page-hero__wash" aria-hidden="true" />
         <Container className="page-hero__inner page-hero__grid">
@@ -35,17 +66,18 @@ export function AuthorsHub() {
               <Image
                 src="/images/lfvuguyzerbtipderwhb.webp"
                 alt="Medical author writing patient education at a desk with a laptop"
-                width={1200}
+                width={640}
                 height={800}
                 priority
-                className="h-auto w-full object-cover"
+                className="w-full object-cover"
+                sizes="(min-width: 640px) 140px, 100vw"
               />
             </div>
           </div>
         </Container>
       </section>
 
-      <section className="page-section page-section--tight authors-hub-section authors-hub-section--soft">
+      <section className="page-section page-section--tight">
         <Container>
           <ul className="authors-hub-trust">
             {standards.map(({ icon: Icon, label }) => (
@@ -60,45 +92,78 @@ export function AuthorsHub() {
         </Container>
       </section>
 
-      <section className="page-body authors-hub-section authors-hub-section--background">
+      <section className="page-body">
         <Container>
-          <div className="grid gap-8 lg:grid-cols-2">
-            {authors.map((author, index) => (
-              <article
-                key={author.slug}
-                className="authors-hub-card"
-              >
-                <div className="authors-hub-card__media relative">
-                  <Image
-                    src={author.image}
-                    alt={author.imageAlt}
-                    fill
-                    priority={index === 0}
-                    className="object-cover object-[center_18%]"
-                    sizes="(min-width: 1024px) 45vw, 100vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[color-mix(in_srgb,var(--color-ink)_55%,transparent)] via-transparent to-transparent" />
-                  <div className="authors-hub-card__identity">
-                    <p className="authors-hub-card__role">
-                      {author.role}
-                    </p>
-                    <h2 className="authors-hub-card__name">
-                      {author.name}, {author.credentials}
-                    </h2>
-                  </div>
-                </div>
-                <div className="authors-hub-card__body">
-                  <p>{author.summary}</p>
-                  <Link href={`/authors/${author.slug}`} className="page-text-link">
-                    Read full bio
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+          <header className="authors-hub-section__intro">
+            <h2 className="text-balance text-[var(--color-heading)]">Meet our authors</h2>
+            <p className="hero-lead mt-3 max-w-2xl">
+              Read who writes our patient guides and open a full bio with education, topics, and
+              editorial standards.
+            </p>
+          </header>
 
-          <div className="page-inline-cta mt-16 sm:mt-24">
+          <ul className="authors-hub-grid mt-10" role="list">
+            {authors.map((author, index) => (
+              <li key={author.slug} className="authors-hub-grid__item">
+                <Link href={`/authors/${author.slug}`} className="authors-hub-card">
+                  <div className="authors-hub-card__media">
+                    <Image
+                      src={author.image}
+                      alt={author.imageAlt}
+                      fill
+                      priority={index === 0}
+                      className="authors-hub-card__image object-cover object-[center_18%]"
+                      sizes="(min-width: 640px) 360px, 88vw"
+                    />
+                  </div>
+                  <h2 className="authors-hub-card__name">
+                    {author.name}, {author.credentials}
+                  </h2>
+                  <p className="authors-hub-card__role">{author.role}</p>
+                  <p className="authors-hub-card__summary">{author.summary}</p>
+                  <span className="authors-hub-card__cta">
+                    View {author.name.split(" ")[0]}&apos;s full bio
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="page-section authors-hub-why">
+        <Container>
+          <header className="authors-hub-section__intro">
+            <h2 className="text-balance text-[var(--color-heading)]">
+              Why Our Authors Matter for Your Visit
+            </h2>
+            <p className="hero-lead mt-3 max-w-2xl">
+              Credible education before you apply—and a clear line between what we publish and what
+              only a clinician can decide.
+            </p>
+          </header>
+          <ul className="authors-hub-why__grid" role="list">
+            {whyAuthors.map(({ icon: Icon, title, body }) => (
+              <li key={title}>
+                <article className="page-feature-card">
+                  <span className="page-feature-card__icon">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="page-h3">{title}</h3>
+                    <p className="page-prose mt-2 text-[length:var(--text-body-sm-size)]">{body}</p>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="page-section">
+        <Container>
+          <div className="page-inline-cta">
             <h2 className="page-h2">Questions about an evaluation?</h2>
             <p className="page-prose max-w-xl">
               Authors explain the process. Licensed physicians decide eligibility after a medical visit.
@@ -107,6 +172,6 @@ export function AuthorsHub() {
           </div>
         </Container>
       </section>
-    </>
+    </div>
   );
 }

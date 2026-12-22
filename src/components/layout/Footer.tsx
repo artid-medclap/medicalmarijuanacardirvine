@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { footerLegalLinks, footerNav } from "@/data/navigation";
 import { SITE, formatAddress } from "@/data/site";
@@ -18,9 +18,9 @@ export function Footer() {
                 <Image
                   src="/images/Icon.png"
                   alt=""
-                  width={44}
-                  height={44}
-                  className="h-10 w-10 object-contain"
+                  width={120}
+                  height={120}
+                  className="footer-brand__mark-image"
                 />
               </span>
               <span className="footer-brand__text">
@@ -32,18 +32,57 @@ export function Footer() {
 
           <div className="site-footer__column min-w-0">
             <h2 className="site-footer__heading">Resources</h2>
+
             <ul className="site-footer__links" role="list">
-              {footerNav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="site-footer__link">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              {footerNav.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.href}>
+                    <Link href={item.href} className="site-footer__link">
+                      {Icon && (
+                        <Icon
+                          size={17}
+                          strokeWidth={1.8}
+                          className="site-footer__icon"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
-          <div className="site-footer__column min-w-0">
+      
+          <div className="site-footer__column site-footer__legal min-w-0">
+            <h2 className="site-footer__heading">Legal</h2>
+
+            <ul className="site-footer__links" role="list">
+              {footerLegalLinks.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.href}>
+                    <Link href={item.href} className="site-footer__link">
+                      {Icon && (
+                        <Icon
+                          size={17}
+                          strokeWidth={1.8}
+                          className="site-footer__icon"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+          </div>
+
+             <div className="site-footer__column min-w-0">
             <h2 className="site-footer__heading">Involvement</h2>
             <ul className="site-footer__contact" role="list">
               <li>
@@ -67,18 +106,6 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="site-footer__column site-footer__legal min-w-0">
-            <h2 className="site-footer__heading">Legal</h2>
-            <ul className="site-footer__links" role="list">
-              {footerLegalLinks.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="site-footer__link">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         <div className="site-footer__bar">

@@ -44,7 +44,7 @@ export const doctors: Doctor[] = [
     specialty: "Medical cannabis evaluations",
     image: "/images/rick-rieser.webp",
     imageAlt: "Dr. Rick Rieser, California-licensed physician, in a white coat",
-    yearsExperience: "40+ years",
+    yearsExperience: "10+ years",
     licenseState: "California",
     licenseNumber: "G55156",
     npi: "1740735737",

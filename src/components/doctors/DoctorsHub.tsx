@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, Lock, Stethoscope, Video } from "lucide-react";
 import { doctors } from "@/data/doctors";
 import { DoctorsHubSections } from "@/components/doctors/DoctorsHubSections";
+import { FAQSection } from "@/components/home/FAQSection";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
 
@@ -14,13 +15,8 @@ const trust = [
 ];
 
 export function DoctorsHub() {
-  const lead = doctors[0];
-  const second = doctors[1];
-
-  if (!lead || !second) return null;
-
   return (
-    <>
+    <div className="doctors-page">
       <section className="page-hero">
         <div className="page-hero__wash" aria-hidden="true" />
         <Container className="page-hero__inner page-hero__grid">
@@ -67,83 +63,57 @@ export function DoctorsHub() {
       </section>
 
       <section className="page-body">
-        <Container className="space-y-10 lg:space-y-16">
-          <article className="page-card">
-            <div className="grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
-              <div className="relative min-h-[340px] bg-[var(--color-bg)] lg:min-h-[520px]">
-                <Image
-                  src={lead.image}
-                  alt={lead.imageAlt}
-                  fill
-                  priority
-                  className="object-cover object-top"
-                  sizes="(min-width: 1024px) 34vw, 90vw max-w-[520px]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[color-mix(in_srgb,var(--color-primary)_35%,transparent)] via-transparent to-transparent lg:bg-gradient-to-r" />
-                <p className="page-chip page-chip--primary absolute bottom-5 left-5">
-                  {lead.yearsExperience} in medicine
-                </p>
-              </div>
-              <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-                <p className="page-section-eyebrow">{lead.title}</p>
-                <h2 className="page-h2 mt-2">
-                  {lead.name}, {lead.credentials}
-                </h2>
-                <p className="page-prose mt-4">{lead.summary}</p>
-                <dl className="mt-6 grid grid-cols-2 gap-3">
-                  <Meta label="NPI" value={lead.npi} />
-                  <Meta label="CA license" value={lead.licenseNumber} />
-                </dl>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Button href={`/doctors/${lead.slug}`}>
-                    View profile
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                  <Button href="/#apply" variant="secondary">
-                    Book a consultation
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article className="page-card">
-            <div className="grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
-              <div className="order-2 flex flex-col justify-center p-7 sm:p-10 lg:order-1 lg:p-12">
-                <p className="page-section-eyebrow">{second.title}</p>
-                <h2 className="page-h2 mt-2">
-                  {second.name}, {second.credentials}
-                </h2>
-                <p className="page-prose mt-4">{second.summary}</p>
-                <dl className="mt-6 grid grid-cols-2 gap-3">
-                  <Meta label="NPI" value={second.npi} />
-                  <Meta label="CA license" value={second.licenseNumber} />
-                </dl>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Button href={`/doctors/${second.slug}`}>
-                    View profile
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                  <Button href="/#apply" variant="secondary">
-                    Book a consultation
-                  </Button>
-                </div>
-              </div>
-              <div className="relative order-1 min-h-[340px] bg-[var(--color-bg)] lg:order-2 lg:min-h-[520px]">
-                <Image
-                  src={second.image}
-                  alt={second.imageAlt}
-                  fill
-                  className="object-cover object-top"
-                  sizes="(min-width: 1024px) 44vw, 100vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[color-mix(in_srgb,var(--color-accent)_25%,transparent)] via-transparent to-transparent lg:bg-gradient-to-l" />
-                <p className="page-chip page-chip--primary absolute bottom-5 right-5">
-                  {second.yearsExperience} in practice
-                </p>
-              </div>
-            </div>
-          </article>
+        <Container>
+          <header className="doctors-hub-meet">
+            <p className="page-section-eyebrow">The clinical team</p>
+            <h2 className="page-h2">Two licensed physicians. One evaluation standard.</h2>
+          </header>
+          <ul className="doctors-hub-list" role="list">
+            {doctors.map((doctor, index) => (
+              <li key={doctor.slug}>
+                <article
+                  className={`doctors-hub-spotlight${index % 2 ? " doctors-hub-spotlight--flip" : ""}`}
+                >
+                  <div className="doctors-hub-spotlight__photo">
+                    <Image
+                      src={doctor.image}
+                      alt={doctor.imageAlt}
+                      fill
+                      priority={index === 0}
+                      className="object-cover object-top"
+                      sizes="(max-width: 900px) 72vw, 280px"
+                    />
+                  </div>
+                  <div className="doctors-hub-spotlight__body">
+                    <h3 className="doctors-hub-spotlight__name">
+                      {doctor.name}, {doctor.credentials}
+                    </h3>
+                    <p className="doctors-hub-spotlight__specialty">{doctor.specialty}</p>
+                    <p className="doctors-hub-spotlight__summary">{doctor.summary}</p>
+                    <ul className="doctors-hub-spotlight__chips" role="list">
+                      <li className="page-chip page-chip--primary">{doctor.yearsExperience}</li>
+                      <li className="page-chip">CA {doctor.licenseNumber}</li>
+                      <li className="page-chip">NPI {doctor.npi}</li>
+                      {doctor.languages.map((language) => (
+                        <li key={language} className="page-chip">
+                          {language}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="doctors-hub-spotlight__actions">
+                      <Button href={`/doctors/${doctor.slug}`}>
+                        View profile
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+                      <Button href="/#apply" variant="secondary">
+                        Book
+                      </Button>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -167,15 +137,8 @@ export function DoctorsHub() {
           </div>
         </Container>
       </section>
-    </>
-  );
-}
 
-function Meta({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="page-meta-tile">
-      <dt>{label}</dt>
-      <dd>{value}</dd>
+      <FAQSection id="doctors-faq" />
     </div>
   );
 }

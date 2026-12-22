@@ -1,5 +1,4 @@
-import { ChevronDown, FileSearch, HeartPulse, Scale, ShieldCheck } from "lucide-react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FileSearch, HeartPulse, Scale, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 
@@ -49,57 +48,32 @@ const evaluationSteps = [
   },
 ];
 
-const doctorFaqs = [
-  {
-    question: "Are your doctors licensed to recommend medical marijuana in California?",
-    answer:
-      "Yes. Evaluations are conducted by California-licensed physicians. You can review each doctor's license number and NPI on their profile page and confirm those details in public registries.",
-  },
-  {
-    question: "Can I choose which doctor I see?",
-    answer:
-      "You can read both physician profiles before you apply. Scheduling depends on clinician availability. Every visit is still an independent medical evaluation.",
-  },
-  {
-    question: "Does having a qualifying condition guarantee a recommendation?",
-    answer:
-      "No. A listed condition does not guarantee approval. The physician decides after reviewing your history, symptoms, and whether a recommendation is medically appropriate.",
-  },
-  {
-    question: "What should I have ready for the visit?",
-    answer:
-      "Have a valid ID, details of your medical history, current medications, and notes on symptoms you want to discuss. The clinician may ask follow-up questions during the video visit.",
-  },
-  {
-    question: "Is the consultation private?",
-    answer:
-      "Visits are conducted as private telehealth evaluations. We treat your information as confidential healthcare information and ask you to join from a quiet, private space.",
-  },
-];
-
 export function DoctorsHubSections() {
   return (
     <>
-      <section className="page-section page-section--band doctors-hub-section doctors-hub-section--soft">
+      <section className="page-section doctors-hub-section doctors-hub-section--soft">
         <Container>
-          <div className="doctors-hub-section__heading">
-            <SectionHeading
-              eyebrow="Why this team"
-              title="Why Our Doctors"
-              accent="Are the Right Choice"
-              description="Licensed physicians, verifiable credentials, and a clinical decision—not a guaranteed card."
-            />
-          </div>
-          <ul className="mt-12 grid gap-5 md:grid-cols-2">
+          <header className="doctors-hub-section__intro">
+            <h2 className="text-balance text-[var(--color-heading)]">
+              Why Our Doctors Are the Right Choice
+            </h2>
+            <p className="hero-lead mt-3 max-w-2xl">
+              Licensed physicians, verifiable credentials, and a clinical decision—not a guaranteed
+              card.
+            </p>
+          </header>
+          <ul className="mt-10 grid gap-5 md:grid-cols-2" role="list">
             {reasons.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="page-feature-card">
-                <span className="page-feature-card__icon">
-                  <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <div className="min-w-0 flex-1 pt-0.5">
-                  <h3 className="page-h3">{title}</h3>
-                  <p className="page-prose mt-2 text-[length:var(--text-body-sm-size)]">{body}</p>
-                </div>
+              <li key={title}>
+                <article className="page-feature-card">
+                  <span className="page-feature-card__icon">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="page-h3">{title}</h3>
+                    <p className="page-prose mt-2 text-[length:var(--text-body-sm-size)]">{body}</p>
+                  </div>
+                </article>
               </li>
             ))}
           </ul>
@@ -108,53 +82,33 @@ export function DoctorsHubSections() {
 
       <section className="page-section doctors-hub-section doctors-hub-section--background">
         <Container>
-          <div className="doctors-hub-section__heading">
-            <SectionHeading
-              eyebrow="The visit"
-              title="How Our Doctors"
-              accent="Evaluate Patients"
-              description="Four clinical steps. The last one is a medical judgment, not an automatic approval."
-            />
-          </div>
-          <ol className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <header className="doctors-hub-section__intro">
+            <span className="conditions-accent-bar" aria-hidden="true" />
+            <h2 className="mt-4 text-balance text-[var(--color-heading)]">
+              How Our Doctors Evaluate Patients
+            </h2>
+            <p className="hero-lead mt-3 max-w-2xl">
+              Four clinical steps. The last one is a medical judgment, not an automatic approval.
+            </p>
+          </header>
+          <ol className="doctors-eval-grid mt-10">
             {evaluationSteps.map((step) => (
-              <li key={step.number} className="page-step-card">
-                <span className="page-step-card__badge">{step.number}</span>
-                <h3 className="page-h3 capitalize">{step.title}</h3>
-                <p className="page-prose mt-3 flex-1 text-[length:var(--text-body-sm-size)]">{step.body}</p>
+              <li key={step.number}>
+                <article className="why-choose-feature">
+                  <span className="why-choose-feature__rail" aria-hidden="true" />
+                  <span className="why-choose-feature__icon" aria-hidden="true">
+                    {step.number}
+                  </span>
+                  <div className="why-choose-feature__copy">
+                    <h3 className="why-choose-feature__title">{step.title}</h3>
+                    <p className="why-choose-feature__body">{step.body}</p>
+                  </div>
+                </article>
               </li>
             ))}
           </ol>
-          <div className="mt-10 flex justify-center capitalize">
+          <div className="mt-10 flex justify-center">
             <Button href="/#apply">Book your evaluation</Button>
-          </div>
-        </Container>
-      </section>
-
-      <section className="page-section page-section--band doctors-hub-section doctors-hub-section--soft">
-        <Container>
-          <div className="doctors-hub-section__heading">
-            <SectionHeading
-              eyebrow="Doctor visits"
-              title="Frequently Asked"
-              accent="Questions"
-              description="Straight answers about licenses, choice of clinician, and what the evaluation can—and cannot—promise."
-            />
-          </div>
-          <div className="mx-auto mt-12 max-w-4xl space-y-3">
-            {doctorFaqs.map((item, index) => (
-              <details key={item.question} open={index === 0} className="page-faq group">
-                <summary>
-                  {item.question}
-                  <span className="page-faq__chevron">
-                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </summary>
-                <div className="page-faq__body">
-                  <p>{item.answer}</p>
-                </div>
-              </details>
-            ))}
           </div>
         </Container>
       </section>

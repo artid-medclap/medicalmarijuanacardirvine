@@ -73,7 +73,7 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
   const [status, setStatus] = useState<"idle" | "submitting" | "complete" | "error">("idle");
   const [message, setMessage] = useState("");
 
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validate(values, isHero);
     setErrors(nextErrors);
@@ -145,10 +145,10 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
       {isHero ? (
         <p className="hero-form-banner">
           <strong>Plans starting at ${lowestPlanPrice} only</strong>
-          <span className="hero-form-banner-note">
+          {/* <span className="hero-form-banner-note">
             {" "}
             No hidden fees. Cancel anytime.
-          </span>
+          </span> */}
         </p>
       ) : (
         <p className="mt-2 text-center text-sm text-text-muted">
