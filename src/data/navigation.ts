@@ -32,24 +32,25 @@ export const homeAnchors = {
 } as const;
 
 export const headerNav: NavItem[] = [
-  { label: "Home", href: homeAnchors.top },
-  { label: "Apply", href: homeAnchors.apply, },
+  // { label: "Home", href: homeAnchors.top },
+  // { label: "Apply", href: homeAnchors.apply, }
   { label: "Process", href: homeAnchors.process },
-  { label: "Why Us", href: homeAnchors.whyUs },
-  { label: "Doctors", href: homeAnchors.doctors },
-  { label: "Conditions", href: homeAnchors.conditions },
+  { label: "About us", href: "/about" },
+  { label: " Our Doctors", href: "/doctors" },
+  { label: "Contact us", href: "/contact" },
 ];
 
 export const footerNav: NavItem[] = [
-  { label: "Process", href: homeAnchors.process, icon: Workflow },
-  { label: "Benefits", href: homeAnchors.benefits, icon: HeartPulse },
-  { label: "FAQ", href: homeAnchors.faq, icon: CircleHelp },
-  { label: "Authors", href: "/authors", icon: BookOpen },
+  // { label: "Process", href: homeAnchors.process, icon: Workflow },
+  { label: "Why Us", href: homeAnchors.whyUs, icon: HeartPulse },
+  { label: "Our Authors", href: "/authors", icon: BookOpen },
+  { label: "FAQs", href: homeAnchors.faq, icon: CircleHelp },
   { label: "Contact Us", href: "/contact", icon: Mail },
-  { label: "Policies", href: "/policy", icon: ShieldCheck },
+  // { label: "Policies", href: "/policy", icon: ShieldCheck },
 ];
 
 export const footerLegalLinks: NavItem[] = [
+  { label: "Our Policies", href: "/policy", icon: ShieldCheck },
   { label: "Terms of Use", href: "/policy/terms-of-use", icon: FileText },
   { label: "Privacy Policy", href: "/policy/privacy-policy", icon: ShieldCheck },
   { label: "Refund Policy", href: "/policy/refund-policy", icon: Wallet },
