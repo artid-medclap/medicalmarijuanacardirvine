@@ -33,7 +33,7 @@ export function LegalPolicyHub() {
         <div className="policy-hero__wash" aria-hidden="true" />
         <Container className="policy-shell__inner">
           {/* <span className="conditions-accent-bar" aria-hidden="true" /> */}
-          <p className="policy-kicker">Legal, compliance &amp; editorial</p>
+          {/* <p className="policy-kicker">Legal, compliance &amp; editorial</p> */}
           <h1 className="policy-hero__title">
             Policies you can
             <br />
