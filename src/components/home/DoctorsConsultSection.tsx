@@ -40,7 +40,7 @@ export function DoctorsConsultSection() {
             <div className="doctors-consult-panel__visual min-w-0">
               <div className="doctors-consult-media relative overflow-hidden rounded-[1rem] border border-white/60 shadow-[0_12px_36px_rgba(31,73,56,0.1)]">
                 <Image
-                  src="/images/telehealth-consultation.jpg"
+                  src="/images/telehealth-840.webp"
                   alt="Patient on a video call with a licensed physician"
                   fill
                   className="object-cover object-center"
