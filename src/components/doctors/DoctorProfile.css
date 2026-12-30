@@ -49,7 +49,7 @@
 }
 
 .doctor-profile-section__heading .page-h2 {
-  font-size: clamp(1.875rem, 3.5vw, var(--text-h2-size));
+  font-size: var(--text-h2-size);
   font-weight: var(--text-h2-weight);
   line-height: calc(var(--text-h2-leading) / var(--text-h2-size));
   letter-spacing: var(--text-h2-tracking);
@@ -267,49 +267,4 @@
 .doctor-condition-highlight:hover .doctor-condition-highlight__icon {
   background: var(--color-primary-dark);
   color: #ffffff;
-}
-
-.doctors-page,
-.doctor-profile-page,
-.authors-page,
-.author-profile-page,
-.contact-page,
-.about-page {
-  background: var(--color-bg);
-}
-
-.doctors-page > section:not(.page-hero),
-.doctor-profile-page > section:not(.page-hero),
-.authors-page > section:not(.page-hero),
-.author-profile-page > section:not(.page-hero),
-.contact-page > section:not(.page-hero),
-.about-page > section:not(.page-hero) {
-  background-image: none;
-}
-
-.doctors-page > section:not(.page-hero):nth-child(even),
-.doctor-profile-page > section:not(.page-hero):nth-child(even),
-.authors-page > section:not(.page-hero):nth-child(even),
-.author-profile-page > section:not(.page-hero):nth-child(even),
-.contact-page > section:not(.page-hero):nth-child(even),
-.about-page > section:not(.page-hero):nth-child(even) {
-  background-color: #f7f6f1;
-}
-
-.doctors-page > section:not(.page-hero):nth-child(odd),
-.doctor-profile-page > section:not(.page-hero):nth-child(odd),
-.authors-page > section:not(.page-hero):nth-child(odd),
-.author-profile-page > section:not(.page-hero):nth-child(odd),
-.contact-page > section:not(.page-hero):nth-child(odd),
-.about-page > section:not(.page-hero):nth-child(odd) {
-  background-color: #e8f0e2;
-}
-
-.doctors-page > section + section,
-.doctor-profile-page > section + section,
-.authors-page > section + section,
-.author-profile-page > section + section,
-.contact-page > section + section,
-.about-page > section + section {
-  border-top: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
 }

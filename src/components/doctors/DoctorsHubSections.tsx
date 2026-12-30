@@ -53,13 +53,13 @@ const evaluationSteps = [
 export function DoctorsHubSections() {
   return (
     <>
-      <section className="page-section doctors-hub-section doctors-hub-section--soft">
+      <section className="page-section doctors-hub-section doctors-hub-section--soft py-12 sm:py-16 lg:py-20">
         <Container>
-          <header className="doctors-hub-section__intro">
+          <header className="doctors-hub-section__intro mx-auto max-w-3xl text-center">
             <h2 className="text-balance text-[var(--color-heading)]">
               Why Our Doctors Are the Right Choice
             </h2>
-            <p className="hero-lead mt-3 max-w-2xl">
+            <p className="hero-lead mx-auto mt-3 max-w-2xl text-center">
               Licensed physicians, verifiable credentials, and a clinical decision—not a guaranteed
               card.
             </p>
@@ -82,18 +82,18 @@ export function DoctorsHubSections() {
         </Container>
       </section>
 
-      <section className="page-section doctors-hub-section doctors-hub-section--background">
+      <section className="page-section doctors-hub-section doctors-hub-section--background py-12 sm:py-16 lg:py-20">
         <Container>
-          <header className="doctors-hub-section__intro">
-            <span className="conditions-accent-bar" aria-hidden="true" />
+          <header className="doctors-hub-section__intro mx-auto max-w-3xl text-center">
+            <span className="conditions-accent-bar mx-auto" aria-hidden="true" />
             <h2 className="mt-4 text-balance text-[var(--color-heading)]">
               How Our Doctors Evaluate Patients
             </h2>
-            <p className="hero-lead mt-3 max-w-2xl">
+            <p className="hero-lead mx-auto mt-3 max-w-2xl text-center">
               Four clinical steps. The last one is a medical judgment, not an automatic approval.
             </p>
           </header>
-          <ol className="doctors-eval-grid mt-10">
+          <ol className="doctors-eval-grid !mt-10">
             {evaluationSteps.map((step) => (
               <li key={step.number}>
                 <article className="why-choose-feature">

@@ -170,7 +170,7 @@ export function AuthorProfile({ author }: { author: Author }) {
                 href={`/authors/${other.slug}`}
                 className="page-person-card page-person-card--row group"
               >
-                <div className="relative min-h-[180px]">
+                <div className="page-person-card__photo">
                   <Image
                     src={other.image}
                     alt={other.imageAlt}

@@ -71,7 +71,7 @@ export function AuthorsHub() {
                 height={800}
                 priority
                 className="w-full object-cover"
-                sizes="(min-width: 640px) 140px, 100vw"
+                sizes="(min-width: 1024px) 512px, 100vw"
               />
             </div>
           </div>
@@ -96,7 +96,8 @@ export function AuthorsHub() {
       <section className="page-body">
         <Container>
           <header className="authors-hub-section__intro">
-            <h2 className="text-balance text-[var(--color-heading)]">Meet our authors</h2>
+            <span className="conditions-accent-bar" aria-hidden="true" />
+            <h2 className="page-h2 mt-4">Meet our authors</h2>
             <p className="hero-lead mt-3 max-w-2xl">
               Read who writes our patient guides and open a full bio with education, topics, and
               editorial standards.
@@ -117,9 +118,9 @@ export function AuthorsHub() {
                       sizes="(min-width: 640px) 360px, 88vw"
                     />
                   </div>
-                  <h2 className="authors-hub-card__name">
+                  <h3 className="authors-hub-card__name">
                     {author.name}, {author.credentials}
-                  </h2>
+                  </h3>
                   <p className="authors-hub-card__role">{author.role}</p>
                   <p className="authors-hub-card__summary">{author.summary}</p>
                   <span className="authors-hub-card__cta">
@@ -136,7 +137,8 @@ export function AuthorsHub() {
       <section className="page-section authors-hub-why">
         <Container>
           <header className="authors-hub-section__intro">
-            <h2 className="text-balance text-[var(--color-heading)]">
+            <span className="conditions-accent-bar" aria-hidden="true" />
+            <h2 className="page-h2 mt-4">
               Why Our Authors Matter for Your Visit
             </h2>
             <p className="hero-lead mt-3 max-w-2xl">

@@ -5,13 +5,13 @@
   position: relative;
   overflow: hidden;
   background: var(--color-bg);
-  padding: var(--space-8) 0 var(--space-9);
+  padding: var(--space-6) 0 var(--space-8);
 }
 
 @media (min-width: 640px) {
   .policy-hero,
   .page-hero {
-    padding: var(--space-9) 0 var(--space-10);
+    padding: var(--space-7) 0 var(--space-9);
   }
 }
 
@@ -91,7 +91,7 @@
   margin: var(--space-6) auto;
   max-width: 40rem;
   font-family: var(--font-family-heading);
-  font-size: clamp(2rem, 4.5vw, var(--text-h1-size));
+  font-size: var(--text-h1-size);
   font-weight: var(--text-h1-weight);
   line-height: 1.12;
   letter-spacing: var(--text-h1-tracking);
@@ -109,11 +109,33 @@
   max-width: none;
 }
 
+.page-hero__grid .page-hero__title,
+.page-profile__title {
+  margin: var(--space-3) 0 var(--space-4);
+  max-width: 100%;
+  font-family: var(--font-family-heading);
+  font-size: var(--text-h1-size);
+  font-weight: var(--text-h1-weight);
+  line-height: 1.12;
+  letter-spacing: var(--text-h1-tracking);
+  word-spacing: 0.06em;
+  color: var(--color-heading);
+  text-wrap: balance;
+  text-align: left;
+}
+
 .policy-hero__lead,
 .page-hero__lead {
   margin: var(--space-5) auto;
   text-align: center;
   max-width: 42rem;
+}
+
+.page-hero__grid .page-hero__lead {
+  margin: var(--space-4) 0 0;
+  text-align: left;
+  text-wrap: balance;
+  color: var(--color-muted);
 }
 
 .policy-body,
@@ -160,10 +182,10 @@
 
 .page-h2 {
   font-family: var(--font-family-heading);
-  font-size: clamp(1.5rem, 2.8vw, var(--text-h3-size));
-  font-weight: var(--text-h3-weight);
-  line-height: calc(var(--text-h3-leading) / var(--text-h3-size));
-  letter-spacing: var(--text-h3-tracking);
+  font-size: var(--text-h2-size);
+  font-weight: var(--text-h2-weight);
+  line-height: calc(var(--text-h2-leading) / var(--text-h2-size));
+  letter-spacing: var(--text-h2-tracking);
   color: var(--color-deep);
   text-wrap: balance;
 }
@@ -819,3 +841,53 @@
 }
 
 /* Doctors + authors hub & profile — alternate cream / sage like home (hero unchanged). */
+
+.doctors-page,
+.doctor-profile-page,
+.authors-page,
+.author-profile-page,
+.contact-page,
+.about-page {
+  background: var(--color-bg);
+}
+
+.doctor-profile-page .page-hero,
+.author-profile-page .page-hero {
+  background-color: #e8f0e2;
+}
+
+.doctors-page > section:not(.page-hero),
+.doctor-profile-page > section:not(.page-hero),
+.authors-page > section:not(.page-hero),
+.author-profile-page > section:not(.page-hero),
+.contact-page > section:not(.page-hero),
+.about-page > section:not(.page-hero) {
+  background-image: none;
+}
+
+.doctors-page > section:not(.page-hero):nth-child(even),
+.doctor-profile-page > section:not(.page-hero):nth-child(even),
+.authors-page > section:not(.page-hero):nth-child(even),
+.author-profile-page > section:not(.page-hero):nth-child(even),
+.contact-page > section:not(.page-hero):nth-child(even),
+.about-page > section:not(.page-hero):nth-child(even) {
+  background-color: #f7f6f1;
+}
+
+.doctors-page > section:not(.page-hero):nth-child(odd),
+.doctor-profile-page > section:not(.page-hero):nth-child(odd),
+.authors-page > section:not(.page-hero):nth-child(odd),
+.author-profile-page > section:not(.page-hero):nth-child(odd),
+.contact-page > section:not(.page-hero):nth-child(odd),
+.about-page > section:not(.page-hero):nth-child(odd) {
+  background-color: #e8f0e2;
+}
+
+.doctors-page > section + section,
+.doctor-profile-page > section + section,
+.authors-page > section + section,
+.author-profile-page > section + section,
+.contact-page > section + section,
+.about-page > section + section {
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
+}

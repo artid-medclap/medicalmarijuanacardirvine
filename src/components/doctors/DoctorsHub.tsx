@@ -18,16 +18,20 @@ const trust = [
 export function DoctorsHub() {
   return (
     <div className="doctors-page">
-      <section className="page-hero">
+      <section className="page-hero hero-doctor">
         <div className="page-hero__wash" aria-hidden="true" />
         <Container className="page-hero__inner page-hero__grid">
           <div>
-            <p className="page-eyebrow">Licensed clinicians</p>
-            <h1 className="page-hero__title">
-              Meet the doctors behind your{" "}
-              <span className="page-hero__title-accent">Irvine evaluation.</span>
+            {/* <p className="page-eyebrow">Licensed clinicians</p> */}
+            <h1 className="page-hero__title hero-doctor__title">
+              <span className="page-hero__title-accent">
+                Meet the Doctors Behind
+              </span>
+              <span className="page-hero__title-accent" style={{ display: "block" }}>
+                Your Irvine Evaluation
+              </span>
             </h1>
-            <p className="page-hero__lead hero-lead">
+            <p className="page-hero__lead hero-lead hero-doctor__lead">
               Two California-licensed physicians review medical history, discuss symptoms, and decide
               whether a recommendation is appropriate. Eligibility is never guaranteed.
             </p>
@@ -48,7 +52,7 @@ export function DoctorsHub() {
         </Container>
       </section>
 
-      <section className="page-section page-section--tight">
+      <section className="page-section page-section--tight py-12 sm:py-16 lg:py-20">
         <Container>
           <ul className="page-trust">
             {trust.map(({ icon: Icon, label }) => (
@@ -63,11 +67,14 @@ export function DoctorsHub() {
         </Container>
       </section>
 
-      <section className="page-body">
+      <section className="page-body py-12 sm:py-16 lg:py-20">
         <Container>
-          <header className="doctors-hub-meet">
-            <p className="page-section-eyebrow">The clinical team</p>
-            <h2 className="page-h2">Two licensed physicians. One evaluation standard.</h2>
+          <header className="doctors-hub-meet text-center mx-auto">
+            {/* <p className="page-section-eyebrow text-center">Our Doctors</p> */}
+            <h2 className="page-h2">Our Doctors</h2>
+            <p className="hero-lead mt-3 max-w-xl mx-auto text-center">
+              Two licensed physicians. One evaluation standard.
+            </p>
           </header>
           <ul className="doctors-hub-list" role="list">
             {doctors.map((doctor, index) => (
@@ -120,9 +127,9 @@ export function DoctorsHub() {
 
       <DoctorsHubSections />
 
-      <section className="page-body pt-0">
+      <section className="page-body pt-0 py-12 sm:py-16 lg:py-20">
         <Container>
-          <div className="page-inline-cta">
+          <div className="page-inline-cta text-center">
             <h2 className="page-h2">Ready to meet a licensed clinician?</h2>
             <p className="page-prose max-w-xl">
               Start online in a few minutes. A California-licensed professional reviews your case

@@ -33,6 +33,6 @@ export async function submitApplication(
     ok: true,
     status: "pending_integration",
     message:
-      "Your details were validated, but online form delivery is not connected yet. Please call +1 949 341 5560 to finish your evaluation request.",
+      "Your details are ready. Redirecting you to complete your evaluation scheduling with Heally.",
   };
 }

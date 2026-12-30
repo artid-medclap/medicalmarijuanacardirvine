@@ -77,7 +77,7 @@
 }
 
 .contact-page-heading .page-h2 {
-  font-size: clamp(1.875rem, 3.5vw, var(--text-h2-size));
+  font-size: var(--text-h2-size);
   font-weight: var(--text-h2-weight);
   line-height: calc(var(--text-h2-leading) / var(--text-h2-size));
   letter-spacing: var(--text-h2-tracking);
@@ -174,7 +174,7 @@
 }
 
 .page-contact-media__overlay .page-h2 {
-  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-size: var(--text-h2-size);
   line-height: 1.25;
 }
 

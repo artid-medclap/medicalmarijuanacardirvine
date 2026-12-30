@@ -5,6 +5,7 @@
 
 .doctors-hub-meet .page-h2 {
   margin-top: var(--space-2);
+  font-size: var(--text-h2-size);
 }
 
 .doctors-hub-list {
@@ -118,4 +119,55 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: var(--space-4);
+}
+
+/* Section background breaks — match home page section rhythm */
+.doctors-page > section:not(.page-hero) {
+  background-image: none;
+}
+
+.doctors-page > section:not(.page-hero):nth-child(even) {
+  background-color: #f7f6f1;
+}
+
+.doctors-page > section:not(.page-hero):nth-child(odd) {
+  background-color: #e8f0e2;
+}
+
+.doctors-page > section + section {
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
+}
+
+/* Reduce hero vertical spacing to match home page hero rhythm */
+.doctors-page .page-hero {
+  padding: var(--space-6) 0 var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .doctors-page .page-hero {
+    padding: var(--space-7) 0 var(--space-9);
+  }
+}
+
+/* Doctor hero heading — match home page HeroSection (left-aligned, balance wrap) */
+.page-hero__title.hero-doctor__title {
+  text-align: left;
+  color: var(--color-heading);
+  font-size: var(--text-h1-size);
+  line-height: 1.12;
+  word-spacing: 0.08em;
+  max-width: 100%;
+  margin: var(--space-2) 0;
+}
+
+.page-hero__title.hero-doctor__title > span {
+  display: block;
+}
+
+.page-hero__lead.hero-doctor__lead {
+  text-align: left;
+  text-wrap: balance;
+  color: var(--color-muted);
+  max-width: 42rem;
+  margin: var(--space-5) 0;
 }

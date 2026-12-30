@@ -5,11 +5,27 @@ import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { pricingPlans } from "@/data/pricing";
 import { SITE } from "@/data/site";
-import { submitApplication } from "@/lib/submitApplication";
+import {
+  buildHeallyPrefillUrl,
+  getHeallyUtmSource,
+  pushHeallyFormSubmitted,
+} from "@/lib/heally";
+import {
+  formatPhone,
+  hasApplicationFormErrors,
+  splitFullName,
+  validateApplicationForm,
+  validateEmail,
+  validateFullName,
+  validatePhone,
+  validateTermsAccepted,
+  type ApplicationFormFields,
+} from "@/lib/validation";
 import { Button } from "@/components/ui/Button";
 import "./ApplicationForm.css";
 
 type FormState = {
+  fullName: string;
   firstName: string;
   lastName: string;
   email: string;
@@ -18,9 +34,10 @@ type FormState = {
   marketingConsent: boolean;
 };
 
-type FieldErrors = Partial<Record<keyof FormState | "fullName", string>>;
+type FieldErrors = Partial<Record<keyof FormState, string>>;
 
 const initialState: FormState = {
+  fullName: "",
   firstName: "",
   lastName: "",
   email: "",
@@ -31,64 +48,70 @@ const initialState: FormState = {
 
 const lowestPlanPrice = Math.min(...pricingPlans.map((plan) => plan.price));
 
-function validate(values: FormState, hero: boolean): FieldErrors {
-  const errors: FieldErrors = {};
-  if (values.firstName.trim().length < 2) {
-    errors.firstName = hero ? "Enter your first and last name." : "Enter your first name.";
-  }
-  if (!hero && values.lastName.trim().length < 2) {
-    errors.lastName = "Enter your last name.";
-  }
-  if (hero && values.lastName.trim().length < 2 && values.firstName.trim().length >= 2) {
-    errors.fullName = "Include your last name.";
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-    errors.email = "Enter a valid email address.";
-  }
-  const digits = values.phone.replace(/\D/g, "");
-  if (digits.length < 10) {
-    errors.phone = "Enter a valid phone number with at least 10 digits.";
-  }
-  if (!values.acceptedTerms) {
-    errors.acceptedTerms = "Please accept the Terms and Conditions to continue.";
-  }
-  return errors;
+function toApplicationFormFields(values: FormState, hero: boolean): ApplicationFormFields {
+  const fullName = hero
+    ? values.fullName
+    : [values.firstName, values.lastName].filter(Boolean).join(" ");
+  return {
+    fullName,
+    email: values.email,
+    phone: values.phone,
+    termsAccepted: values.acceptedTerms,
+    marketingConsent: values.marketingConsent,
+  };
 }
 
-function splitFullName(fullName: string) {
-  const trimmed = fullName.trim();
-  const space = trimmed.indexOf(" ");
-  if (space === -1) {
-    return { firstName: trimmed, lastName: "" };
-  }
-  return {
-    firstName: trimmed.slice(0, space),
-    lastName: trimmed.slice(space + 1).trim(),
+function validate(values: FormState, hero: boolean): FieldErrors {
+  const fields = toApplicationFormFields(values, hero);
+  const baseErrors = validateApplicationForm(fields);
+  const errors: FieldErrors = {
+    email: baseErrors.email,
+    phone: baseErrors.phone,
+    acceptedTerms: baseErrors.termsAccepted,
   };
+
+  if (hero) {
+    errors.fullName = baseErrors.fullName;
+  } else {
+    if (values.firstName.trim().length < 2 || !/^[a-zA-Z'-]+$/.test(values.firstName.trim())) {
+      errors.firstName = "Enter your first name.";
+    }
+    if (values.lastName.trim().length < 2 || !/^[a-zA-Z'-]+$/.test(values.lastName.trim())) {
+      errors.lastName = "Enter your last name.";
+    }
+  }
+
+  return errors;
 }
 
 export function ApplicationForm({ variant = "default" }: { variant?: "default" | "hero" }) {
   const isHero = variant === "hero";
   const [values, setValues] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "complete" | "error">("idle");
-  const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  async function onSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+  function onSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validate(values, isHero);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
 
-    setStatus("submitting");
-    const result = await submitApplication(values);
-    if (result.ok) {
-      setStatus("complete");
-      setMessage(result.message);
-    } else {
-      setStatus("error");
-      setMessage(result.message);
+    if (
+      hasApplicationFormErrors({
+        fullName: nextErrors.fullName ?? nextErrors.firstName ?? nextErrors.lastName,
+        email: nextErrors.email,
+        phone: nextErrors.phone,
+        termsAccepted: nextErrors.acceptedTerms,
+      })
+    ) {
+      return;
     }
+
+    setIsSubmitting(true);
+
+    const fields = toApplicationFormFields(values, isHero);
+    const utmSource = getHeallyUtmSource();
+    pushHeallyFormSubmitted(utmSource);
+    window.location.href = buildHeallyPrefillUrl(fields);
   }
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
@@ -97,31 +120,39 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
 
   function onFullNameChange(fullName: string) {
     const { firstName, lastName } = splitFullName(fullName);
-    setValues((current) => ({ ...current, firstName, lastName }));
+    setValues((current) => ({ ...current, fullName, firstName, lastName }));
+    setErrors((current) => ({
+      ...current,
+      fullName: validateFullName(fullName) ?? undefined,
+    }));
   }
 
-  const fullNameDisplay = [values.firstName, values.lastName].filter(Boolean).join(" ");
-
-  if (status === "complete") {
-    return (
-      <div
-        className={
-          isHero
-            ? "hero-form-card text-center"
-            : "rounded-[22px] border border-primary/10 bg-surface p-6 text-center shadow-[0_24px_60px_rgba(13,42,20,0.14)] sm:p-8"
-        }
-      >
-        <p className="text-sm font-semibold text-[var(--color-heading)]">Request received</p>
-        <p className="mt-3 text-base leading-7 text-text-muted">{message}</p>
-        <a
-          href={`tel:${SITE.phone}`}
-          className="mt-5 inline-flex text-sm font-semibold text-primary underline-offset-2 hover:underline"
-        >
-          Call {SITE.phoneDisplay}
-        </a>
-      </div>
-    );
+  function onEmailChange(email: string) {
+    update("email", email);
+    setErrors((current) => ({
+      ...current,
+      email: validateEmail(email) ?? undefined,
+    }));
   }
+
+  function onPhoneChange(rawPhone: string) {
+    const formatted = formatPhone(rawPhone);
+    update("phone", formatted);
+    setErrors((current) => ({
+      ...current,
+      phone: validatePhone(formatted) ?? undefined,
+    }));
+  }
+
+  function onTermsChange(accepted: boolean) {
+    update("acceptedTerms", accepted);
+    setErrors((current) => ({
+      ...current,
+      acceptedTerms: validateTermsAccepted(accepted) ?? undefined,
+    }));
+  }
+
+  const fullNameDisplay = values.fullName;
 
   const formClassName = isHero
     ? "hero-form-card w-full"
@@ -157,7 +188,7 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
         </p>
       )}
 
-      <div className={`mt-6 ${isHero ? "space-y-4" : "grid gap-4 min-[480px]:grid-cols-2"}`}>
+      <div className={`mt-6 ${isHero ? "space-y-4" : "grid gap-4 min-[470px]:grid-cols-2"}`}>
         {isHero ? (
           <>
             <HeroIconField
@@ -165,6 +196,7 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
               label="Name (First & Last)"
               required
               icon={User}
+              placeholder="Daniel Brooks"
               type="text"
               autoComplete="name"
               value={fullNameDisplay}
@@ -178,21 +210,23 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
                 required
                 icon={Mail}
                 type="email"
+                placeholder="danielbrs@gmail.com"
                 autoComplete="email"
                 value={values.email}
                 error={errors.email}
-                onChange={(value) => update("email", value)}
+                onChange={onEmailChange}
               />
               <HeroIconField
                 id="phone"
                 label="Phone Number"
                 required
+                placeholder="999-999-9999"
                 icon={Phone}
                 type="tel"
                 autoComplete="tel"
                 value={values.phone}
                 error={errors.phone}
-                onChange={(value) => update("phone", value)}
+                onChange={onPhoneChange}
               />
             </div>
           </>
@@ -227,7 +261,7 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
               // placeholder="Enter your email address"
               value={values.email}
               error={errors.email}
-              onChange={(value) => update("email", value)}
+              onChange={onEmailChange}
             />
             <HeroIconField
               id="phone"
@@ -240,7 +274,7 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
               // placeholder="Enter your phone number"
               value={values.phone}
               error={errors.phone}
-              onChange={(value) => update("phone", value)}
+              onChange={onPhoneChange}
             />
           </>
         )}
@@ -254,7 +288,7 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
                 type="checkbox"
                 className="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 checked={values.acceptedTerms}
-                onChange={(event) => update("acceptedTerms", event.target.checked)}
+                onChange={(event) => onTermsChange(event.target.checked)}
                 aria-invalid={Boolean(errors.acceptedTerms)}
                 aria-describedby={errors.acceptedTerms ? "acceptedTerms-error" : undefined}
                 required
@@ -299,7 +333,7 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
               type="checkbox"
               className="mt-1 h-4 w-4 shrink-0 rounded border-border text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               checked={values.acceptedTerms}
-              onChange={(event) => update("acceptedTerms", event.target.checked)}
+              onChange={(event) => onTermsChange(event.target.checked)}
               aria-invalid={Boolean(errors.acceptedTerms)}
               aria-describedby={errors.acceptedTerms ? "acceptedTerms-error" : undefined}
               required
@@ -333,29 +367,23 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
         </div>
       )}
 
-      {status === "error" ? (
-        <p className="mt-4 text-sm text-red-600" role="alert">
-          {message}
-        </p>
-      ) : null}
-
       {isHero ? (
         <div className="hero-form-footer mt-6">
           <button
             type="submit"
-            disabled={status === "submitting"}
+            disabled={isSubmitting}
             className="hero-form-submit inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary uppercase text-white shadow-[var(--shadow-button)] transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {status === "submitting" ? "Submitting..." : "Get Your Card"}
+            {isSubmitting ? "Processing..." : "Get Your Card"}
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </button>
           <p className="hero-form-footer-note">
-            Preview only. Details aren&apos;t saved or sent.
+            Private &amp; confidential. Redirects to secure scheduling.
           </p>
         </div>
       ) : (
-        <Button type="submit" className="mt-6 w-full" disabled={status === "submitting"}>
-          {status === "submitting" ? "Submitting..." : "Get Your Card"}
+        <Button type="submit" className="mt-6 w-full" disabled={isSubmitting}>
+          {isSubmitting ? "Processing..." : "Get Your Card"}
         </Button>
       )}
     </form>

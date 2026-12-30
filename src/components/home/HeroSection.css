@@ -7,7 +7,7 @@
 
 .hero-home__title.hero-heading {
   max-width: 100%;
-  font-size: clamp(2rem, 5.25vw + 1rem, 3.25rem);
+  font-size: var(--text-h1-size);
   line-height: 1.12;
   word-spacing: 0.08em;
   color: var(--color-heading);
@@ -20,7 +20,7 @@
 
 @media (min-width: 480px) {
   .hero-home__title {
-    font-size: clamp(2.25rem, 4.8vw + 0.75rem, 3rem);
+    font-size: var(--text-h1-size);
     max-width: 22rem;
   }
 }
