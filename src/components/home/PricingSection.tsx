@@ -23,7 +23,7 @@ export function PricingSection() {
             <span className="pricing-hero__accent" aria-hidden="true" />
             <h2 className="pricing-hero__title">Transparent, All-Inclusive Pricing</h2>
             <p className="pricing-hero__lead">
-              Affordable, expert care with no hidden fees - and a full refund if you&apos;re not
+              Affordable, expert care with no hidden fees - and a full refund if you're not
               approved. Pick the plan that suits you best. Every option comes with the same reliable
               service.
             </p>

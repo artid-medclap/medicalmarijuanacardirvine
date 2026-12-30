@@ -847,12 +847,15 @@
 .authors-page,
 .author-profile-page,
 .contact-page,
-.about-page {
+.about-page,
+.faq-page {
   background: var(--color-bg);
 }
 
 .doctor-profile-page .page-hero,
-.author-profile-page .page-hero {
+.author-profile-page .page-hero,
+.about-page .page-hero,
+.faq-page .page-hero {
   background-color: #e8f0e2;
 }
 
@@ -861,7 +864,8 @@
 .authors-page > section:not(.page-hero),
 .author-profile-page > section:not(.page-hero),
 .contact-page > section:not(.page-hero),
-.about-page > section:not(.page-hero) {
+.about-page > section:not(.page-hero),
+.faq-page > section:not(.page-hero) {
   background-image: none;
 }
 
@@ -870,7 +874,8 @@
 .authors-page > section:not(.page-hero):nth-child(even),
 .author-profile-page > section:not(.page-hero):nth-child(even),
 .contact-page > section:not(.page-hero):nth-child(even),
-.about-page > section:not(.page-hero):nth-child(even) {
+.about-page > section:not(.page-hero):nth-child(even),
+.faq-page > section:not(.page-hero):nth-child(even) {
   background-color: #f7f6f1;
 }
 
@@ -879,7 +884,8 @@
 .authors-page > section:not(.page-hero):nth-child(odd),
 .author-profile-page > section:not(.page-hero):nth-child(odd),
 .contact-page > section:not(.page-hero):nth-child(odd),
-.about-page > section:not(.page-hero):nth-child(odd) {
+.about-page > section:not(.page-hero):nth-child(odd),
+.faq-page > section:not(.page-hero):nth-child(odd) {
   background-color: #e8f0e2;
 }
 
@@ -888,6 +894,7 @@
 .authors-page > section + section,
 .author-profile-page > section + section,
 .contact-page > section + section,
-.about-page > section + section {
+.about-page > section + section,
+.faq-page > section + section {
   border-top: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
 }

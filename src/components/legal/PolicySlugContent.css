@@ -26,15 +26,20 @@
   }
 }
 
+.policy-article__inner {
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
 .policy-article__header {
-  max-width: var(--prose-max);
   padding-bottom: var(--space-6);
   border-bottom: 1px solid var(--color-border);
 }
 
 .policy-article__summary {
   margin-top: var(--space-5);
-  max-width: var(--reading-max);
+  max-width: 48rem;
   font-family: var(--font-family-body);
   font-size: var(--text-body-lg-size);
   line-height: calc(var(--text-body-lg-leading) / var(--text-body-lg-size));
@@ -50,7 +55,6 @@
 
 .policy-article__content {
   margin-top: var(--space-8);
-  max-width: var(--prose-max);
 }
 
 .policy-article__section + .policy-article__section {

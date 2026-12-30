@@ -23,7 +23,7 @@ const reasons = [
   {
     icon: FileSearch,
     title: "Clear next steps either way",
-    body: "If you qualify, you receive the documentation in your package. If you do not, you leave knowing why—and our ineligible-patient refund policy still applies.",
+    body: "If you qualify, you receive the documentation in your package. If you do not, you leave knowing why - and our ineligible-patient refund policy still applies.",
   },
 ];
 
@@ -60,7 +60,7 @@ export function DoctorsHubSections() {
               Why Our Doctors Are the Right Choice
             </h2>
             <p className="hero-lead mx-auto mt-3 max-w-2xl text-center">
-              Licensed physicians, verifiable credentials, and a clinical decision—not a guaranteed
+              Licensed physicians, verifiable credentials, and a clinical decision - not a guaranteed
               card.
             </p>
           </header>

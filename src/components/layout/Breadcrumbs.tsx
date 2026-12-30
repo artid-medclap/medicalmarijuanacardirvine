@@ -76,31 +76,34 @@ export function Breadcrumbs() {
   };
 
   return (
-    <div className="border-b border-border/70 bg-background/90">
+    <div className="border-b border-[var(--color-border)] bg-[var(--color-bg)]">
       <Container>
         <nav aria-label="Breadcrumb" className="py-3.5">
-          <ol className="flex flex-wrap items-center justify-center gap-1 text-sm">
+          <ol className="flex flex-wrap items-center justify-center gap-1.5 text-sm">
             {crumbs.map((crumb, index) => {
               const last = index === crumbs.length - 1;
               return (
-                <li key={crumb.href} className="flex items-center gap-1">
+                <li key={crumb.href} className="flex items-center gap-1.5">
                   {index > 0 ? (
                     <ChevronRight
-                      className="h-3.5 w-3.5 shrink-0 text-primary/45"
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--color-primary)]/70"
                       aria-hidden="true"
                     />
                   ) : null}
                   {last ? (
-                    <span className="font-medium text-text" aria-current="page">
+                    <span
+                      className="rounded-full bg-[var(--color-accent-soft)] px-2.5 py-0.5 font-semibold text-[var(--color-primary)]"
+                      aria-current="page"
+                    >
                       {crumb.label}
                     </span>
                   ) : (
                     <Link
                       href={crumb.href}
-                      className="inline-flex items-center gap-1.5 text-text-muted transition-colors hover:text-primary"
+                      className="inline-flex items-center gap-1.5 font-medium text-[var(--color-ink)] transition-colors hover:text-[var(--color-primary)]"
                     >
                       {index === 0 ? (
-                        <Home className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                        <Home className="h-3.5 w-3.5 text-[var(--color-primary)]" aria-hidden="true" />
                       ) : null}
                       {crumb.label}
                     </Link>

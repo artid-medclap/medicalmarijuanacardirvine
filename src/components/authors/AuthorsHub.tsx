@@ -25,7 +25,7 @@ const whyAuthors = [
   {
     icon: Scale,
     title: "Licensed clinical writers",
-    body: "Our guides are researched by pharmacists and nurse practitioners with real patient-care backgrounds—not generic marketing copy.",
+    body: "Our guides are researched by pharmacists and nurse practitioners with real patient-care backgrounds - not generic marketing copy.",
   },
   {
     icon: FileSearch,
@@ -58,7 +58,7 @@ export function AuthorsHub() {
             </h1>
             <p className="page-hero__lead hero-lead">
               Licensed clinicians and pharmacists research, write, and review the guides on this site.
-              Their pages explain who they are—and that educational content is never a diagnosis.
+              Their pages explain who they are - and that educational content is never a diagnosis.
             </p>
           </div>
           <div className="page-media">
@@ -124,7 +124,7 @@ export function AuthorsHub() {
                   <p className="authors-hub-card__role">{author.role}</p>
                   <p className="authors-hub-card__summary">{author.summary}</p>
                   <span className="authors-hub-card__cta">
-                    View {author.name.split(" ")[0]}&apos;s full bio
+                    View {author.name.split(" ")[0]}'s full bio
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </Link>
@@ -142,7 +142,7 @@ export function AuthorsHub() {
               Why Our Authors Matter for Your Visit
             </h2>
             <p className="hero-lead mt-3 max-w-2xl">
-              Credible education before you apply—and a clear line between what we publish and what
+              Credible education before you apply - and a clear line between what we publish and what
               only a clinician can decide.
             </p>
           </header>

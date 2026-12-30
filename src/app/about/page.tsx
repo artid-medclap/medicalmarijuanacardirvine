@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Us | Medical Marijuana Card Irvine",
     description:
-      "A network of licensed clinicians serving Irvine patients with private online evaluations—not a guaranteed approval or a cannabis storefront.",
+      "A network of licensed clinicians serving Irvine patients with private online evaluations - not a guaranteed approval or a cannabis storefront.",
     url: `${SITE.url}/about`,
     type: "website",
   },

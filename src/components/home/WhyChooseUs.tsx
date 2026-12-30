@@ -38,7 +38,7 @@ export function WhyChooseUs() {
           <p className="mt-4 text-base leading-7 text-text-muted">
             We help Irvine patients connect with California-licensed clinicians for
             private medical cannabis evaluations. The goal is a clear, respectful
-            medical visit—with pricing you can see before you apply.
+            medical visit - with pricing you can see before you apply.
           </p>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
             {points.map((point,index) => (

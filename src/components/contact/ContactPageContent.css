@@ -1,6 +1,6 @@
 .page-contact-tile {
   min-height: 8.75rem;
-  padding: var(--space-5);
+  padding: var(--space-2);
   border-radius: 1.375rem;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
@@ -18,12 +18,14 @@
 }
 
 .page-contact-tile__title {
-  margin-top: var(--space-3);
-  font-family: var(--font-family-heading);
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.35;
+  text-align: left;
   color: var(--color-heading);
+  font-size: var(--text-h1-size);
+  line-height: 1.12;
+  word-spacing: 0.08em;
+  max-width: 100%;
+  margin: var(--space-2) 0;
+
 }
 
 .page-contact-office {
@@ -196,4 +198,27 @@
 
 .page-contact-phone:hover {
   transform: translateY(-2px);
+}
+
+/* Contact hero heading & lead — match Doctor page HeroSection */
+.page-hero__title.hero-contact__title {
+  text-align: left;
+  color: var(--color-heading);
+  font-size: var(--text-h1-size);
+  line-height: 1.12;
+  word-spacing: 0.08em;
+  max-width: 100%;
+  margin: var(--space-2) 0;
+}
+
+.page-hero__title.hero-contact__title > span {
+  display: block;
+}
+
+.page-hero__lead.hero-contact__lead {
+  text-align: left;
+  text-wrap: balance;
+  color: var(--color-muted);
+  max-width: 42rem;
+  margin: var(--space-5) 0;
 }

@@ -21,7 +21,7 @@ const pillars = [
   {
     icon: Stethoscope,
     title: "A medical visit first",
-    body: "We connect Irvine patients with California-licensed physicians for private evaluations. Eligibility is decided only after that visit—never in advance.",
+    body: "We connect Irvine patients with California-licensed physicians for private evaluations. Eligibility is decided only after that visit - never in advance.",
   },
   {
     icon: Scale,

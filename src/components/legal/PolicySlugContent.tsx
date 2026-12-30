@@ -17,30 +17,32 @@ export async function PolicySlugContent({
   return (
     <article className="policy-article">
       <Container>
-        <header className="policy-article__header">
-          <p className="policy-article__eyebrow">{page.eyebrow}</p>
-          <h1 className="policy-article__title">{page.title}</h1>
-          <p className="policy-article__summary">{page.summary}</p>
-          <p className="policy-article__updated">Last updated: {page.updated}</p>
-        </header>
+        <div className="policy-article__inner">
+          <header className="policy-article__header">
+            <p className="policy-article__eyebrow">{page.eyebrow}</p>
+            <h1 className="policy-article__title">{page.title}</h1>
+            <p className="policy-article__summary">{page.summary}</p>
+            <p className="policy-article__updated">Last updated: {page.updated}</p>
+          </header>
 
-        <div className="policy-article__content">
-          {page.sections.map((section) => (
-            <section key={section.heading} className="policy-article__section">
-              <h2 className="policy-article__section-title">{section.heading}</h2>
-              <div className="policy-article__paragraphs">
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </section>
-          ))}
+          <div className="policy-article__content">
+            {page.sections.map((section) => (
+              <section key={section.heading} className="policy-article__section">
+                <h2 className="policy-article__section-title">{section.heading}</h2>
+                <div className="policy-article__paragraphs">
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+
+          <Link href={POLICY_HUB} className="policy-article__back">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            All policies
+          </Link>
         </div>
-
-        <Link href={POLICY_HUB} className="policy-article__back">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          All policies
-        </Link>
       </Container>
     </article>
   );

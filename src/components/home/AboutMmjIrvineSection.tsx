@@ -16,13 +16,13 @@ export function AboutMmjIrvineSection() {
               About Medical Marijuana Cards in Irvine
             </h2>
             <p className="hero-lead mt-4 max-w-xl">
-              A physician&apos;s recommendation may support lawful medical cannabis use in
+              A physician's recommendation may support lawful medical cannabis use in
               California after an individualized evaluation. Irvine patients can complete intake
               online, meet with a licensed clinician by telehealth, and understand next steps
               before visiting a dispensary.
             </p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-[0.9375rem]">
-              This service focuses on medical evaluations—not retail sales. Eligibility, timing, and
+              This service focuses on medical evaluations -not retail sales. Eligibility, timing, and
               documentation depend on your health history and current California rules. A
               recommendation is not the same as a county-issued medical marijuana identification
               card (MMIC).

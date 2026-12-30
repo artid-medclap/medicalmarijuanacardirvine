@@ -41,16 +41,20 @@ const channels = [
 export function ContactPageContent() {
   return (
     <div className="contact-page">
-      <section className="page-hero">
+      <section className="page-hero hero-contact">
         <div className="page-hero__wash" aria-hidden="true" />
         <Container className="page-hero__inner page-hero__grid">
           <div>
-            <p className="page-eyebrow">Here for you in Irvine</p>
-            <h1 className="page-hero__title">
-              Let&apos;s make your next step{" "}
-              <span className="page-hero__title-accent">feel simple.</span>
+            {/* <p className="page-eyebrow">Here for you in Irvine</p> */}
+            <h1 className="page-hero__title hero-contact__title">
+              <span className="page-hero__title-accent">
+                Let's make your next step
+              </span>
+              <span className="page-hero__title-accent" style={{ display: "block" }}>
+                feel simple.
+              </span>
             </h1>
-            <p className="page-hero__lead hero-lead max-w-xl">
+            <p className="page-hero__lead hero-lead hero-contact__lead">
               Questions about an evaluation, pricing, or your application? Connect directly with our
               Irvine support team by phone or email. We are happy to help.
             </p>
@@ -93,8 +97,8 @@ export function ContactPageContent() {
             <p className="page-section-eyebrow mt-4">Get in touch</p>
             <h2 className="page-h2 mt-3">A real person is ready to help.</h2>
             <p className="hero-lead mt-3 max-w-2xl">
-              Choose the option that works best for you. Whether you&apos;re just getting started or
-              need a hand along the way, we&apos;ll point you in the right direction.
+              Choose the option that works best for you. Whether you're just getting started or
+              need a hand along the way, we'll point you in the right direction.
             </p>
           </header>
 

@@ -57,7 +57,7 @@ export const doctors: Doctor[] = [
     visitNote:
       "Approval is never automatic. Dr. Rieser issues a recommendation only when he believes it is clinically justified.",
     quote:
-      "The visit should feel like a real clinical review—not a formality. If the facts do not support a recommendation, I will say so clearly.",
+      "The visit should feel like a real clinical review - not a formality. If the facts do not support a recommendation, I will say so clearly.",
     education: [
       {
         school: "University of Louisville School of Medicine",
@@ -116,7 +116,7 @@ export const doctors: Doctor[] = [
     visitNote:
       "A qualifying condition does not guarantee a recommendation. Dr. Miller makes an independent medical determination for each patient.",
     quote:
-      "I want patients to leave the visit knowing what I reviewed, why I made the decision, and what to do next—whether that is a recommendation or another path of care.",
+      "I want patients to leave the visit knowing what I reviewed, why I made the decision, and what to do next - whether that is a recommendation or another path of care.",
     education: [
       {
         school: "Columbia University Vagelos College of Physicians and Surgeons",

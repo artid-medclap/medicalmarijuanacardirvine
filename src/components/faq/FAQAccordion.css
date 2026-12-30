@@ -101,3 +101,48 @@
   line-height: 1.65;
   color: var(--color-text-secondary);
 }
+
+.faq-page-support {
+  background: var(--color-pricing-hero);
+  color: var(--color-surface);
+}
+
+.faq-page-support h3 {
+  color: var(--color-surface);
+}
+
+.faq-page-support p {
+  color: color-mix(in srgb, var(--color-surface) 84%, transparent);
+}
+
+.faq-page-support__eyebrow {
+  color: color-mix(in srgb, var(--color-surface) 78%, transparent);
+}
+
+.faq-page-support__rings {
+  pointer-events: none;
+  position: absolute;
+  right: -2.5rem;
+  bottom: -2.5rem;
+  z-index: -1;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-surface) 22%, transparent);
+}
+
+.faq-page-support__rings::before,
+.faq-page-support__rings::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-surface) 18%, transparent);
+}
+
+.faq-page-support__rings::before {
+  inset: 1rem;
+}
+
+.faq-page-support__rings::after {
+  inset: 2rem;
+}

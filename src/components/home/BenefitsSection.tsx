@@ -32,7 +32,7 @@ export function BenefitsSection() {
           </p>
         </header>
 
-        <div className="benefits-board mt-8 lg:mt-10">
+        <div className="benefits-board mt-4 lg:mt-6">
           {BENEFIT_ROWS.map((row, rowIndex) => (
             <ul key={rowIndex} className="benefits-board__row">
               {row.map((card) => {

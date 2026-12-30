@@ -39,7 +39,7 @@ export function ConditionsSection() {
             </ul>
 
             <p className="conditions-footnote mt-4 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-              Don&apos;t see your condition? We evaluate each case individually.
+              Don't see your condition? We evaluate each case individually.
             </p>
 
             <Link href="#apply" className="conditions-cta__button mt-6">

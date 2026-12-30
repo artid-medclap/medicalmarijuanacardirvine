@@ -30,7 +30,7 @@ export const authors: Author[] = [
       "Camille Cabas is a licensed pharmacist and healthcare writer who turns complex pharmacy and cannabis topics into clear, evidence-based guides for Irvine patients.",
     bio: "Camille earned her Doctor of Pharmacy from Midwestern University in 2024. Her background includes community pharmacy, medication counseling, patient education, and training in scientific writing and pharmacovigilance. She writes so readers can understand eligibility, safety, and next steps without medical jargon.",
     quote:
-      "My goal is healthcare content that is clear, accurate, and easy to understand—so readers can make informed decisions about their health.",
+      "My goal is healthcare content that is clear, accurate, and easy to understand - so readers can make informed decisions about their health.",
     education: [
       {
         school: "Midwestern University",
@@ -67,9 +67,9 @@ export const authors: Author[] = [
     npiUrl: "https://npiregistry.cms.hhs.gov/provider-view/1538565957",
     summary:
       "Carrie Gessler is a board-certified adult nurse practitioner and medical writer with more than 17 years of clinical experience. She explains evaluations, eligibility, and California patient rules in plain language.",
-    bio: "Carrie holds a Master of Science in Nursing from South University and is a board-certified adult nurse practitioner (ANP-BC / NP-C). Her clinical work has included cardiology, acute care, and treatment planning. She writes to help patients understand what an evaluation covers—and what content on this site cannot replace.",
+    bio: "Carrie holds a Master of Science in Nursing from South University and is a board-certified adult nurse practitioner (ANP-BC / NP-C). Her clinical work has included cardiology, acute care, and treatment planning. She writes to help patients understand what an evaluation covers - and what content on this site cannot replace.",
     quote:
-      "As a nurse practitioner and writer, I want healthcare information to feel accurate and accessible—so patients can ask better questions of their own clinicians.",
+      "As a nurse practitioner and writer, I want healthcare information to feel accurate and accessible - so patients can ask better questions of their own clinicians.",
     education: [
       {
         school: "South University",

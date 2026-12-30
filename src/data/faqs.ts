@@ -8,7 +8,7 @@ export const faqs: FaqItem[] = [
     question:
       "Is Medical Marijuana Card Irvine a Trusted Platform for Medical Marijuana Evaluations in Irvine?",
     answer:
-      "Medical Marijuana Card Irvine connects Irvine patients with California-licensed clinicians for private telehealth evaluations. We focus on transparent pricing, published policies, and patient support during the intake and consultation process—not retail cannabis sales.",
+      "Medical Marijuana Card Irvine connects Irvine patients with California-licensed clinicians for private telehealth evaluations. We focus on transparent pricing, published policies, and patient support during the intake and consultation process - not retail cannabis sales.",
   },
   {
     question: "Are your doctors licensed to recommend medical marijuana in California?",
@@ -38,7 +38,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Will your team assist me with submitting the California medical marijuana application?",
     answer:
-      "We help patients understand documentation after a qualifying evaluation. A county-issued Medical Marijuana Identification Card (MMIC) is optional and must be applied for separately through your county program—we do not submit county applications on your behalf.",
+      "We help patients understand documentation after a qualifying evaluation. A county-issued Medical Marijuana Identification Card (MMIC) is optional and must be applied for separately through your county program - we do not submit county applications on your behalf.",
   },
   {
     question: "When should I submit my state application after receiving my doctor's recommendation?",
@@ -48,6 +48,6 @@ export const faqs: FaqItem[] = [
   {
     question: "How long does it take to get my California medical marijuana card?",
     answer:
-      "A digital recommendation may be available soon after a qualifying telehealth visit, depending on your package. A county-issued MMIC is processed on the county's timeline—often weeks, not same-day—and is separate from the physician recommendation. Mailed plastic patient IDs from evaluation packages follow the processing windows listed at checkout.",
+      "A digital recommendation may be available soon after a qualifying telehealth visit, depending on your package. A county-issued MMIC is processed on the county's timeline - often weeks, not same-day - and is separate from the physician recommendation. Mailed plastic patient IDs from evaluation packages follow the processing windows listed at checkout.",
   },
 ];
