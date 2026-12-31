@@ -111,7 +111,7 @@ export function Footer() {
 
         <div className="site-footer__bar">
           <p className="site-footer__copyright">
-            All Rights Reserved {copyrightDomain} ©2026
+            All Rights Reserved {copyrightDomain} ©2027
           </p>
           <p className="site-footer__disclaimer">
             This website does not sell medicine nor controlled substances. It is a network of doctors
