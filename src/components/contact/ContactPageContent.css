@@ -200,25 +200,25 @@
   transform: translateY(-2px);
 }
 
-/* Contact hero heading & lead — match Doctor page HeroSection */
-.page-hero__title.hero-contact__title {
+/* Keep the doctor-page hero treatment while tightening the contact copy spacing. */
+.contact-page .page-hero__title.hero-contact__title {
   text-align: left;
   color: var(--color-heading);
   font-size: var(--text-h1-size);
   line-height: 1.12;
   word-spacing: 0.08em;
   max-width: 100%;
-  margin: var(--space-2) 0;
+  margin: var(--space-2) 0 0;
 }
 
-.page-hero__title.hero-contact__title > span {
+.contact-page .page-hero__title.hero-contact__title > span {
   display: block;
 }
 
-.page-hero__lead.hero-contact__lead {
+.contact-page .page-hero__lead.hero-contact__lead {
   text-align: left;
   text-wrap: balance;
   color: var(--color-muted);
   max-width: 42rem;
-  margin: var(--space-5) 0;
+  margin: var(--space-3) 0 0;
 }

@@ -6,6 +6,7 @@ import {
   BookOpen,
   Building2,
   HeartHandshake,
+  MessageCircle,
   Scale,
   Shield,
   Stethoscope,
@@ -65,7 +66,7 @@ export function AboutPageContent() {
         <div className="page-hero__wash" aria-hidden="true" />
         <Container className="page-hero__inner page-hero__grid">
           <div>
-            <p className="page-eyebrow">About us</p>
+            {/* <p className="page-eyebrow">About us</p> */}
             <h1 className="page-hero__title">
               Irvine patients. Licensed clinicians.{" "}
               <span className="page-hero__title-accent">A clear evaluation.</span>
@@ -75,6 +76,12 @@ export function AboutPageContent() {
               with licensed healthcare professionals for medical cannabis evaluations. We are not
               a dispensary, pharmacy, or a guaranteed-approval mill.
             </p>
+            <div className="mt-5 flex">
+              <Button href="/contact">
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Contact us
+              </Button>
+            </div>
           </div>
           <div className="page-media">
             <div className="page-media__glow" aria-hidden="true" />
@@ -94,17 +101,17 @@ export function AboutPageContent() {
 
       <section className="page-section">
         <Container>
-          <header className="max-w-2xl">
-            <span className="conditions-accent-bar" aria-hidden="true" />
-            <p className="page-section-eyebrow mt-4">Who we are</p>
-            <h2 className="page-h2 mt-3">A network, not a storefront</h2>
-            <p className="page-prose mt-4">
+          <header className="max-w-2xl !mx-auto !text-center">
+            {/* <span className="conditions-accent-bar" aria-hidden="true" /> */}
+            {/* <p className="page-section-eyebrow mt-4">Who we are</p> */}
+            <h2 className="page-h2 !mt-3">A network, not a storefront</h2>
+            <p className="page-prose">
               We operate as a network of doctors and nurse practitioners. After a qualifying
               evaluation, patients may use a physician recommendation at licensed California
               retailers according to state law. Federal law still classifies cannabis as illegal.
             </p>
           </header>
-          <ul className="about-equal-grid about-equal-grid--three" role="list">
+          <ul className="about-equal-grid about-equal-grid--three !mt-6" role="list">
             {pillars.map(({ icon: Icon, title, body }) => (
               <li key={title}>
                 <article className="about-equal-card">
@@ -122,11 +129,11 @@ export function AboutPageContent() {
 
       <section className="page-section">
         <Container>
-          <header className="max-w-2xl">
-            <span className="conditions-accent-bar" aria-hidden="true" />
-            <p className="page-section-eyebrow mt-4">How we work</p>
-            <h2 className="page-h2 mt-3">What we stand for</h2>
-            <p className="hero-lead mt-3 max-w-2xl">
+          <header className="max-w-2xl !mx-auto !text-center">
+            {/* <span className="conditions-accent-bar" aria-hidden="true" /> */}
+            {/* <p className="page-section-eyebrow mt-4">How we work</p> */}
+            <h2 className="page-h2 !mt-3">What we stand for</h2>
+            <p className="hero-lead max-w-2xl">
               The same principles show up on our doctor pages, author bios, pricing, and refund
               policy.
             </p>
@@ -149,17 +156,17 @@ export function AboutPageContent() {
 
       <section className="page-section">
         <Container>
-          <header className="max-w-4xl">
-            <span className="conditions-accent-bar" aria-hidden="true" />
-            <p className="page-section-eyebrow !mt-4">People behind the work</p>
-            <h2 className="page-h2 mt-2">Clinicians and authors</h2>
-            <p className="hero-lead mt-3 max-w-2xl">
+          <header className="max-w-4xl !mx-auto !text-center">
+            {/* <span className="conditions-accent-bar" aria-hidden="true" /> */}
+            {/* <p className="page-section-eyebrow !mt-4">People behind the work</p> */}
+            <h2 className="page-h2 !mt-3">Clinicians and authors</h2>
+            <p className="hero-lead">
               Licensed physicians evaluate eligibility. Pharmacists and nurse practitioners write the
               guides you read before a visit.
             </p>
           </header>
 
-          <div className="about-team mt-10">
+          <div className="about-team !mt-6 !lg:mt-8">
             <div className="about-team__group">
               <div className="about-team__group-head">
                 <h3 className="about-team__group-title">Licensed clinicians</h3>
@@ -238,25 +245,27 @@ export function AboutPageContent() {
       </section>
 
       <section className="page-section">
-        <Container>
-          <div className="page-inline-cta">
+        <Container className="!max-w-[1320px]">
+          <div className="page-inline-cta about-page-inline-cta">
             <span className="page-trust__icon">
-              <Building2 className="h-5 w-5" aria-hidden="true" />
+              <Building2 className="h-7 w-7" aria-hidden="true" />
             </span>
             <h2 className="page-h2 mt-4">Based in Irvine</h2>
             <p className="page-prose max-w-xl">
               Support is available {SITE.hours}. Evaluations are typically completed online with a
               California-licensed professional. {formatAddress()}
             </p>
-            <p className="page-prose mt-3 max-w-xl text-[length:var(--text-body-sm-size)]">
-              Content on this website is educational and is not a substitute for professional
-              medical advice. Cannabis remains illegal under federal law. Eligibility is never
-              guaranteed.
-            </p>
-            <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-              <Button href="/contact">Contact us</Button>
-              <Button href="/#apply" variant="secondary">
+            <div className="about-page-inline-cta__actions flex flex-col gap-3 sm:flex-row">
+              <Button
+                href="/#apply"
+                className="bg-white !text-primary hover:!bg-primary hover:!text-white"
+              >
                 Start an evaluation
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Button>
+              <Button href="/contact" variant="secondary">
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Contact us
               </Button>
             </div>
           </div>
