@@ -62,7 +62,7 @@ export const authors: Author[] = [
     role: "Board-certified nurse practitioner and medical writer",
     image: "/images/profile-image-of-carrie-gessler.webp",
     imageAlt: "Carrie Gessler, MSN, NP-C, medical author",
-    experience: "17+ years in clinical practice",
+    experience: "Experienced in clinical practice",
     npi: "1538565957",
     npiUrl: "https://npiregistry.cms.hhs.gov/provider-view/1538565957",
     summary:
