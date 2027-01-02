@@ -22,7 +22,7 @@ export function AboutMmjIrvineSection() {
               online, meet with a licensed clinician by telehealth, and understand next steps
               before visiting a dispensary.
             </p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-[0.9375rem]">
+                <p className="hero-lead mt-4 max-w-xl">
               This service focuses on medical evaluations -not retail sales. Eligibility, timing, and
               documentation depend on your health history and current California rules. A
               recommendation is not the same as a county-issued medical marijuana identification
