@@ -40,9 +40,22 @@ const steps: {
 ];
 
 function formatTodayMiniDate(date: Date) {
+  const day = date.getDate();
+  const suffix =
+    day % 100 >= 11 && day % 100 <= 13
+      ? "th"
+      : day % 10 === 1
+        ? "st"
+        : day % 10 === 2
+          ? "nd"
+          : day % 10 === 3
+            ? "rd"
+            : "th";
+
   return {
     month: date.toLocaleString("en-US", { month: "short" }).toUpperCase(),
-    day: date.getDate(),
+    day,
+    suffix,
   };
 }
 
@@ -199,7 +212,10 @@ export function ProcessSection() {
                       {index === 0 && todayMiniDate ? (
                         <span className="process-mini-date" aria-hidden="true">
                           <span>{todayMiniDate.month}</span>
-                          <strong>{todayMiniDate.day}</strong>
+                          <strong className="mt-3">
+                            {todayMiniDate.day}
+                            <sup>{todayMiniDate.suffix}</sup>
+                          </strong>
                         </span>
                       ) : null}
                       {index === 1 ? (

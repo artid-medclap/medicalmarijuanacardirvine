@@ -328,6 +328,13 @@
   font-weight: 800;
 }
 
+.process-mini-date strong sup {
+  margin-left: 0.025em;
+  font-size: 0.6em;
+  line-height: 0;
+  vertical-align: super;
+}
+
 .process-float-card__tile.is-active .process-mini-date strong {
   animation: process-date-flip 2.8s var(--ease-out-expo) infinite;
 }

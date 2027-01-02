@@ -100,6 +100,13 @@
   max-width: 28rem;
 }
 
+@media (min-width: 640px) {
+  .conditions-footnote {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
 .conditions-media-frame {
   position: relative;
   width: 100%;
