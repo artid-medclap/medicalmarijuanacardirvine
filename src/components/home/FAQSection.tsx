@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Mail, MessageCircleQuestionMark } from "lucide-react";
 import { faqs, type FaqItem } from "@/data/faqs";
 import { Container } from "@/components/layout/Container";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
@@ -17,13 +17,13 @@ export function FAQSection({
       <Container>
         <div className="faq-layout">
           <aside className="faq-sidebar min-w-0">
-            <p className="faq-eyebrow">◆ FAQ ◆</p>
+            {/* <p className="faq-eyebrow">◆ FAQ ◆</p> */}
             <h2 className="faq-title text-[var(--color-heading)]">Frequently Asked Questions</h2>
 
             <div className="faq-contact-card">
               <div className="faq-contact-card__rings" aria-hidden="true" />
               <span className="faq-contact-card__icon" aria-hidden="true">
-                <Mail className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.75} />
+                <MessageCircleQuestionMark className="h-6 w-6" strokeWidth={1.75} />
               </span>
               <p className="faq-contact-card__text">Still have questions?</p>
               <Link href="/contact" className="faq-contact-card__button">

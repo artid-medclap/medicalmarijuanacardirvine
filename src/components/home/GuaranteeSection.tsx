@@ -12,7 +12,7 @@ export function GuaranteeSection() {
             <ShieldCheck className="h-8 w-8" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="text-2xl font-semibold text-text sm:text-3xl">
+            <h2 className="font-semibold text-text">
               Your Satisfaction and Confidence Matter
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-text-muted sm:text-base">

@@ -32,7 +32,7 @@ export function WhyChooseUs() {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">
             Why patients choose this service
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-text sm:text-4xl">
+          <h2 className="mt-3 font-semibold tracking-tight text-text">
             Why Choose <span className="text-primary">Medical Marijuana Card Irvine?</span>
           </h2>
           <p className="mt-4 text-base leading-7 text-text-muted">

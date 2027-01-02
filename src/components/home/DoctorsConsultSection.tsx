@@ -12,16 +12,16 @@ const highlights: { title: string; icon: LucideIcon }[] = [
   { title: "Personalized Treatment Plans", icon: FileText },
 ];
 
-export function DoctorsConsultSection() {
+export function  DoctorsConsultSection() {
   return (
-    <section id="doctors" className="doctors-consult-section py-12 sm:py-16 lg:py-20">
+    <section id="doctors" className="doctors-consult-section !py-12 !sm:py-16 !lg:py-20">
       <Container>
         <div className="doctors-consult-panel">
           <div className="doctors-consult-panel__rings" aria-hidden="true" />
 
           <div className="doctors-consult-panel__grid">
             <div className="doctors-consult-panel__copy min-w-0">
-              <span className="conditions-accent-bar" aria-hidden="true" />
+              {/* <span className="conditions-accent-bar" aria-hidden="true" /> */}
               <h2 className="mt-4 text-balance text-[var(--color-heading)]">
                 Consult with Licensed Medical Marijuana Doctors in Irvine
               </h2>

@@ -14,7 +14,7 @@ export function DoctorsSection() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">
               Licensed clinicians
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-text sm:text-4xl">
+            <h2 className="mt-3 font-semibold tracking-tight text-text">
               Consult with Licensed{" "}
               <span className="text-primary">Medical Professionals in Irvine</span>
             </h2>

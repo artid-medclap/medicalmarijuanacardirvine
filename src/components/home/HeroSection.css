@@ -10,7 +10,7 @@
   font-size: var(--text-h1-size);
   line-height: 1.12;
   word-spacing: 0.08em;
-  color: var(--color-heading);
+  color: var(--color-primary-dark);
   text-wrap: balance;
 }
 

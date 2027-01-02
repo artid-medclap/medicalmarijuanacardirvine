@@ -12,7 +12,7 @@ export function ConditionsSection() {
       <Container>
         <div className="conditions-layout">
           <div className="conditions-layout__content min-w-0">
-            <span className="conditions-accent-bar" aria-hidden="true" />
+            {/* <span className="conditions-accent-bar" aria-hidden="true" /> */}
 
             <h2 className="mt-4 text-balance text-[var(--color-heading)]">
               Irvine Qualifying Medical Conditions
@@ -29,7 +29,7 @@ export function ConditionsSection() {
                   <li key={name}>
                     <span className="conditions-matrix__cell">
                       <span className="conditions-matrix__icon" aria-hidden="true">
-                        <Icon className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.75} />
+                        <Icon className="h-5 w-5" strokeWidth={1.75} />
                       </span>
                       {name}
                     </span>

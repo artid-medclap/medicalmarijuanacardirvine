@@ -76,10 +76,10 @@ export function ProcessSection() {
     <section id="process" className="process-section py-12 sm:py-16 lg:py-20">
       <Container className="base-container max-w-6xl rounded-xl border-t border-[var(--color-border)] bg-white p-7 shadow-lg">
         <header className="mx-auto max-w-3xl text-center">
-          <span
+          {/* <span
             className="mx-auto mb-4 block h-0.5 w-10 rounded-full bg-[var(--color-heading)]"
             aria-hidden="true"
-          />
+          /> */}
           <h2 className="text-balance text-[var(--color-heading)]">
             Get Approved in 3 Simple Steps
           </h2>
@@ -89,7 +89,7 @@ export function ProcessSection() {
           </p>
         </header>
 
-        <div className="process-layout mt-10 grid gap-10 lg:mt-14 lg:grid-cols-2 lg:items-start lg:gap-14 xl:gap-16">
+        <div className="process-layout mt-10 grid gap-6 lg:mt-14 lg:grid-cols-2 lg:items-start lg:gap-14 xl:gap-16">
           <div
             className="process-visual mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none"
             onMouseLeave={() => setHoveredStep(null)}

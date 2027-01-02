@@ -35,7 +35,7 @@ export function WhyChooseUsSection() {
     <section id="why-us" className="why-choose-section py-12 sm:py-16 lg:py-20">
       <Container>
         <header className="why-choose-section__header mx-auto max-w-3xl text-center">
-          <span className="conditions-accent-bar mx-auto" aria-hidden="true" />
+          {/* <span className="conditions-accent-bar mx-auto" aria-hidden="true" /> */}
           <h2 className="mt-4 text-balance text-[var(--color-heading)]">
             Why Choose Us for Your Irvine Medical Cannabis Card?
           </h2>

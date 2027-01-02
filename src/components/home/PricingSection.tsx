@@ -20,7 +20,7 @@ export function PricingSection() {
           <div className="pricing-panel__pattern" aria-hidden="true" />
 
           <header className="pricing-hero__header">
-            <span className="pricing-hero__accent" aria-hidden="true" />
+            {/* <span className="pricing-hero__accent" aria-hidden="true" /> */}
             <h2 className="pricing-hero__title">Transparent, All-Inclusive Pricing</h2>
             <p className="pricing-hero__lead">
               Affordable, expert care with no hidden fees - and a full refund if you're not

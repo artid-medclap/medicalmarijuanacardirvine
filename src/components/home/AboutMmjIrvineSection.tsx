@@ -11,7 +11,8 @@ export function AboutMmjIrvineSection() {
       <Container>
         <div className="about-irvine-layout">
           <div className="about-irvine-layout__copy min-w-0">
-            <span className="conditions-accent-bar" aria-hidden="true" />
+            {/* <span className="conditions-accent-bar" aria-hidden="true" />
+             */}
             <h2 className="mt-4 text-balance text-[var(--color-heading)]">
               About Medical Marijuana Cards in Irvine
             </h2>

@@ -29,6 +29,13 @@ export function Footer() {
                 <span className="footer-brand__accent">Irvine</span>
               </span>
             </Link>
+            <Image
+              src="/images/footer-brand-lockup.png"
+              alt=""
+              width={490}
+              height={266}
+              className="site-footer__brand-image"
+            />
           </div>
 
           <div className="site-footer__column min-w-0">
@@ -109,13 +116,11 @@ export function Footer() {
 
         </div>
 
-        <div className="site-footer__bar">
-          <p className="site-footer__copyright">
-            All Rights Reserved {copyrightDomain} ©2027
-          </p>
-          <p className="site-footer__disclaimer">
-            This website does not sell medicine nor controlled substances. It is a network of doctors
+        <div className="site-footer__bar !mt-4">
+          <p className="site-footer__copyright ">
+             This website does not sell medicine nor controlled substances. It is a network of doctors
             and nurse practitioners, not a pharmacy / dispensary.
+           <span className="!mt-3">All Rights Reserved {copyrightDomain} ©2027.</span> 
           </p>
         </div>
       </Container>

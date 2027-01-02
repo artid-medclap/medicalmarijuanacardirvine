@@ -16,28 +16,42 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 3rem;
-  padding-inline: 1.5rem;
+  min-height: 3.25rem;
+  padding-inline: 1.75rem;
   border-radius: 9999px;
-  border: 1.5px solid var(--color-heading);
-  background: transparent;
+  border: 1px solid transparent;
+  background: var(--color-primary);
   font-family: var(--font-family-body);
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--color-heading);
+  color: var(--color-surface);
   text-decoration: none;
+  box-shadow: var(--shadow-button);
   transition:
     background-color var(--duration-base) var(--ease-out-soft),
-    color var(--duration-base) var(--ease-out-soft);
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-expo);
 }
 
 .about-irvine-ghost-cta:hover {
-  background: color-mix(in srgb, var(--color-sage) 35%, var(--color-surface));
+  background: var(--color-primary-dark);
+  box-shadow: 0 12px 26px rgba(31, 73, 56, 0.24);
+  transform: translateY(-2px);
 }
 
 .about-irvine-ghost-cta:focus-visible {
-  outline: 2px solid var(--color-heading);
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-irvine-ghost-cta {
+    transition: none;
+  }
+
+  .about-irvine-ghost-cta:hover {
+    transform: none;
+  }
 }
 
 .about-irvine-map-figure {

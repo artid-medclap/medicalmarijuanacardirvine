@@ -5,7 +5,7 @@ export function CTASection() {
   return (
     <section className="bg-cta-deep py-16 sm:py-20">
       <Container className="text-center">
-        <h2 className="text-balance text-3xl font-semibold text-white sm:text-4xl">
+        <h2 className="text-balance font-semibold text-white">
           Ready to Begin Your Medical Marijuana Evaluation?
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/85">

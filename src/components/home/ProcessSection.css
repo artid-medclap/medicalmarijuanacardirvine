@@ -621,13 +621,13 @@
   }
 
   .process-steps-list--aligned > li {
-    flex: 1;
+    flex: 0 0 auto;
     display: flex;
     min-height: 0;
   }
 
   .process-steps-list--aligned > li + li {
-    margin-top: var(--space-4);
+    margin-top: var(--space-3);
   }
 
   .process-steps-list--aligned .process-step-card {

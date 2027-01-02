@@ -142,7 +142,7 @@ a {
   min-height: 3rem;
   padding-inline: 1.625rem;
   border-radius: 9999px;
-  background: var(--color-heading);
+  background: var(--color-primary);
   font-family: var(--font-family-body);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -157,7 +157,7 @@ a {
 }
 
 .conditions-cta__button:focus-visible {
-  outline: 2px solid var(--color-heading);
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 

@@ -121,6 +121,10 @@
   color: inherit;
 }
 
+.benefit-tile:not(.is-open) .benefit-tile__trigger {
+  text-align: center;
+}
+
 .benefit-tile__label {
   flex: 1;
   min-width: 0;

@@ -7,13 +7,7 @@
   overflow: hidden;
   border-radius: 1.5rem;
   border: 1px solid color-mix(in srgb, var(--color-sage) 55%, var(--color-border));
-  background:
-    radial-gradient(
-      ellipse 90% 80% at 0% 0%,
-      color-mix(in srgb, var(--color-sage) 45%, var(--color-surface)),
-      transparent 58%
-    ),
-  color-mix(in srgb, var(--color-surface-soft) 80%, var(--color-surface));
+  background: var(--color-bg);
   box-shadow: 0 16px 48px rgba(31, 73, 56, 0.06);
 }
 

@@ -6,7 +6,7 @@
 
 @media (min-width: 1024px) {
   .faq-layout {
-    grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
     gap: var(--space-10);
   }
 
@@ -42,6 +42,16 @@
   border-radius: 1.25rem;
   background: var(--color-pricing-hero);
   color: var(--color-surface);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-soft);
+}
+
+.faq-contact-card:hover,
+.faq-contact-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18);
 }
 
 .faq-contact-card__rings {
@@ -82,6 +92,17 @@
   border-radius: 10px;
   background: var(--color-why-icon-bg);
   color: var(--color-heading);
+  transition:
+    background-color var(--duration-base) var(--ease-out-soft),
+    color var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+.faq-contact-card:hover .faq-contact-card__icon,
+.faq-contact-card:focus-within .faq-contact-card__icon {
+  background: var(--color-accent);
+  color: #ffffff;
+  transform: scale(1.06);
 }
 
 .faq-contact-card__text {
@@ -128,4 +149,18 @@
 .doctor-profile-page > .faq-section {
   background-color: #f7f6f1;
   background-image: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-contact-card,
+  .faq-contact-card__icon {
+    transition: none;
+  }
+
+  .faq-contact-card:hover,
+  .faq-contact-card:focus-within,
+  .faq-contact-card:hover .faq-contact-card__icon,
+  .faq-contact-card:focus-within .faq-contact-card__icon {
+    transform: none;
+  }
 }

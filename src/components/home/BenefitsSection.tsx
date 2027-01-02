@@ -21,8 +21,8 @@ export function BenefitsSection() {
   return (
     <section id="benefits" className="benefits-section py-12 sm:py-16 lg:py-20">
       <Container>
-        <header className="max-w-3xl">
-          <span className="mb-4 block h-1 w-10 rounded-full bg-[var(--color-accent)]" aria-hidden="true" />
+        <header className="max-w-3xl !mx-auto !text-center">
+          {/* <span className="mb-4 block h-1 w-10 rounded-full bg-[var(--color-accent)]" aria-hidden="true" /> */}
           <h2 className="text-balance">
             Benefits of Getting Your Medical Marijuana Card in Irvine, CA
           </h2>
@@ -32,7 +32,7 @@ export function BenefitsSection() {
           </p>
         </header>
 
-        <div className="benefits-board mt-4 lg:mt-6">
+        <div className="benefits-board !mt-6 !lg:mt-6">
           {BENEFIT_ROWS.map((row, rowIndex) => (
             <ul key={rowIndex} className="benefits-board__row">
               {row.map((card) => {
