@@ -54,6 +54,12 @@
   height: 0.9rem;
 }
 
+.doctor-profile__chips .page-chip {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.9rem;
+  white-space: nowrap;
+}
+
 .doctor-profile-section__heading {
   position: relative;
   padding-top: 0.75rem;

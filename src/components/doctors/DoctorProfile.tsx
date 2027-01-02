@@ -89,16 +89,16 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
                 {doctor.specialty}
               </p>
               <p className="page-prose mt-4 max-w-xl">{doctor.summary}</p>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                <li className="page-chip">{doctor.yearsExperience}</li>
-                <li className="page-chip">Licensed in {doctor.licenseState}</li>
+              <ul className="doctor-profile__chips mt-4 flex flex-wrap gap-4">
+                <li className="page-chip !mt-4">{doctor.yearsExperience}</li>
+                <li className="page-chip !mt-4">Licensed in {doctor.licenseState}</li>
                 {doctor.languages.map((language) => (
-                  <li key={language} className="page-chip">
+                  <li key={language} className="page-chip !mt-4">
                     {language}
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-5 sm:flex-row">
                 <Button href="/#apply">Book with {doctor.shortName}</Button>
                 <Button href={doctor.npiUrl} variant="secondary">
                   Verify Physician Profile

@@ -14,6 +14,18 @@
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
+  transition:
+    border-color var(--duration-base) var(--ease-out-soft),
+    background-color var(--duration-base) var(--ease-out-soft),
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    color var(--duration-base) var(--ease-out-soft);
+}
+
+.npi-registry-badge:hover {
+  border-color: var(--color-primary-dark);
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 8px 20px rgba(23, 56, 45, 0.24);
+  color: var(--color-surface);
 }
 
 .npi-registry-badge__mark {

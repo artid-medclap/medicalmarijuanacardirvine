@@ -588,6 +588,13 @@
   color: var(--color-primary);
 }
 
+.doctors-page .page-chip:hover,
+.doctor-profile-page .page-chip:hover {
+  border-color: var(--color-primary-dark);
+  background: var(--color-primary-dark);
+  color: var(--color-surface);
+}
+
 .page-chip--primary {
   border-color: color-mix(in srgb, var(--color-primary) 14%, var(--color-border));
   color: var(--color-primary);
