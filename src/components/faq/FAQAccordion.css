@@ -103,8 +103,9 @@
 }
 
 .faq-page-support {
-  background: var(--color-pricing-hero);
+  background: var(--color-primary-dark);
   color: var(--color-surface);
+  padding: 2rem 1.5rem;
 }
 
 .faq-page-support h3 {
@@ -115,34 +116,160 @@
   color: color-mix(in srgb, var(--color-surface) 84%, transparent);
 }
 
-.faq-page-support__eyebrow {
-  color: color-mix(in srgb, var(--color-surface) 78%, transparent);
-}
-
-.faq-page-support__rings {
-  pointer-events: none;
-  position: absolute;
-  right: -2.5rem;
-  bottom: -2.5rem;
-  z-index: -1;
-  width: 9rem;
-  height: 9rem;
+.faq-page-support__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  padding: 0.55rem 1rem;
   border-radius: 9999px;
-  border: 1px solid color-mix(in srgb, var(--color-surface) 22%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 10%, transparent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-surface);
 }
 
-.faq-page-support__rings::before,
-.faq-page-support__rings::after {
-  content: "";
-  position: absolute;
-  border-radius: 9999px;
-  border: 1px solid color-mix(in srgb, var(--color-surface) 18%, transparent);
+.faq-page-support__status-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #8ce2a3;
 }
 
-.faq-page-support__rings::before {
-  inset: 1rem;
+.faq-page-support__title {
+  margin: 2rem 0 0;
+  font-family: var(--font-family-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-surface);
 }
 
-.faq-page-support__rings::after {
-  inset: 2rem;
+.faq-page-support__body {
+  max-width: 24rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--color-surface) 90%, transparent);
+}
+
+.faq-page-support__actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-top: 5rem;
+}
+
+.faq-page-support__call,
+.faq-page-support__email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60%;
+  min-height: 3.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    background-color var(--duration-base) var(--ease-out-soft),
+    border-color var(--duration-base) var(--ease-out-soft);
+}
+
+.faq-page-support__call {
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.faq-page-support__call:hover {
+  transform: translateY(-2px);
+  background: var(--color-surface-soft);
+}
+
+.faq-page-support__email {
+  border-color: color-mix(in srgb, var(--color-surface) 58%, transparent);
+  background: transparent;
+  color: var(--color-surface);
+}
+
+.faq-page-support__email:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--color-surface) 10%, transparent);
+}
+
+.faq-page-support__call:focus-visible,
+.faq-page-support__email:focus-visible {
+  outline: 2px solid var(--color-surface);
+  outline-offset: 3px;
+}
+
+.faq-page-support__hours {
+  margin: 1.75rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--color-surface) 92%, transparent);
+}
+
+@media (max-width: 1023px) {
+  .faq-page-support__actions {
+    margin-top: 3rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .faq-page-support {
+    padding: 2.5rem 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-page-support__call,
+  .faq-page-support__email {
+    transition: none;
+  }
+
+  .faq-page-support__call:hover,
+  .faq-page-support__email:hover {
+    transform: none;
+  }
+}
+
+.faq-page-inline-cta {
+  width: 100%;
+  max-width: none;
+  padding: var(--space-8) var(--space-6);
+  border-color: color-mix(in srgb, var(--color-surface) 18%, transparent);
+  background: var(--color-primary-dark);
+}
+
+.faq-page-inline-cta .page-h2 {
+  color: var(--color-surface);
+}
+
+.faq-page-inline-cta .page-prose {
+  color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.faq-page-inline-cta__actions {
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.faq-page-inline-cta__actions > a {
+  min-width: min(100%, 13rem);
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .faq-page-inline-cta {
+    padding-inline: var(--space-8);
+  }
 }

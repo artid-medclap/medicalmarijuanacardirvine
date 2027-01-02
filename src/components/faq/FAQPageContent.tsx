@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, ChevronDown, Mail, Phone } from "lucide-react";
+import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
 import { faqs } from "@/data/faqs";
 import { SITE } from "@/data/site";
 import { Container } from "@/components/layout/Container";
@@ -40,15 +40,15 @@ export function FAQPageContent() {
 
       <section className="page-section">
         <Container>
-          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-12">
             <div>
               <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <span className="conditions-accent-bar" aria-hidden="true" />
-                  <p className="page-section-eyebrow mt-4">Frequently asked</p>
-                  <h2 className="page-h2 mt-2">Your questions, answered.</h2>
+                  {/* <span className="conditions-accent-bar" aria-hidden="true" /> */}
+                  {/* <p className="page-section-eyebrow mt-4">Frequently asked</p> */}
+                  <h2 className="page-h2 mt-2">Frequently Asked Questions</h2>
                 </div>
-                <p className="text-sm text-[var(--color-muted)]">{faqs.length} helpful answers</p>
+                {/* <p className="text-sm text-[var(--color-muted)]">{faqs.length} helpful answers</p> */}
               </div>
 
               <div className="faq-accordion">
@@ -75,57 +75,49 @@ export function FAQPageContent() {
               </div>
             </div>
 
-            <aside className="faq-page-support relative isolate overflow-hidden rounded-[22px] p-7 shadow-[var(--shadow-card)] sm:p-8 lg:sticky lg:top-28">
-              <div className="faq-page-support__rings" aria-hidden="true" />
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-why-icon-bg)] text-[var(--color-heading)]">
-                <Phone className="h-5 w-5" aria-hidden="true" />
+            <aside className="faq-page-support relative isolate overflow-hidden rounded-[28px] shadow-[var(--shadow-card)] lg:sticky lg:top-28 lg:mt-[74px]">
+              <span className="faq-page-support__status">
+                <span className="faq-page-support__status-dot" aria-hidden="true" />
+                Open now until 6:00 PM PST
               </span>
-              <p className="faq-page-support__eyebrow mt-6 text-xs font-semibold uppercase tracking-[0.16em]">
-                Need a hand?
-              </p>
-              <h3 className="mt-2 font-[family-name:var(--font-family-heading)] text-2xl font-bold leading-tight text-white">
-                We&apos;re happy to help.
+              <h3 className="faq-page-support__title">
+                Talk to our Irvine team
               </h3>
-              <p className="mt-3 text-sm leading-7">
-                Our Irvine support team can help you understand the process and find your next step.
+              <p className="faq-page-support__body !mt-2">
+                Get help understanding the process and finding your next step.
               </p>
-              <a
-                href={`tel:${SITE.phone}`}
-                className="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-4 font-semibold text-primary shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-white/95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                <span>{SITE.phoneDisplay}</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </a>
-              <p className="mt-3 text-xs leading-5">{SITE.hours}</p>
-              <a
-                href={`mailto:${SITE.email}`}
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                Email our team
-              </a>
-              <div className="mt-7 border-t border-white/20 pt-6">
-                <p className="text-sm leading-6">Ready to get started?</p>
-                <Button href="/#apply" variant="ghost" className="mt-4 w-full border-white/40">
-                  Start your application
-                </Button>
+              <div className="faq-page-support__actions !mt-4">
+                <a href={`tel:${SITE.phone}`} className="faq-page-support__call">
+                  Call {SITE.phoneDisplay}
+                </a>
+                <a href={`mailto:${SITE.email}`} className="faq-page-support__email">
+                  Email us
+                </a>
               </div>
+              <p className="faq-page-support__hours">{SITE.hours}</p>
             </aside>
           </div>
         </Container>
       </section>
 
       <section className="page-section">
-        <Container>
-          <div className="page-inline-cta">
+        <Container className="!max-w-[1320px]">
+          <div className="page-inline-cta faq-page-inline-cta">
             <h2 className="page-h2">Still have questions?</h2>
             <p className="page-prose max-w-xl">
               Start your medical marijuana evaluation online, or reach out to our Irvine support team
               directly.
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button href="/#apply">Start your application</Button>
+            <div className="faq-page-inline-cta__actions flex flex-col gap-3 sm:flex-row">
+              <Button
+                href="/#apply"
+                className="bg-white !text-primary hover:!bg-primary hover:!text-white"
+              >
+                Start your application
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Button>
               <Button href="/contact" variant="secondary">
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Contact us
               </Button>
             </div>
