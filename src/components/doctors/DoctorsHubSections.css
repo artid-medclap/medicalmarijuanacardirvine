@@ -2,6 +2,20 @@
   max-width: 40rem;
 }
 
+.doctors-hub-reasons-grid {
+  grid-auto-rows: 1fr;
+}
+
+.doctors-hub-reasons-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.doctors-hub-reasons-grid .page-feature-card {
+  width: 100%;
+  height: 100%;
+}
+
 .doctors-eval-grid {
   display: grid;
   gap: var(--space-4);

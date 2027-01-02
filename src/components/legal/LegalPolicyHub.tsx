@@ -34,17 +34,16 @@ export function LegalPolicyHub() {
         <Container className="policy-shell__inner">
           {/* <span className="conditions-accent-bar" aria-hidden="true" /> */}
           {/* <p className="policy-kicker">Legal, compliance &amp; editorial</p> */}
-          <h1 className="policy-hero__title">
-            Policies you can
-            <br />
-            <span className="policy-hero__title-accent">understand.</span>
+          <h1 className="policy-hero__title !capitalize">
+            Policies you can{" "}
+            <span className="policy-hero__title-accent">Understand.</span>
           </h1>
-          <p className="policy-hero__lead hero-lead">
+          <p className="policy-hero__lead hero-lead !mt-2">
             Privacy, healthcare, telehealth, payments, accessibility, editorial standards, and
             website terms - written in the same language we use across the rest of this site.
           </p>
 
-          <div className="policy-grid">
+          <div className="policy-grid !mt-6">
             {legalPages.map((page) => {
               const Icon = icons[page.slug] ?? FileText;
               return (

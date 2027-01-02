@@ -13,17 +13,17 @@ const reasons = [
   {
     icon: Scale,
     title: "A real clinical yes or no",
-    body: "The visit is an evaluation, not a sales call. A recommendation is issued only when the physician believes it is medically appropriate under California law.",
+    body: "The visit is an evaluation, not a sales call. Physicians recommend only when medically appropriate under California law for your individual circumstances.",
   },
   {
     icon: HeartPulse,
     title: "Private telehealth from home",
-    body: "Meet on a HIPAA-aware video visit. You discuss history and symptoms without traveling to an office for the initial screening.",
+    body: "Meet on a HIPAA-aware video visit. Discuss your history and symptoms from home without traveling to an office for the initial screening.",
   },
   {
     icon: FileSearch,
     title: "Clear next steps either way",
-    body: "If you qualify, you receive the documentation in your package. If you do not, you leave knowing why - and our ineligible-patient refund policy still applies.",
+    body: "If eligible, you receive the documentation in your package. If not, you leave knowing why and our ineligible-patient refund policy still applies.",
   },
 ];
 
@@ -64,7 +64,7 @@ export function DoctorsHubSections() {
               card.
             </p>
           </header>
-          <ul className="!mt-6 grid gap-5 md:grid-cols-2" role="list">
+          <ul className="doctors-hub-reasons-grid !mt-6 grid gap-5 md:grid-cols-2" role="list">
             {reasons.map(({ icon: Icon, title, body }) => (
               <li key={title}>
                 <article className="page-feature-card">
