@@ -1,11 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, BadgeCheck, Lock, Stethoscope, Video } from "lucide-react";
+import { ArrowRight, BadgeCheck, Lock, MessageCircle, Stethoscope, Video } from "lucide-react";
 import { doctors } from "@/data/doctors";
 import { DoctorsHubSections } from "@/components/doctors/DoctorsHubSections";
 import { FAQSection } from "@/components/home/FAQSection";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
+import { NpiRegistryBadge } from "@/components/doctors/NpiRegistryBadge";
 import "./DoctorsHub.css";
 
 const trust = [
@@ -20,7 +20,7 @@ export function DoctorsHub() {
     <div className="doctors-page">
       <section className="page-hero hero-doctor">
         <div className="page-hero__wash" aria-hidden="true" />
-        <Container className="page-hero__inner page-hero__grid">
+        <Container className="page-hero__inner page-hero__grid !max-w-[1320px]">
           <div>
             {/* <p className="page-eyebrow">Licensed clinicians</p> */}
             <h1 className="page-hero__title hero-doctor__title">
@@ -53,7 +53,7 @@ export function DoctorsHub() {
       </section>
 
       <section className="page-section page-section--tight py-12 sm:py-16 lg:py-20">
-        <Container>
+        <Container className="!max-w-[1320px]">
           <ul className="page-trust">
             {trust.map(({ icon: Icon, label }) => (
               <li key={label} className="page-trust__item">
@@ -72,11 +72,11 @@ export function DoctorsHub() {
           <header className="doctors-hub-meet text-center mx-auto">
             {/* <p className="page-section-eyebrow text-center">Our Doctors</p> */}
             <h2 className="page-h2">Our Doctors</h2>
-            <p className="hero-lead mt-3 max-w-xl mx-auto text-center">
-              Two licensed physicians. One evaluation standard.
+            <p className="hero-lead !mt-3 max-w-xl mx-auto text-center">
+              Two California-licensed physicians review medical history, discuss symptoms, and decide
             </p>
           </header>
-          <ul className="doctors-hub-list" role="list">
+          <ul className="doctors-hub-list !mt-6" role="list">
             {doctors.map((doctor, index) => (
               <li key={doctor.slug}>
                 <article
@@ -91,6 +91,9 @@ export function DoctorsHub() {
                       className="object-cover object-top"
                       sizes="(max-width: 900px) 72vw, 280px"
                     />
+                    <span className="doctors-hub-spotlight__npi-badge">
+                      <NpiRegistryBadge doctorName={doctor.name} href={doctor.npiUrl} />
+                    </span>
                   </div>
                   <div className="doctors-hub-spotlight__body">
                     <h3 className="doctors-hub-spotlight__name">
@@ -109,13 +112,14 @@ export function DoctorsHub() {
                       ))}
                     </ul>
                     <div className="doctors-hub-spotlight__actions">
+                       <Button href="/#apply" variant="secondary">
+                        Make an appointment
+                      </Button>
                       <Button href={`/doctors/${doctor.slug}`}>
-                        View profile
+                        View Profile
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Button>
-                      <Button href="/#apply" variant="secondary">
-                        Book
-                      </Button>
+                     
                     </div>
                   </div>
                 </article>
@@ -127,26 +131,35 @@ export function DoctorsHub() {
 
       <DoctorsHubSections />
 
-      <section className="page-body pt-0 py-12 sm:py-16 lg:py-20">
-        <Container>
-          <div className="page-inline-cta text-center">
+      <FAQSection id="doctors-faq" />
+
+      <section className="page-section">
+        <Container className="!max-w-[1320px]">
+          <div className="page-inline-cta doctors-page-inline-cta">
+            <span className="page-trust__icon !h-9 !w-9">
+              <BadgeCheck className="h-7 w-7" aria-hidden="true" />
+            </span>
             <h2 className="page-h2">Ready to meet a licensed clinician?</h2>
-            <p className="page-prose max-w-xl">
+            <p className="page-prose max-w-3xl">
               Start online in a few minutes. A California-licensed professional reviews your case
               and explains whether a recommendation may be appropriate.
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button href="/#apply">Start your application</Button>
-              <Link href="/contact" className="page-text-link">
-                Questions first? Contact us
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+            <div className="doctors-page-inline-cta__actions flex flex-col gap-3 sm:flex-row">
+              <Button
+                href="/#apply"
+                className="page-last-cta__apply bg-white !text-primary"
+              >
+                Start your application
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Button>
+              <Button href="/contact" variant="secondary" className="page-last-cta__secondary">
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Contact us
+              </Button>
             </div>
           </div>
         </Container>
       </section>
-
-      <FAQSection id="doctors-faq" />
     </div>
   );
 }

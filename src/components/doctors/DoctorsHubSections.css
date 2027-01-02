@@ -49,6 +49,11 @@
 }
 
 .doctors-hub-section .page-h3 {
-  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  font-size: 1.0625rem;
   line-height: 1.35;
+}
+
+.doctors-hub-section .page-feature-card .page-prose,
+.doctors-hub-section .why-choose-feature__body {
+  font-size: var(--text-body-sm-size);
 }

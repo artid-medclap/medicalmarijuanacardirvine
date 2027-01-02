@@ -1,0 +1,48 @@
+.npi-registry-badge {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--color-surface) 24%, transparent);
+  border-radius: 999px;
+  background: var(--color-primary-dark);
+  box-shadow: 0 4px 12px rgba(23, 56, 45, 0.14);
+  color: var(--color-surface);
+  font-family: var(--font-family-body);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transition:
+    border-color var(--duration-base) var(--ease-out-soft),
+    box-shadow var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-expo);
+}
+
+.npi-registry-badge svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--color-surface);
+}
+
+.npi-registry-badge:hover {
+  border-color: color-mix(in srgb, var(--color-surface) 42%, transparent);
+  background: var(--color-primary);
+  box-shadow: 0 6px 16px rgba(23, 56, 45, 0.2);
+  transform: translateY(-1px);
+}
+
+.npi-registry-badge:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .npi-registry-badge {
+    transition: none;
+  }
+}

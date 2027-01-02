@@ -5,6 +5,7 @@ import {
   BookOpen,
   ClipboardCheck,
   FileSearch,
+  MessageCircle,
   PenLine,
   Scale,
   Shield,
@@ -12,6 +13,7 @@ import {
 import { authors } from "@/data/authors";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
+import { FAQSection } from "@/components/home/FAQSection";
 import "./AuthorsHub.css";
 
 const standards = [
@@ -49,9 +51,9 @@ export function AuthorsHub() {
     <div className="authors-page">
       <section className="page-hero">
         <div className="page-hero__wash" aria-hidden="true" />
-        <Container className="page-hero__inner page-hero__grid">
+        <Container className="page-hero__inner page-hero__grid !max-w-[1320px]">
           <div>
-            <p className="page-eyebrow">Editorial team</p>
+            {/* <p className="page-eyebrow">Editorial team</p> */}
             <h1 className="page-hero__title">
               The authors who write our{" "}
               <span className="page-hero__title-accent">patient education.</span>
@@ -79,7 +81,7 @@ export function AuthorsHub() {
       </section>
 
       <section className="page-section page-section--tight">
-        <Container>
+        <Container className="!max-w-[1320px]">
           <ul className="authors-hub-trust">
             {standards.map(({ icon: Icon, label }) => (
               <li key={label} className="authors-hub-trust__item">
@@ -95,16 +97,16 @@ export function AuthorsHub() {
 
       <section className="page-body">
         <Container>
-          <header className="authors-hub-section__intro">
-            <span className="conditions-accent-bar" aria-hidden="true" />
-            <h2 className="page-h2 mt-4">Meet our authors</h2>
-            <p className="hero-lead mt-3 max-w-2xl">
+          <header className="authors-hub-section__intro mx-auto max-w-3xl text-center">
+            {/* <span className="conditions-accent-bar" aria-hidden="true" /> */}
+            <h2 className="page-h2">Meet our authors</h2>
+            <p className="hero-lead !mt-3 max-w-2xl">
               Read who writes our patient guides and open a full bio with education, topics, and
               editorial standards.
             </p>
           </header>
 
-          <ul className="authors-hub-grid mt-10" role="list">
+          <ul className="authors-hub-grid !mt-6" role="list">
             {authors.map((author, index) => (
               <li key={author.slug} className="authors-hub-grid__item">
                 <Link href={`/authors/${author.slug}`} className="authors-hub-card">
@@ -136,17 +138,17 @@ export function AuthorsHub() {
 
       <section className="page-section authors-hub-why">
         <Container>
-          <header className="authors-hub-section__intro">
-            <span className="conditions-accent-bar" aria-hidden="true" />
-            <h2 className="page-h2 mt-4">
+          <header className="authors-hub-section__intro !mx-auto max-w-3xl text-center">
+            {/* <span className="conditions-accent-bar" aria-hidden="true" /> */}
+            <h2 className="page-h2">
               Why Our Authors Matter for Your Visit
             </h2>
-            <p className="hero-lead mt-3 max-w-2xl">
+            <p className="hero-lead !mt-3 max-w-2xl">
               Credible education before you apply - and a clear line between what we publish and what
               only a clinician can decide.
             </p>
           </header>
-          <ul className="authors-hub-why__grid" role="list">
+          <ul className="authors-hub-why__grid !mt-6" role="list">
             {whyAuthors.map(({ icon: Icon, title, body }) => (
               <li key={title}>
                 <article className="page-feature-card">
@@ -164,14 +166,31 @@ export function AuthorsHub() {
         </Container>
       </section>
 
+      <FAQSection id="authors-faq" />
+
       <section className="page-section">
-        <Container>
-          <div className="page-inline-cta">
+        <Container className="!max-w-[1320px]">
+          <div className="page-inline-cta authors-page-inline-cta">
+            <span className="page-trust__icon !h-9 !w-9">
+              <BookOpen className="h-7 w-7" aria-hidden="true" />
+            </span>
             <h2 className="page-h2">Questions about an evaluation?</h2>
             <p className="page-prose max-w-xl">
               Authors explain the process. Licensed physicians decide eligibility after a medical visit.
             </p>
-            <Button href="/#apply">Start your application</Button>
+            <div className="authors-page-inline-cta__actions flex flex-col gap-3 sm:flex-row">
+              <Button
+                href="/#apply"
+                className="page-last-cta__apply bg-white !text-primary"
+              >
+                Start your application
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Button>
+              <Button href="/contact" variant="secondary" className="page-last-cta__secondary">
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Contact us
+              </Button>
+            </div>
           </div>
         </Container>
       </section>

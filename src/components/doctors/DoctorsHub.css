@@ -55,6 +55,13 @@
   object-position: top center;
 }
 
+.doctors-hub-spotlight__npi-badge {
+  position: absolute;
+  z-index: 1;
+  bottom: 0.75rem;
+  left: 0.75rem;
+}
+
 @media (min-width: 900px) {
   .doctors-hub-spotlight {
     grid-template-columns: 13.5rem minmax(0, 1fr);
@@ -138,6 +145,11 @@
   border-top: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
 }
 
+
+.doctors-page > .page-hero + .page-section {
+  border-top: 0;
+}
+
 /* Reduce hero vertical spacing to match home page hero rhythm */
 .doctors-page .page-hero {
   padding: var(--space-6) 0 var(--space-8);
@@ -170,4 +182,49 @@
   color: var(--color-muted);
   max-width: 42rem;
   margin: var(--space-5) 0;
+}
+
+.doctors-page-inline-cta {
+  width: 100%;
+  max-width: none;
+  padding: var(--space-8) var(--space-6);
+  border-color: color-mix(in srgb, var(--color-surface) 18%, transparent);
+  background: var(--color-primary-dark);
+}
+
+.doctors-page-inline-cta > .page-trust__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-surface) 24%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 12%, transparent);
+  color: var(--color-surface);
+}
+
+.doctors-page-inline-cta .page-h2 {
+  width: 100%;
+  max-width: 56rem;
+  color: var(--color-surface);
+  text-align: center;
+}
+
+.doctors-page-inline-cta .page-prose {
+  color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.doctors-page-inline-cta__actions {
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.doctors-page-inline-cta__actions > a {
+  min-width: min(100%, 13rem);
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .doctors-page-inline-cta {
+    padding-inline: var(--space-8);
+  }
 }

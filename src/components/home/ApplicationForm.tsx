@@ -372,7 +372,7 @@ export function ApplicationForm({ variant = "default" }: { variant?: "default" |
           <button
             type="submit"
             disabled={isSubmitting}
-            className="hero-form-submit inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary uppercase text-white shadow-[var(--shadow-button)] transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="hero-form-submit inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary capitalize text-white shadow-[var(--shadow-button)] transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "Processing..." : "Get Your Card"}
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

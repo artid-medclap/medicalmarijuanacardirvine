@@ -111,12 +111,12 @@ export function FAQPageContent() {
             <div className="faq-page-inline-cta__actions flex flex-col gap-3 sm:flex-row">
               <Button
                 href="/#apply"
-                className="bg-white !text-primary hover:!bg-primary hover:!text-white"
+                className="page-last-cta__apply bg-white !text-primary"
               >
                 Start your application
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Button>
-              <Button href="/contact" variant="secondary">
+              <Button href="/contact" variant="secondary" className="page-last-cta__secondary">
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Contact us
               </Button>

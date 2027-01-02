@@ -22,12 +22,12 @@ export const authors: Author[] = [
     slug: "camille-cabas",
     name: "Camille Cabas",
     credentials: "PharmD",
-    role: "Licensed pharmacist & medical writer",
+    role: "Licensed pharmacist and healthcare education writer",
     image: "/images/profile-image-of-camille-cabas.webp",
     imageAlt: "Camille Cabas, PharmD, medical author",
     experience: "Pharmacy practice & scientific writing",
     summary:
-      "Camille Cabas is a licensed pharmacist and healthcare writer who turns complex pharmacy and cannabis topics into clear, evidence-based guides for Irvine patients.",
+      "Camille Cabas, a licensed pharmacist and healthcare writer, creates practical, clear, evidence-based guides on medication safety and California cannabis topics for local Irvine patients.",
     bio: "Camille earned her Doctor of Pharmacy from Midwestern University in 2024. Her background includes community pharmacy, medication counseling, patient education, and training in scientific writing and pharmacovigilance. She writes so readers can understand eligibility, safety, and next steps without medical jargon.",
     quote:
       "My goal is healthcare content that is clear, accurate, and easy to understand - so readers can make informed decisions about their health.",
@@ -59,14 +59,14 @@ export const authors: Author[] = [
     slug: "carrie-gessler",
     name: "Carrie Gessler",
     credentials: "MSN, NP-C",
-    role: "Board-certified nurse practitioner & medical writer",
+    role: "Board-certified nurse practitioner and medical writer",
     image: "/images/profile-image-of-carrie-gessler.webp",
     imageAlt: "Carrie Gessler, MSN, NP-C, medical author",
     experience: "17+ years in clinical practice",
     npi: "1538565957",
     npiUrl: "https://npiregistry.cms.hhs.gov/provider-view/1538565957",
     summary:
-      "Carrie Gessler is a board-certified adult nurse practitioner and medical writer with more than 17 years of clinical experience. She explains evaluations, eligibility, and California patient rules in plain language.",
+      "Carrie Gessler, a board-certified nurse practitioner and medical writer with 17+ years of experience, creates clear guides on evaluations, eligibility, and California patient rules.",
     bio: "Carrie holds a Master of Science in Nursing from South University and is a board-certified adult nurse practitioner (ANP-BC / NP-C). Her clinical work has included cardiology, acute care, and treatment planning. She writes to help patients understand what an evaluation covers - and what content on this site cannot replace.",
     quote:
       "As a nurse practitioner and writer, I want healthcare information to feel accurate and accessible - so patients can ask better questions of their own clinicians.",

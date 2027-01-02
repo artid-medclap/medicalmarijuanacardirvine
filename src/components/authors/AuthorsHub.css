@@ -1,6 +1,7 @@
 .authors-hub-card {
   display: flex;
   width: 100%;
+  height: 100%;
   flex-direction: column;
   align-items: center;
   text-align: center;
@@ -50,6 +51,10 @@
 }
 
 .authors-hub-card__name {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  justify-content: center;
   margin: var(--space-5) 0 0;
   font-family: var(--font-family-heading);
   font-size: clamp(1.25rem, 2vw, 1.5rem);
@@ -61,6 +66,10 @@
 }
 
 .authors-hub-card__role {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
   margin: var(--space-3) 0 0;
   font-family: var(--font-family-body);
   font-size: var(--text-caption-size);
@@ -73,6 +82,7 @@
 
 .authors-hub-card__summary {
   flex: 1;
+  min-height: 5rem;
   margin: var(--space-4) 0 0;
   max-width: 26rem;
   font-family: var(--font-family-body);
@@ -86,13 +96,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  margin-top: var(--space-6);
-  padding: 0.8rem 1.35rem;
+  margin-top: var(--space-4);
+  padding: 0.625rem 0.9rem;
   border-radius: 9999px;
   background: var(--color-primary);
   color: #ffffff;
   font-family: var(--font-family-body);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.2;
   box-shadow: var(--shadow-button);
@@ -185,6 +195,14 @@
   max-width: 40rem;
 }
 
+.authors-hub-why .page-h3 {
+  font-size: 1.0625rem;
+}
+
+.authors-hub-why .page-prose {
+  font-size: var(--text-body-sm-size);
+}
+
 .authors-hub-why__grid {
   display: grid;
   gap: var(--space-5);
@@ -217,4 +235,59 @@
 .authors-hub-grid__item {
   display: flex;
   min-height: 0;
+}
+
+.authors-page h1,
+.authors-page h2,
+.authors-page h3,
+.authors-page h4,
+.authors-page h5,
+.authors-page h6 {
+  text-transform: capitalize;
+}
+
+.authors-page > .page-hero + .page-section {
+  border-top: 0;
+}
+
+.authors-page-inline-cta {
+  width: 100%;
+  max-width: none;
+  padding: var(--space-8) var(--space-6);
+  border-color: color-mix(in srgb, var(--color-surface) 18%, transparent);
+  background: var(--color-primary-dark);
+}
+
+.authors-page-inline-cta > .page-trust__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-surface) 24%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 12%, transparent);
+  color: var(--color-surface);
+}
+
+.authors-page-inline-cta .page-h2 {
+  color: var(--color-surface);
+}
+
+.authors-page-inline-cta .page-prose {
+  color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.authors-page-inline-cta__actions {
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.authors-page-inline-cta__actions > a {
+  min-width: min(100%, 13rem);
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .authors-page-inline-cta {
+    padding-inline: var(--space-8);
+  }
 }

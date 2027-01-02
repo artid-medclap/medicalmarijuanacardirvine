@@ -247,10 +247,10 @@ export function AboutPageContent() {
       <section className="page-section">
         <Container className="!max-w-[1320px]">
           <div className="page-inline-cta about-page-inline-cta">
-            <span className="page-trust__icon">
+            <span className="page-trust__icon !h-9 !w-9">
               <Building2 className="h-7 w-7" aria-hidden="true" />
             </span>
-            <h2 className="page-h2 mt-4">Based in Irvine</h2>
+            <h2 className="page-h2 ">Based in Irvine</h2>
             <p className="page-prose max-w-xl">
               Support is available {SITE.hours}. Evaluations are typically completed online with a
               California-licensed professional. {formatAddress()}
@@ -258,12 +258,12 @@ export function AboutPageContent() {
             <div className="about-page-inline-cta__actions flex flex-col gap-3 sm:flex-row">
               <Button
                 href="/#apply"
-                className="bg-white !text-primary hover:!bg-primary hover:!text-white"
+                className="page-last-cta__apply bg-white !text-primary"
               >
                 Start an evaluation
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Button>
-              <Button href="/contact" variant="secondary">
+              <Button href="/contact" variant="secondary" className="page-last-cta__secondary">
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Contact us
               </Button>

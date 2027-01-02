@@ -59,12 +59,12 @@ export function DoctorsHubSections() {
             <h2 className="text-balance text-[var(--color-heading)]">
               Why Our Doctors Are the Right Choice
             </h2>
-            <p className="hero-lead mx-auto mt-3 max-w-2xl text-center">
+            <p className="hero-lead mx-auto !mt-3 max-w-2xl text-center">
               Licensed physicians, verifiable credentials, and a clinical decision - not a guaranteed
               card.
             </p>
           </header>
-          <ul className="mt-10 grid gap-5 md:grid-cols-2" role="list">
+          <ul className="!mt-6 grid gap-5 md:grid-cols-2" role="list">
             {reasons.map(({ icon: Icon, title, body }) => (
               <li key={title}>
                 <article className="page-feature-card">
@@ -85,15 +85,15 @@ export function DoctorsHubSections() {
       <section className="page-section doctors-hub-section doctors-hub-section--background py-12 sm:py-16 lg:py-20">
         <Container>
           <header className="doctors-hub-section__intro mx-auto max-w-3xl text-center">
-            <span className="conditions-accent-bar mx-auto" aria-hidden="true" />
-            <h2 className="mt-4 text-balance text-[var(--color-heading)]">
+            {/* <span className="conditions-accent-bar mx-auto" aria-hidden="true" /> */}
+            <h2 className=" text-balance text-[var(--color-heading)]">
               How Our Doctors Evaluate Patients
             </h2>
-            <p className="hero-lead mx-auto mt-3 max-w-2xl text-center">
+            <p className="hero-lead mx-auto !mt-3 max-w-2xl text-center">
               Four clinical steps. The last one is a medical judgment, not an automatic approval.
             </p>
           </header>
-          <ol className="doctors-eval-grid !mt-10">
+          <ol className="doctors-eval-grid !mt-6">
             {evaluationSteps.map((step) => (
               <li key={step.number}>
                 <article className="why-choose-feature">
@@ -109,7 +109,7 @@ export function DoctorsHubSections() {
               </li>
             ))}
           </ol>
-          <div className="mt-10 flex justify-center">
+          <div className=" mt-6 justify-center align-center flex">
             <Button href="/#apply">Book your evaluation</Button>
           </div>
         </Container>

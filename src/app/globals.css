@@ -202,6 +202,14 @@ a {
   font-weight: var(--text-button-weight);
 }
 
+a[class*="cta"],
+a[class*="button"],
+span[class*="__cta"],
+.page-text-link,
+button.hero-form-submit {
+  text-transform: capitalize;
+}
+
 @keyframes heading-reveal {
   from {
     clip-path: inset(0 100% 0 0);
@@ -357,4 +365,18 @@ button,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.page-inline-cta a.page-last-cta__apply:hover,
+.page-inline-cta a.page-last-cta__apply:focus-visible {
+  border-color: var(--color-accent) !important;
+  background-color: var(--color-accent) !important;
+  color: var(--color-primary-dark) !important;
+}
+
+.page-inline-cta a.page-last-cta__secondary:hover,
+.page-inline-cta a.page-last-cta__secondary:focus-visible {
+  border-color: var(--color-surface) !important;
+  background-color: var(--color-surface) !important;
+  color: var(--color-primary-dark) !important;
 }

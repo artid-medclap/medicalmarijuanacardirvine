@@ -1,10 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, GraduationCap, Quote } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  ArrowUpRight,
+  Bone,
+  Brain,
+  Check,
+  CircleHelp,
+  Droplet,
+  GraduationCap,
+  Moon,
+  Network,
+  Quote,
+  Ribbon,
+  ScanLine,
+  Shield,
+  ShieldCheck,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import type { Doctor } from "@/data/doctors";
 import { getOtherDoctors } from "@/data/doctors";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
+import { NpiRegistryBadge } from "@/components/doctors/NpiRegistryBadge";
 import { FAQSection } from "@/components/home/FAQSection";
 import "./DoctorProfile.css";
 
@@ -13,6 +33,20 @@ const visitSteps = [
   "Meet your clinician on a private video visit to discuss symptoms and prior care.",
   "If a recommendation is medically appropriate, receive next-step guidance for California access.",
 ];
+
+const conditionIcons: Record<string, LucideIcon> = {
+  "Chronic pain": Activity,
+  "Anxiety disorders": Brain,
+  PTSD: Shield,
+  Arthritis: Bone,
+  "Neurological discomfort": Network,
+  "Cancer-related symptoms": Ribbon,
+  Insomnia: Moon,
+  Seizures: Zap,
+  "Multiple sclerosis": ScanLine,
+  "HIV/AIDS": ShieldCheck,
+  "Severe nausea": Droplet,
+};
 
 export function DoctorProfile({ doctor }: { doctor: Doctor }) {
   const others = getOtherDoctors(doctor.slug);
@@ -40,8 +74,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
                   />
                 </div>
                 <div className="doctor-profile-photo__badges">
-                  <span className="page-chip page-chip--primary">CA {doctor.licenseNumber}</span>
-                  <span className="page-chip">NPI {doctor.npi}</span>
+                  <NpiRegistryBadge doctorName={doctor.name} href={doctor.npiUrl} />
                 </div>
               </div>
             </div>
@@ -68,7 +101,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button href="/#apply">Book with {doctor.shortName}</Button>
                 <Button href={doctor.npiUrl} variant="secondary">
-                  Verify NPI
+                  Verify Physician Profile
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </div>
@@ -158,7 +191,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
           <div className="doctor-conditions-panel">
             <div className="doctor-conditions-panel__header">
               <div className="doctor-profile-section__heading">
-                <p className="doctor-conditions-panel__eyebrow">Clinical review</p>
+                {/* <p className="doctor-conditions-panel__eyebrow">Clinical review</p> */}
                 <h2 className="page-h2">Conditions commonly reviewed</h2>
               </div>
               <p className="page-prose max-w-2xl">
@@ -168,13 +201,22 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
             </div>
 
             <ul className="doctor-conditions-panel__conditions" role="list">
-              {doctor.conditions.map((condition) => (
-                <li key={condition} className="doctor-condition">
-                  {condition}
-                </li>
-              ))}
+              {doctor.conditions.map((condition) => {
+                const Icon = conditionIcons[condition] ?? Activity;
+                return (
+                  <li key={condition} className="doctor-condition">
+                    <span className="doctor-condition__icon" aria-hidden="true">
+                      <Icon className="h-5 w-5" strokeWidth={1.9} />
+                    </span>
+                    <span className="doctor-condition__name">{condition}</span>
+                  </li>
+                );
+              })}
               <li className="doctor-condition doctor-condition--other">
-                Other physician-determined cases
+                <span className="doctor-condition__icon" aria-hidden="true">
+                  <CircleHelp className="h-5 w-5" strokeWidth={1.9} />
+                </span>
+                <span className="doctor-condition__name">Other physician-determined cases</span>
               </li>
             </ul>
 
@@ -194,60 +236,56 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
 
       <section className="page-section doctor-profile-section doctor-profile-section--background">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="page-section-eyebrow">Also on the team</p>
-              <div className="doctor-profile-section__heading">
-                <h2 className="page-h2 mt-2">Meet another licensed clinician</h2>
-              </div>
-            </div>
-            <Link href="/doctors" className="page-text-link">
-              All doctors
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+          <header className="doctor-profile-next-heading">
+            <h2 className="page-h2">Meet another licensed clinician</h2>
+          </header>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="doctor-profile-next-list">
             {others.map((other) => (
-              <Link
-                key={other.slug}
-                href={`/doctors/${other.slug}`}
-                className="page-person-card page-person-card--row group"
-              >
-                <div className="page-person-card__photo">
+              <article key={other.slug} className="doctor-profile-next-card">
+                <div className="doctor-profile-next-card__photo">
                   <Image
                     src={other.image}
                     alt={other.imageAlt}
                     fill
                     className="object-cover object-top"
-                    sizes="140px"
+                    sizes="(max-width: 767px) 100vw, 320px"
                   />
                 </div>
-                <div className="p-5">
-                  <p className="page-section-eyebrow text-[0.6875rem]">{other.title}</p>
-                  <h3 className="page-h3 mt-1">
-                    {other.name}, {other.credentials}
-                  </h3>
-                  <p className="page-prose mt-2 line-clamp-3 text-[length:var(--text-body-sm-size)]">
-                    {other.summary}
-                  </p>
-                  <span className="page-text-link mt-4">
-                    View profile
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                <div className="doctor-profile-next-card__content">
+                  <div>
+                    <p className="page-section-eyebrow text-[0.6875rem]">Also on the team</p>
+                    <h3 className="page-h3 mt-2">
+                      {other.name}, {other.credentials}
+                    </h3>
+                    <p className="page-prose mt-3 text-[length:var(--text-body-sm-size)]">
+                      {other.summary}
+                    </p>
+                  </div>
+
+                  <div className="doctor-profile-next-card__links">
+                    <Link href={`/doctors/${other.slug}`} className="page-text-link">
+                      View full profile
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    <Link href="/doctors" className="page-text-link">
+                      All doctors
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+
+                  <div className="doctor-profile-next-card__cta">
+                    <div>
+                      <h3>Need a clinical evaluation?</h3>
+                      <p>
+                        Our licensed physicians review each case through a private telehealth visit.
+                      </p>
+                    </div>
+                    <Button href="/#apply">Get your card</Button>
+                  </div>
                 </div>
-              </Link>
+              </article>
             ))}
-            <div className="page-promo-panel">
-              <h3 className="page-h3 text-[var(--color-surface)]">Start your evaluation</h3>
-              <p>
-                Connect with a California-licensed professional from home. Refund available if you
-                are found ineligible.
-              </p>
-              <Button href="/#apply" className="mt-6 w-fit bg-[var(--color-surface)] text-[var(--color-primary)] hover:bg-[var(--color-bg)]">
-                Get your card
-              </Button>
-            </div>
           </div>
         </Container>
       </section>
