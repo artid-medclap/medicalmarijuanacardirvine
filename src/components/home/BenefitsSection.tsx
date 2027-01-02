@@ -26,7 +26,7 @@ export function BenefitsSection() {
           <h2 className="text-balance">
             Benefits of Getting Your Medical Marijuana Card in Irvine, CA
           </h2>
-          <p className="hero-lead mt-4 max-w-2xl">
+          <p className="hero-lead mt-4 max-w-2xl !mx-auto !text-center">
             Unlock exclusive legal, medical, and lifestyle advantages with your official CA MMJ
             card.
           </p>
