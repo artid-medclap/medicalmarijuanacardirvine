@@ -411,6 +411,7 @@
 
 .contact-page .page-hero {
   padding: var(--space-5) 0 var(--space-6);
+  background-color: #e8f0e2;
 }
 
 .contact-page .page-hero__grid {

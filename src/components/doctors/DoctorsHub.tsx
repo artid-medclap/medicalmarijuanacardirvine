@@ -92,7 +92,7 @@ export function DoctorsHub() {
                       sizes="(max-width: 900px) 72vw, 280px"
                     />
                     <span className="doctors-hub-spotlight__npi-badge">
-                      <NpiRegistryBadge doctorName={doctor.name} href={doctor.npiUrl} />
+                      <NpiRegistryBadge />
                     </span>
                   </div>
                   <div className="doctors-hub-spotlight__body">

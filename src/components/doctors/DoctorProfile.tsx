@@ -73,9 +73,9 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
                     className="doctor-profile-photo__image object-cover object-top"
                   />
                 </div>
-                <div className="doctor-profile-photo__badges">
-                  <NpiRegistryBadge doctorName={doctor.name} href={doctor.npiUrl} />
-                </div>
+                <span className="doctor-profile-photo__badge">
+                  <NpiRegistryBadge />
+                </span>
               </div>
             </div>
 

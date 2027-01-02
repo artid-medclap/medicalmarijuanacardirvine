@@ -1,22 +1,14 @@
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Check } from "lucide-react";
 import "./NpiRegistryBadge.css";
 
-type NpiRegistryBadgeProps = {
-  doctorName: string;
-  href: string;
-};
-
-export function NpiRegistryBadge({ doctorName, href }: NpiRegistryBadgeProps) {
+export function NpiRegistryBadge() {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="npi-registry-badge"
-      aria-label={`View ${doctorName}'s NPI Registry profile`}
-    >
-      <BadgeCheck aria-hidden="true" />
-      <span>NPI Registry</span>
-    </a>
+    <span className="npi-registry-badge">
+      <span className="npi-registry-badge__mark" aria-hidden="true">
+        <BadgeCheck className="npi-registry-badge__seal" />
+        <Check className="npi-registry-badge__check" />
+      </span>
+      <span>NPI Verified</span>
+    </span>
   );
 }

@@ -63,13 +63,13 @@ export function ContactPageContent() {
             <div className="hero-contact__actions">
               <a
                 href={`tel:${SITE.phone}`}
-                className="hero-contact__call !mt-7"
+                className="hero-contact__call !mt-4"
                 aria-label={`Call us at ${SITE.phoneDisplay}`}
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Call Us
               </a>
-              <Button href="/#process" variant="secondary" className="!mt-7">
+              <Button href="/#process" variant="secondary" className="!mt-4">
                 See the process
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
@@ -91,7 +91,7 @@ export function ContactPageContent() {
         </Container>
       </section>
 
-      <section className="page-section page-section--tight">
+      {/* <section className="page-section page-section--tight">
         <Container>
           <ul className="page-trust">
             {channels.map(({ icon: Icon, title }) => (
@@ -104,7 +104,7 @@ export function ContactPageContent() {
             ))}
           </ul>
         </Container>
-      </section>
+      </section> */}
 
       <section className="page-section">
         <Container>
